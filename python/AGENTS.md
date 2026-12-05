@@ -1,0 +1,17 @@
+# Quy tắc Bắt buộc: Áp dụng Toàn bộ Hệ sinh thái Skill Đã Cài đặt
+
+> **Priority Rule:** Workspace files (`./AGENTS.md`, `./.agents/skills/`) always override Global files (`~/.gemini/GEMINI.md`, `~/.agents/skills/`) on conflict. All skill paths resolve to a Single Source of Truth via Directory Junction.
+
+Mọi yêu cầu, thiết kế, chỉnh sửa code, gỡ lỗi và phản hồi trong dự án này **BẮT BUỘC** phải tuân thủ đồng thời 5 bộ kỹ năng đã cài đặt tại `./.agents/skills/`:
+
+1. **Phong cách & Thực thi (`ponytail` + `caveman`):** Trả lời thẳng trọng tâm ở dòng đầu, không rào đón, giữ nguyên tuyệt đối thông số kỹ thuật, kiểm tra trước khi sửa (`investigate-first`), sửa gọn (`surgical-patch`), chạy test trước khi dừng (`verify-and-stop`), và kết thúc bằng 1–2 dòng nêu rõ phần *Chưa kiểm tra* + *Rủi ro*.
+2. **Giao diện (`pbakaus/impeccable` + `ui-ux-pro-max` + `frontend-ui-engineering`):** Tuân thủ tiêu chuẩn Impeccable và `D:\hieu\app\design-system\ai-meeting-interpreter\MASTER.md`. Không dùng emoji làm icon UI (chỉ dùng SVG/Material Icons), đảm bảo vùng chạm `>= 44px`, `:focus-visible`, `prefers-reduced-motion` và CSS biến ngữ nghĩa.
+3. **Chất lượng Code & Bảo mật (`addyosmani/agent-skills`):** Áp dụng `code-simplification`, `code-review-and-quality` (5 trục), `security-and-hardening` (`html.escape()`, bảo vệ `.env`/`serverkey.json`), `api-and-interface-design` và `debugging-and-error-recovery`.
+4. **Định tuyến AI & Chịu lỗi (`OmniRoute` skills):** Luôn duy trì cơ chế auto-fallback đa model (`omni-resilience`, `omni-combos-routing`) và tối ưu prompt/token (`omni-compression`).
+5. **Kích hoạt theo ngữ cảnh:** Đọc `./.agents/skills/<skill>/SKILL.md` tương ứng trước khi thực hiện tác vụ chuyên sâu.
+
+## Bộ skill đã chọn cho dự án (12/11/2026)
+
+Danh sách 29 skill tại `tasks/skills-selection.json` và `skills-lock.json` là bộ ưu tiên cho Flutter, FastAPI, firmware và thực nghiệm. Các nguyên tắc chất lượng trên được áp dụng theo tác vụ; chỉ đọc skill liên quan. `.agents/skills` là junction tới thư viện dùng chung, nên số thư mục ở đó có thể lớn hơn danh sách project. Skill ngoài danh sách chỉ dùng khi người dùng gọi rõ hoặc phạm vi công việc thay đổi.
+
+Giữ `omni-resilience`, `omni-combos-routing`, `omni-compression` cho tích hợp OmniRoute. Theo kế hoạch nghiên cứu, chế độ vận hành có fallback và ghi model thực tế; chế độ thực nghiệm khóa model, retry hữu hạn và ghi lỗi.

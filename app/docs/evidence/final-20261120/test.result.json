@@ -1,0 +1,8 @@
+﻿{
+    "command":  "flutter test -r expanded",
+    "cwd":  "D:\\hieu\\app",
+    "startedUtc":  "2026-11-20T13:58:38.9505185Z",
+    "endedUtc":  "2026-11-20T13:58:58.8373100Z",
+    "exitCode":  0,
+    "log":  "docs\\evidence\\final-20261120\\test.log"
+}

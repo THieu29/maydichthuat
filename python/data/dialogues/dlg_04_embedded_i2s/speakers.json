@@ -1,0 +1,4 @@
+[
+  {"id": "spk_teacher", "name": "Prof. An", "role": "teacher", "lang": "en"},
+  {"id": "spk_student", "name": "Hieu", "role": "student", "lang": "vi"}
+]

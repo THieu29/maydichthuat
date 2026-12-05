@@ -1,0 +1,204 @@
+"""FastAPI application."""
+
+from __future__ import annotations
+
+import logging
+from contextlib import asynccontextmanager
+from typing import Literal
+
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile, status
+from pydantic import BaseModel
+
+from .audio.wav import AudioError
+from .auth import current_user
+from .config import get_settings
+from .minutes import generate_meeting_minutes
+from .models import Turn
+from .pipeline import TurnRejected
+from .services import Services, build_services
+
+log = logging.getLogger("vtrans")
+MAX_UPLOAD = 2_621_440  # 2.5 MB (~80 s PCM16 @16 kHz)
+
+
+def turn_view(t: Turn) -> dict:
+    return {
+        "type": "turn", "turn_id": t.id, "session_id": t.session_id, "idx": t.idx,
+        "status": t.status, "speaker_id": t.speaker_id, "speaker": t.speaker_name,
+        "role": t.speaker_role, "src_lang": t.src_lang, "tgt_lang": t.tgt_lang,
+        "lid_method": t.lid_method, "spk_score": t.spk_score, "asr_text": t.asr_text,
+        "translation": t.translation, "t_total_ms": t.t_total_ms, "error": t.error,
+    }
+
+
+class SessionBody(BaseModel):
+    session_id: str | None
+
+
+class EnrollBody(BaseModel):
+    speaker_id: str | None
+
+
+class MinutesBody(BaseModel):
+    locale: Literal["vi", "en"] = "vi"
+
+
+def create_app(services: Services | None = None) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        if services is None:
+            app.state.services = await build_services(get_settings())
+        else:
+            app.state.services = services
+        yield
+        await app.state.services.pipeline.drain()
+
+    app = FastAPI(title="vtrans", version="0.1.0", lifespan=lifespan)
+
+    def svc(request: Request) -> Services:
+        return request.app.state.services
+
+    async def read_limited(request: Request) -> bytes:
+        body = bytearray()
+        async for chunk in request.stream():
+            body += chunk
+            if len(body) > MAX_UPLOAD:
+                raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "audio too large")
+        return bytes(body)
+
+    async def read_upload(f: UploadFile) -> bytes:
+        data = await f.read(MAX_UPLOAD + 1)
+        if len(data) > MAX_UPLOAD:
+            raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "audio too large")
+        return data
+
+    @app.exception_handler(TurnRejected)
+    async def _rejected(_, exc: TurnRejected):
+        from fastapi.responses import JSONResponse
+        return JSONResponse({"detail": str(exc)}, status_code=422)
+
+    @app.exception_handler(AudioError)
+    async def _bad_audio(_, exc: AudioError):
+        from fastapi.responses import JSONResponse
+        return JSONResponse({"detail": str(exc)}, status_code=400)
+
+    @app.get("/healthz")
+    async def healthz(request: Request):
+        s = svc(request)
+        p = s.pipeline
+        return {"ok": True, "vad": p.vad.backend,
+                "speaker_model": p.embedder.name if p.embedder else None,
+                "stt": [x.name for x in p.stt.providers],
+                "llm": [x.name for x in p.translator.llm.providers],
+                "eval_mode": s.settings.eval_mode}
+
+    # ------------------------------------------------------------ device API
+    @app.post("/v1/turns")
+    async def device_turn(request: Request, x_device_token: str = Header(default="")):
+        s = svc(request)
+        if not x_device_token:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "missing device token")
+        dev = await s.repo.device_by_token(x_device_token)
+        if dev is None:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid device token")
+        data = await read_limited(request)
+        if hasattr(s.repo, "touch_device"):
+            await s.repo.touch_device(dev.id)
+        if dev.enroll_speaker_id:
+            res = await s.pipeline.enroll(dev.enroll_speaker_id, data)
+            await s.repo.update_device(dev.id, enroll_speaker_id=None)
+            return {"type": "enroll", "status": "ok", **res}
+        if not dev.active_session_id:
+            raise HTTPException(status.HTTP_409_CONFLICT, "device has no active session")
+        session = await s.repo.get_session(dev.active_session_id)
+        if session is None:
+            raise HTTPException(status.HTTP_409_CONFLICT, "active session not found")
+        turn = await s.pipeline.process(session, data, device_id=dev.id)
+        return turn_view(turn)
+
+    # ------------------------------------------------------------ app API
+    async def own_device(s: Services, device_id: str, uid: str):
+        dev = await s.repo.get_device(device_id)
+        if dev is None or dev.owner != uid:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "device not found")
+        return dev
+
+    async def own_session(s: Services, session_id: str, uid: str):
+        sess = await s.repo.get_session(session_id)
+        if sess is None or sess.owner != uid:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "session not found")
+        return sess
+
+    async def own_speaker(s: Services, speaker_id: str, uid: str):
+        sp = await s.repo.get_speaker(speaker_id)
+        if sp is None or sp.owner != uid:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "speaker not found")
+        return sp
+
+    @app.post("/v1/devices/{device_id}/session")
+    async def bind_session(device_id: str, body: SessionBody, request: Request,
+                           uid: str = Depends(current_user)):
+        s = svc(request)
+        await own_device(s, device_id, uid)
+        if body.session_id:
+            await own_session(s, body.session_id, uid)
+        await s.repo.update_device(device_id, active_session_id=body.session_id)
+        return {"device_id": device_id, "active_session_id": body.session_id}
+
+    @app.post("/v1/devices/{device_id}/enroll")
+    async def arm_enroll(device_id: str, body: EnrollBody, request: Request,
+                         uid: str = Depends(current_user)):
+        s = svc(request)
+        await own_device(s, device_id, uid)
+        if body.speaker_id:
+            await own_speaker(s, body.speaker_id, uid)
+        await s.repo.update_device(device_id, enroll_speaker_id=body.speaker_id)
+        return {"device_id": device_id, "enroll_speaker_id": body.speaker_id}
+
+    @app.post("/v1/speakers/{speaker_id}/enroll")
+    async def enroll_upload(speaker_id: str, request: Request, file: UploadFile = File(...),
+                            uid: str = Depends(current_user)):
+        s = svc(request)
+        await own_speaker(s, speaker_id, uid)
+        return await s.pipeline.enroll(speaker_id, await read_upload(file))
+
+    @app.post("/v1/sessions/{session_id}/turns")
+    async def upload_turn(session_id: str, request: Request, file: UploadFile = File(...),
+                          uid: str = Depends(current_user)):
+        s = svc(request)
+        session = await own_session(s, session_id, uid)
+        turn = await s.pipeline.process(session, await read_upload(file))
+        return turn_view(turn)
+
+    @app.post("/v1/sessions/{session_id}/minutes")
+    async def generate_minutes(session_id: str, request: Request,
+                               body: MinutesBody | None = None,
+                               uid: str = Depends(current_user)):
+        s = svc(request)
+        session = await own_session(s, session_id, uid)
+        locale = body.locale if body is not None else "vi"
+        turns = await s.repo.all_turns(session_id)
+        speakers = await s.repo.session_speakers(session_id)
+        result = await generate_meeting_minutes(
+            s.pipeline.translator.llm, session, turns, speakers, locale=locale
+        )
+        await s.repo.update_session(
+            session_id,
+            summary=result.summary,
+            minutes_md=result.minutes_md,
+            summarized_at=result.summarized_at,
+        )
+        return {
+            "session_id": session_id,
+            "summary": result.summary,
+            "minutes_md": result.minutes_md,
+            "summarized_at": result.summarized_at,
+            "model": result.model,
+        }
+
+    return app
+
+
+def app_factory() -> FastAPI:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    return create_app()

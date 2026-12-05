@@ -1,0 +1,8 @@
+{
+  "command": "flutter build windows --debug",
+  "cwd": "D:\\hieu\\app",
+  "startedUtc": "2026-11-20T13:16:58.4784969Z",
+  "endedUtc": "2026-11-20T13:17:00.6092273Z",
+  "exitCode": 1,
+  "log": "docs\\evidence\\audit-fixed-20261120\\windows.log"
+}

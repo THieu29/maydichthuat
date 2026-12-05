@@ -1,0 +1,17 @@
+{
+  "startedUtc": "2026-11-18T20:17:52.525Z",
+  "endedUtc": "2026-11-18T20:17:55.752Z",
+  "browser": "157.0.8103.79",
+  "command": "node tools/browser/smoke.cjs slice1",
+  "url": "http://127.0.0.1:8765/",
+  "target": "built Web release; isolated headless Chrome with software rendering",
+  "status": "PASS",
+  "checks": [
+    "Desktop Demo loads with 12 turns; navigation and mode are accessible",
+    "Real UI adds a sample turn",
+    "390x844 mobile render captured"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshotDirectory": "D:\\hieu\\app\\.impeccable\\review"
+}

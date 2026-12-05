@@ -1,0 +1,8 @@
+﻿{
+    "command":  "flutter build web --release --no-web-resources-cdn",
+    "cwd":  "D:\\hieu\\app",
+    "startedUtc":  "2026-11-22T15:33:18.6661347Z",
+    "endedUtc":  "2026-11-22T15:34:39.7158321Z",
+    "exitCode":  0,
+    "log":  "docs\\evidence\\chat-audio-20261122\\web.log"
+}

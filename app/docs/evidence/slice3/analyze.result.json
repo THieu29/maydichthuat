@@ -1,0 +1,8 @@
+﻿{
+    "command":  "flutter analyze",
+    "cwd":  "D:\\hieu\\app",
+    "startedUtc":  "2026-11-18T21:07:54.1291561Z",
+    "endedUtc":  "2026-11-18T21:08:02.3888266Z",
+    "exitCode":  0,
+    "log":  "docs/evidence/slice3/analyze.log"
+}

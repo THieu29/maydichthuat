@@ -1,0 +1,1078 @@
+[
+  {
+    "path": "analysis_options.yaml",
+    "sha256": "D34F8856524703C46B66A9ABF99AD2AFD9CE2CCB56924522CD91FB0D67DDF5F3"
+  },
+  {
+    "path": "android\\app\\build.gradle.kts",
+    "sha256": "208BEA8AC6135B9946D411C78C9BDD0A172528E40BC7E29177FBE264C9625410"
+  },
+  {
+    "path": "android\\app\\src\\debug\\AndroidManifest.xml",
+    "sha256": "B01A4541A8144C15BC617BAB7EB267C99FA1476368FBBDA5A12CDBF4E316A34C"
+  },
+  {
+    "path": "android\\app\\src\\main\\AndroidManifest.xml",
+    "sha256": "10D0E02FA7331F5A2793E07ED350D117D3E68F677BCF98EF29F170697E0314DF"
+  },
+  {
+    "path": "android\\app\\src\\main\\java\\io\\flutter\\plugins\\GeneratedPluginRegistrant.java",
+    "sha256": "3F9D85404FE353A9A0BE6FFA8DFCA0D6F4FA3685F4BA4D90D5676A188DE28A6D"
+  },
+  {
+    "path": "android\\app\\src\\main\\kotlin\\com\\example\\vtrans_app\\MainActivity.kt",
+    "sha256": "A1F05415ECA6FA767025C2512A27A052489FF23C37CD655562C7C766ADE503CE"
+  },
+  {
+    "path": "android\\app\\src\\main\\res\\drawable-v21\\launch_background.xml",
+    "sha256": "DCA312EC77DE83E43EF70A825C299B51451247286C29167D62F19165750B8793"
+  },
+  {
+    "path": "android\\app\\src\\main\\res\\drawable\\launch_background.xml",
+    "sha256": "2DF60E2CFBEE873CE2858088CF003E6B93498F2F568476DA437610467EA1A9D7"
+  },
+  {
+    "path": "android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+    "sha256": "6A7C8F0D703E3682108F9662F813302236240D3F8F638BB391E32BFB96055FEF"
+  },
+  {
+    "path": "android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+    "sha256": "C7C0C0189145E4E32A401C61C9BDC615754B0264E7AFAE24E834BB81049EAF81"
+  },
+  {
+    "path": "android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+    "sha256": "E14AA40904929BF313FDED22CF7E7FFCBF1D1AAC4263B5EF1BE8BFCE650397AA"
+  },
+  {
+    "path": "android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+    "sha256": "4D470BF22D5C17D84EDC5F82516D1BA8A1C09559CD761CEFB792F86D9F52B540"
+  },
+  {
+    "path": "android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+    "sha256": "3C34E1F298D0C9EA3455D46DB6B7759C8211A49E9EC6E44B635FC5C87DFB4180"
+  },
+  {
+    "path": "android\\app\\src\\main\\res\\values-night\\styles.xml",
+    "sha256": "EA763597DC1A84C8034251CAEE98D7753E0FBF57340FFC94677427DE4B537516"
+  },
+  {
+    "path": "android\\app\\src\\main\\res\\values\\styles.xml",
+    "sha256": "CCA15A99B59380A548BF6A890F7CA5380EE509B1F9BBB2F5F9EC3589FA25C2F7"
+  },
+  {
+    "path": "android\\app\\src\\profile\\AndroidManifest.xml",
+    "sha256": "B01A4541A8144C15BC617BAB7EB267C99FA1476368FBBDA5A12CDBF4E316A34C"
+  },
+  {
+    "path": "android\\build.gradle.kts",
+    "sha256": "218F400E3FFF31C9C986A2535DFB974560E1B4D33CC27B7C1FEE96A2B7E44454"
+  },
+  {
+    "path": "android\\gradle.properties",
+    "sha256": "7714698DE712A7872E371F0DBAE626C255FC83AC1C15E52E7CD9FCAA241B5092"
+  },
+  {
+    "path": "android\\gradle\\wrapper\\gradle-wrapper.jar",
+    "sha256": "16CAEAF66D57A0D1D2087FEF6A97EFA62DE8DA69AFA5B908F40DB35AFC4342DA"
+  },
+  {
+    "path": "android\\gradle\\wrapper\\gradle-wrapper.properties",
+    "sha256": "594A00250EF7A36609A01F3263BF5ED63963AFAF9CA9F82F2CD1DE0F6F056383"
+  },
+  {
+    "path": "android\\gradlew",
+    "sha256": "EC56C02543666D92D9AC5AE7FCC48F88CE4DE0DEB8B7F9B39928CA46F68C1B2B"
+  },
+  {
+    "path": "android\\gradlew.bat",
+    "sha256": "C13C6E91B9A517783976DE213D46398C661EA9E17651376D7301E839EAEDCC62"
+  },
+  {
+    "path": "android\\settings.gradle.kts",
+    "sha256": "092BA880C8D4A07591AAFC082F45DEEDC9AFCF60C113A4BB3D13CBE1A1FCE9DE"
+  },
+  {
+    "path": "android\\vtrans_app_android.iml",
+    "sha256": "C8E0091EDECA4E766E9DCF948E59C86A0427381FB5E31768AE396EEDDE5F1DFC"
+  },
+  {
+    "path": "assets\\demo.json",
+    "sha256": "85237BCB68BA6594D45A8B8B1EA6B7E187044A230F2F3B0EFC10D616B84B383E"
+  },
+  {
+    "path": "assets\\fonts\\Inter.ttf",
+    "sha256": "29160A80FF49DDCAB2C97711247E08B1FAB27A484A329CE8B813D820DC559031"
+  },
+  {
+    "path": "assets\\fonts\\OFL.txt",
+    "sha256": "5B9321A4298CFEB6B34354164A1C3AFC3DB114569984C502B9B35D988FD58C57"
+  },
+  {
+    "path": "assets\\README.md",
+    "sha256": "03F608612A68D7C64E6E8B9F5688D606A9B98F7A912D557A60FF2EC11017DC09"
+  },
+  {
+    "path": "ios\\Flutter\\AppFrameworkInfo.plist",
+    "sha256": "E51CFA76FCA1AE586244B43BF97423577315D2906394C1E7768EF43B8D23E161"
+  },
+  {
+    "path": "ios\\Flutter\\Debug.xcconfig",
+    "sha256": "C0D1DA54718E75F2028962B689258ECC741ABF7CDAED50483AA5225264D0A7D7"
+  },
+  {
+    "path": "ios\\Flutter\\ephemeral\\flutter_lldb_helper.py",
+    "sha256": "05CFE3977FDEE593EFAD2049A4F62D374E55C69CEDC8AABEEE5566B37ACB8384"
+  },
+  {
+    "path": "ios\\Flutter\\ephemeral\\flutter_lldbinit",
+    "sha256": "EAEC5F5268E3A5024D9703046F4097701107D574D0DE7A2D8D81F0BF4644A333"
+  },
+  {
+    "path": "ios\\Flutter\\ephemeral\\flutter_native_integration.env",
+    "sha256": "BE916055C0AB3FCD46D685BE77579FD59AE3ABBC422CE06EA989FA8BF48E9C50"
+  },
+  {
+    "path": "ios\\Flutter\\ephemeral\\Packages\\FlutterGeneratedPluginSwiftPackage\\Package.swift",
+    "sha256": "C59649B8EB9E7F78FBF8DC7F9254012FAD2CBB594B19CC83640A5AFC59E40E20"
+  },
+  {
+    "path": "ios\\Flutter\\ephemeral\\Packages\\FlutterGeneratedPluginSwiftPackage\\Sources\\FlutterGeneratedPluginSwiftPackage\\FlutterGeneratedPluginSwiftPackage.swift",
+    "sha256": "8518FB048C29925943B03DE7F45C9D5232C0B46D2CC97D36F83FF501E1FFB9BA"
+  },
+  {
+    "path": "ios\\Flutter\\flutter_export_environment.sh",
+    "sha256": "CE75C9F9CD8985F100A4730F8EF40AAB59E6CF4D39FE75F90C535F0DF40AF33C"
+  },
+  {
+    "path": "ios\\Flutter\\Generated.xcconfig",
+    "sha256": "04854E57307C37E8FD7705E5CD64377A85009F6EC7C54F5D636B232C792EEAEE"
+  },
+  {
+    "path": "ios\\Flutter\\Release.xcconfig",
+    "sha256": "C0D1DA54718E75F2028962B689258ECC741ABF7CDAED50483AA5225264D0A7D7"
+  },
+  {
+    "path": "ios\\Runner.xcodeproj\\project.pbxproj",
+    "sha256": "5CC22717F510A26411C3781DEBAAE8627DA1FF285D0D35552BA8E0885AA90A15"
+  },
+  {
+    "path": "ios\\Runner.xcodeproj\\project.xcworkspace\\contents.xcworkspacedata",
+    "sha256": "AC28B35C2B940210BEC0FFF8E424B07FD0EFE9112AB178A10533583F251A386C"
+  },
+  {
+    "path": "ios\\Runner.xcodeproj\\project.xcworkspace\\xcshareddata\\IDEWorkspaceChecks.plist",
+    "sha256": "D557C2C32FC6258EC28981FA45DC847B76C9968BEB90A2E26D13EF9C4EA45C30"
+  },
+  {
+    "path": "ios\\Runner.xcodeproj\\project.xcworkspace\\xcshareddata\\WorkspaceSettings.xcsettings",
+    "sha256": "DD64C0308AB2971C456871B990B24A008BDC3ECE09833E8DBE9675E33A496E74"
+  },
+  {
+    "path": "ios\\Runner.xcodeproj\\xcshareddata\\xcschemes\\Runner.xcscheme",
+    "sha256": "A46C0D064503DB8BF9F452B492C61FDF76F9FEBB8894005FE30B2FACEC21E550"
+  },
+  {
+    "path": "ios\\Runner.xcworkspace\\contents.xcworkspacedata",
+    "sha256": "706A4C812F2A1E220E6785C27580020D58048E2AE4D30D1280F3C43344CE6B38"
+  },
+  {
+    "path": "ios\\Runner.xcworkspace\\xcshareddata\\IDEWorkspaceChecks.plist",
+    "sha256": "D557C2C32FC6258EC28981FA45DC847B76C9968BEB90A2E26D13EF9C4EA45C30"
+  },
+  {
+    "path": "ios\\Runner.xcworkspace\\xcshareddata\\WorkspaceSettings.xcsettings",
+    "sha256": "DD64C0308AB2971C456871B990B24A008BDC3ECE09833E8DBE9675E33A496E74"
+  },
+  {
+    "path": "ios\\Runner\\AppDelegate.swift",
+    "sha256": "54A5E98D6C3E8A79413AD50607B83AAC8DED8828BC913EDA1FE86BB33A66CD5D"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Contents.json",
+    "sha256": "5F8B941B774BDE4496D73347C1F79CBDD786BB76FBDAB9ED1F3F0CB78A0FB0D3"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-1024x1024@1x.png",
+    "sha256": "7770183009E914112DE7D8EF1D235A6A30C5834424858E0D2F8253F6B8D31926"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@1x.png",
+    "sha256": "CAB10A0D391EC5BC09EF50CE49E8AD401CEE7EF03707EC0923A222C5C2B3D212"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@2x.png",
+    "sha256": "B9AD02CF6576A04D1B6806AC02A2431481B448DD0C2E505CE25842D1F7C4730B"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-20x20@3x.png",
+    "sha256": "C6E6D3B215AE744A9C391F4C4D44157EFF5E739D6AD6C39F9BFA5DF66DDDD267"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@1x.png",
+    "sha256": "5DEE24DC104AC76DC162E42AE0BEB163D426BF365562EE28BA7B3AD368559A60"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@2x.png",
+    "sha256": "A9B21EB6F4271385655A8771F76E29EEF8C1107D7879CBCFC567E6619D1F716A"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-29x29@3x.png",
+    "sha256": "E677D701FFE4AF7BC2935098D6B3984CC9AB7ACE573E6900955A5535B12410CF"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@1x.png",
+    "sha256": "B9AD02CF6576A04D1B6806AC02A2431481B448DD0C2E505CE25842D1F7C4730B"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@2x.png",
+    "sha256": "7C61C42FC7B657D9CF314D32A4EC458F0647C3AAF360BE1B9377857266EC2499"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-40x40@3x.png",
+    "sha256": "19BE171481DC71A0B2803EBCD01DD8B0C5FD5778DEE34C0A3CABC948C225F24E"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-60x60@2x.png",
+    "sha256": "19BE171481DC71A0B2803EBCD01DD8B0C5FD5778DEE34C0A3CABC948C225F24E"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-60x60@3x.png",
+    "sha256": "4209A49E44A92EC40A327D3455EB1B1C153EE83D75DE1C2BE0A12AB18B2FF9DE"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-76x76@1x.png",
+    "sha256": "836C918CB613249EBA0483A6B02FA3DF3C1C0A89A315EE4D3B88509B83C7AB73"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-76x76@2x.png",
+    "sha256": "41C7D42F6E61F8FE7F30B1FFA2256AECBC9682BE06D18C4A3062043E1A2E547C"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\AppIcon.appiconset\\Icon-App-83.5x83.5@2x.png",
+    "sha256": "5D7E5BDF01B93802BC973345B3A78C038907147625035952A08A115A563B7F81"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\Contents.json",
+    "sha256": "FBD112A9F3B541A1D811F71AC8E4FE68B6176687D973A5F4D99B7AA4A722E94E"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage.png",
+    "sha256": "93AE7D494FAD0FB30CBF3AE746A39C4BC7A0F8BBF87FBB587A3F3C01F3C5CE20"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage@2x.png",
+    "sha256": "93AE7D494FAD0FB30CBF3AE746A39C4BC7A0F8BBF87FBB587A3F3C01F3C5CE20"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\LaunchImage@3x.png",
+    "sha256": "93AE7D494FAD0FB30CBF3AE746A39C4BC7A0F8BBF87FBB587A3F3C01F3C5CE20"
+  },
+  {
+    "path": "ios\\Runner\\Assets.xcassets\\LaunchImage.imageset\\README.md",
+    "sha256": "853AC958E2416FE2540F6F61165283A3618B71A7BA5F85F65AC41C2158DFCD21"
+  },
+  {
+    "path": "ios\\Runner\\Base.lproj\\LaunchScreen.storyboard",
+    "sha256": "BC3644FBB251FF1E18DE25A4932C927850AE1A025BE3DD1447940429633FE4B2"
+  },
+  {
+    "path": "ios\\Runner\\Base.lproj\\Main.storyboard",
+    "sha256": "DCEA4686C02065E56217FD19FCFB73D7509B41872E7486126149D47A18559363"
+  },
+  {
+    "path": "ios\\Runner\\GeneratedPluginRegistrant.h",
+    "sha256": "A5F88CC6415D2E639D2CB549348B84E02A7FDD0261603B0063ABEF6FA11F075A"
+  },
+  {
+    "path": "ios\\Runner\\GeneratedPluginRegistrant.m",
+    "sha256": "DD6F3D4015210B4A1112CD3A1E798B2CE3C1D4E260336EDB8BD0EC2A24368244"
+  },
+  {
+    "path": "ios\\Runner\\Info.plist",
+    "sha256": "03AE9D6E0822030B8487138AE916C9E36ED09A62F88E3B121B38B5EA6FC5853B"
+  },
+  {
+    "path": "ios\\Runner\\Runner-Bridging-Header.h",
+    "sha256": "EFE657D8B27F7F8595A0D416BFFB33FE7D93BD2869D81F7353B556C439D7A1A7"
+  },
+  {
+    "path": "ios\\Runner\\SceneDelegate.swift",
+    "sha256": "EDCE811C671CA0A6CCB14753E14E16DEB0D89A0ADF4F1B685E362D87D8F4C366"
+  },
+  {
+    "path": "ios\\RunnerTests\\RunnerTests.swift",
+    "sha256": "C0E04141287EB7F9C9F3D31CF5BE8CB626A9EA71351206C9121578E8B8F480C3"
+  },
+  {
+    "path": "l10n.yaml",
+    "sha256": "7357780C9CF3F53C309EC94A37971161104A87C54ADDE71F8E87AE1C439AB600"
+  },
+  {
+    "path": "lib\\app.dart",
+    "sha256": "A87FAFA33551FB13B2B1B1494EA1DCDCF14247810EE5A9000AAA6E7734E50475"
+  },
+  {
+    "path": "lib\\bootstrap.dart",
+    "sha256": "C44A785A706F8E183E323BEFB152B10BD10385CE74844BAB87825B3B989FB743"
+  },
+  {
+    "path": "lib\\data\\repositories\\auth_repository.dart",
+    "sha256": "ED91522449D762193F1B41021000958A23FE70EF90A22F948B2212B01DD465FD"
+  },
+  {
+    "path": "lib\\data\\repositories\\demo_repository.dart",
+    "sha256": "3367B266AE876FD7A38157499C05BFE33628F1ECDBF97AA5436392A207E127D8"
+  },
+  {
+    "path": "lib\\data\\repositories\\live_workspace_repository.dart",
+    "sha256": "E8A8074F3C54C9004AD530B3AC7E4E6B8BB3B9971C6C8DFA3BF33CEB3501D216"
+  },
+  {
+    "path": "lib\\data\\repositories\\workspace_repository.dart",
+    "sha256": "7BF75139695D13BF978EDDB8EF3EF1DE99DD3289042332E48E04ECB80870EFDB"
+  },
+  {
+    "path": "lib\\data\\services\\config_service.dart",
+    "sha256": "A2FD97BE99351A4C710FEA3E4ACD3757990A1FB967B33B5B21A7E98C92594DF5"
+  },
+  {
+    "path": "lib\\data\\services\\supabase_gateway.dart",
+    "sha256": "FFCA4021077B2544EBC5359F4A0D77195832DE7E688ABAE06F46B6ABCCDF9B9F"
+  },
+  {
+    "path": "lib\\data\\services\\vtrans_api_client.dart",
+    "sha256": "2026548F171AE55A8761327B4881B1F8E999E7555D78DC0C1F53DA60FE03A4B8"
+  },
+  {
+    "path": "lib\\domain\\meeting_minutes.dart",
+    "sha256": "3F922333FFFFF557CA2B098ECE21651CEB80BBBDB32ED0B80152EB8E95A58B21"
+  },
+  {
+    "path": "lib\\domain\\models\\app_config.dart",
+    "sha256": "CDBAB1FA11CA7D02A46C5C6F646E449B488DC4E2C55D06B2E6FB3E4695511D21"
+  },
+  {
+    "path": "lib\\domain\\models\\device.dart",
+    "sha256": "4CAAD4F8EDC88A2B83074161187BF68A1150BE841CDE846E20A64DD3AB8FA90C"
+  },
+  {
+    "path": "lib\\domain\\models\\glossary_term.dart",
+    "sha256": "4D747CDA7AD91FAB1F5FEDFBAD5879627E96C61911F14470DFE11A77D35BB28B"
+  },
+  {
+    "path": "lib\\domain\\models\\json_fields.dart",
+    "sha256": "C39645A44A808B5E2F158069975D9FE439A465B93820C0A4C58D4EE46693B328"
+  },
+  {
+    "path": "lib\\domain\\models\\models.dart",
+    "sha256": "7A6B7EBEBF696FFFFDF91D74BC785127F97D2527AA7844BF70B1B8A89085D51D"
+  },
+  {
+    "path": "lib\\domain\\models\\session.dart",
+    "sha256": "543C013DD227D99220E53D840D728DE0A049D3EC37E67DF1A5D0999046542066"
+  },
+  {
+    "path": "lib\\domain\\models\\speaker.dart",
+    "sha256": "5F5E3B1524E65FF46915CAD17FAD9742AA3C6B66D616F584350E7907C60406C3"
+  },
+  {
+    "path": "lib\\domain\\models\\turn.dart",
+    "sha256": "6C9FA867ACFD5ED23905C4A62EA4CCE83139BBBAEF431A9CFE50E28F865B94EA"
+  },
+  {
+    "path": "lib\\domain\\search_text.dart",
+    "sha256": "757C4AD39C371A8A915BE7B29911D4F67BE786276EBD0A9B9641D9B37C015D1D"
+  },
+  {
+    "path": "lib\\domain\\turn_feed_merger.dart",
+    "sha256": "33B4BDA82BB06B62C1D037B694023AEA3AFBC6B0258933E952ABE89159D88DDD"
+  },
+  {
+    "path": "lib\\l10n\\app_en.arb",
+    "sha256": "0E0725708D92C8F6E759E03FB8957C0CCF4A053635B6023E5DCA5207EB5683C3"
+  },
+  {
+    "path": "lib\\l10n\\app_localizations_en.dart",
+    "sha256": "2624F7D9406A85BD727959E7F46135F57B9C97E4B1BBCEFE98D1C75BAD491D46"
+  },
+  {
+    "path": "lib\\l10n\\app_localizations_vi.dart",
+    "sha256": "653B091567795E52C0F712F10BDB2E4CA8877EE9130BB8C0725089FE6540B3FC"
+  },
+  {
+    "path": "lib\\l10n\\app_localizations.dart",
+    "sha256": "FAAB295E1AF01C7DD0D3C33C496637C323731BA723BAB6825A8926CFB0715EA8"
+  },
+  {
+    "path": "lib\\l10n\\app_vi.arb",
+    "sha256": "65D5529BBCDC17E8F55EA02FCA8D31ECA6AA0777346A3B73D692C14F7934A0E1"
+  },
+  {
+    "path": "lib\\main.dart",
+    "sha256": "FC0046ADED5C69D40DA41D5885001A5C77B2149291664C76218DDD9BC1D65674"
+  },
+  {
+    "path": "lib\\ui\\core\\l10n.dart",
+    "sha256": "0315DAA9FE13CF7A1B038082383A11020A8F30433E0229154CFE50E5F7BA5F15"
+  },
+  {
+    "path": "lib\\ui\\core\\theme\\app_theme.dart",
+    "sha256": "877A8707E87E2553CA6A756383E3F44BFD68DDB9F472C87AE5E79CCDC5C51384"
+  },
+  {
+    "path": "lib\\ui\\core\\theme\\app_tokens.dart",
+    "sha256": "FB6422307D27A7E4B02C54BB5EA0EFE3EC31916CEE223E1DCEDB0F3F8036B588"
+  },
+  {
+    "path": "lib\\ui\\core\\widgets\\adaptive_scaffold.dart",
+    "sha256": "35441C257419A2490012F7DA07D58B139F124CA1AD6FFD8F17873AF1BF90FAB1"
+  },
+  {
+    "path": "lib\\ui\\core\\widgets\\meeting_minutes_dialog.dart",
+    "sha256": "6114B23B23C87384F7DD0AB5E2D0B9D22094EDBDAFF2DBE221B69D2E3892FCEF"
+  },
+  {
+    "path": "lib\\ui\\core\\widgets\\state_view.dart",
+    "sha256": "B1BEA8850B500B8C7094B32566757F09676CDD213A6A79030205A6A9CA6DF663"
+  },
+  {
+    "path": "lib\\ui\\core\\widgets\\turn_row.dart",
+    "sha256": "DE16F590E81C29C986D082DEF3F3FD1A89E1CB643567EDF28E6A767FFEDC9F01"
+  },
+  {
+    "path": "lib\\ui\\features\\auth\\sign_in_screen.dart",
+    "sha256": "CC06731C2D30009724B2B10830C66E7155314026FDB877392F63E908727B2E3C"
+  },
+  {
+    "path": "lib\\ui\\features\\live_session\\live_session_screen.dart",
+    "sha256": "0FFB266124DC62DD1E0CE3D03FB7160744B7C37E44E906E7A00D724A89B63791"
+  },
+  {
+    "path": "lib\\ui\\features\\live_session\\workspace_view_model.dart",
+    "sha256": "78E5F5DE98202313F3D6A963F8181F1A0171E7648126283199782A0AB4E1E786"
+  },
+  {
+    "path": "lib\\ui\\features\\search_glossary\\search_screen.dart",
+    "sha256": "C6A0526F941729260679EDB241AB1689C82520AE8FD931C068A3B4412E20C6CC"
+  },
+  {
+    "path": "lib\\ui\\features\\sessions_devices\\sessions_devices_screen.dart",
+    "sha256": "AF015F8E0A6DC1F2DD66B4F0C935A3D08D83A566A8BB5A3AC7058215FD8CB9CE"
+  },
+  {
+    "path": "lib\\ui\\features\\settings\\settings_screen.dart",
+    "sha256": "DE47E2784C77195B7F5E8FE01711802795DCC251A7327330C25FB53506395D2C"
+  },
+  {
+    "path": "lib\\ui\\features\\settings\\settings_view_model.dart",
+    "sha256": "24BADF0CDEC461170761A71499ABC8B4D638744939F97FAC3E0C9D271093F6D7"
+  },
+  {
+    "path": "pubspec.lock",
+    "sha256": "4AD78327B8198F0761AA3BF2A997BFF04A8C4D60818E8194AA0D426FB7F08392"
+  },
+  {
+    "path": "pubspec.yaml",
+    "sha256": "750BD5D6C4B5E51EFE5E82CF6113A23D899D40D8146559BF5DCDB2C2DD290113"
+  },
+  {
+    "path": "test\\support.dart",
+    "sha256": "B71E09C156BA188E0A26199542E48A30740ED66CB39F15A0947D9A864D2379CA"
+  },
+  {
+    "path": "test\\unit\\domain_test.dart",
+    "sha256": "AE43F403F09236C0B7DE2E489E9ED907430776875F21CB8AB059691550F162BF"
+  },
+  {
+    "path": "test\\unit\\live_services_test.dart",
+    "sha256": "15D2F0DCAAFC39B477758B0B572944A260BFE94AA99113259A832A09F7DADD93"
+  },
+  {
+    "path": "test\\unit\\view_models_test.dart",
+    "sha256": "47228C30E2BE65B04C936EE0E0C6FA884D802DE488515198A8F9A86DB08FEC6E"
+  },
+  {
+    "path": "test\\widget_test.dart",
+    "sha256": "5AA34FD9F2237D8CDA8441421735FB84A15082963EE458EF7CE6E4BA4158201C"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\install_media_pack.ps1",
+    "sha256": "BC20F049BADF021E3A53BDB4156603CAA5EF482C9A9A251F927605E676A44171"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\install_webkit_wsl.ps1",
+    "sha256": "BC61BEDA37A808EEF27D39CE684BAA792F6D17737A25A432B1A84D3B591AB815"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_chrome_beta_linux.sh",
+    "sha256": "DC8C22B9DDE76583CECE2857575B88094299615F3136A3C598149710C45DEE3A"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_chrome_beta_mac.sh",
+    "sha256": "A92EAEB4EBCF5633A4E9C981481E14C80764FC81B6FCBC0565398E50FF319433"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_chrome_beta_win.ps1",
+    "sha256": "B6D9E44742FEAFB98D5EDC56FA20042949973CF30D141A1C5B4FB384096967C5"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_chrome_stable_linux.sh",
+    "sha256": "DC72AB3567A4CE43BD8353D4ECF41F1D9C03E870169367CD3ED9043AABF67DD1"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_chrome_stable_mac.sh",
+    "sha256": "BB43A96C192A6CC81524ADE0264686FFF7809C019A89F7DB0A9849635879C3BE"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_chrome_stable_win.ps1",
+    "sha256": "3D96C4E2F4EBBB3FAD44CF3BA58D9CF90AF1C9FB3073E3B27D45A74CF005515B"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_msedge_beta_linux.sh",
+    "sha256": "10B26F35DBC2000B94EDF1172D803A29C5873A4EB8D523AFBC687997B642767E"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_msedge_beta_mac.sh",
+    "sha256": "0036D738BC90D686100D81F328BA0003BF07863F5500B792C8DA391D149750FA"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_msedge_beta_win.ps1",
+    "sha256": "B173C378A59F0CC38033CEE702DE1F44F09276C9B2270D1A650EBE66EE312433"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_msedge_dev_linux.sh",
+    "sha256": "00E4947E7A4F8339C6DB09C87976D808583C07F9179E4AA7694D88614B82FE95"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_msedge_dev_mac.sh",
+    "sha256": "6F899E3B311F742C24CA37FF9E32298E8290514FFC14BF588CC51556A29DA4C0"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_msedge_dev_win.ps1",
+    "sha256": "46F7F98C81CB0ABE687D7F4A5AFEA9B897A38D2A6DD6F6662FBD847F7A22BD51"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_msedge_stable_linux.sh",
+    "sha256": "EC0A31A5F09C565E108473A1850895A4458AB00C713AC1DE3AA2001912E4668F"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_msedge_stable_mac.sh",
+    "sha256": "3AF1E893527FF2257AA2DBC3B259A053B92F45C3EADB13E38EBA46E87902655D"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\bin\\reinstall_msedge_stable_win.ps1",
+    "sha256": "40BB5FCBFCEBBBE2CE43C6E736E7C5DEEFC5BE03B6E9C6914423C06EC1F591BE"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\browsers.json",
+    "sha256": "38368519E09A8A988FDFDCC5B352D269BEE040D4536C1CBD0EDE48FFA8DDE4A4"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\cli.js",
+    "sha256": "7C46F799363EEE3E0BB7A7D7C870A92316A1601BF6FDA780B656DF4209542AA9"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\index.d.ts",
+    "sha256": "7A8EC10B0834EB7183E4BFCD929838AC77583828E343211BB73676D1E47F6F01"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\index.js",
+    "sha256": "A58FB2CEC4293E7DCF73C58A179898A4F3986666451A19DA4E731FA3AF63265B"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\index.mjs",
+    "sha256": "3D36E2132D3C8B62397D23F0BB4177336AAEE503203AE2A2C90FBEB5BF3317DD"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\bootstrap.js",
+    "sha256": "39DD64CC9472275D1B25C170FEFA2A98353BCCA598B741788FAAC2E6E15FC737"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\coreBundle.js",
+    "sha256": "874451B4E7ACF90CDA4330BE42DB2259C9E5036C22150F18016F04768434234C"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\entry\\cliDaemon.js",
+    "sha256": "062F256FB29A7BF91793A014B9C3F1F9CF2DC6B12E40A8A2EBBA88A630AE16A0"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\entry\\dashboardApp.js",
+    "sha256": "209962C6EAEEF11629F226D6A2AB33EC7A2480754242B6E19590A9E6EB71D126"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\entry\\mcp.js",
+    "sha256": "CC87DC0020CB41CAEBBF04F50E42BC7835B033A6D80E9C3F0A3D0B3DBDF341C7"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\entry\\oopBrowserDownload.js",
+    "sha256": "87567CDBD67DD2F50BB232D47D3784701ECE7C81E39C0287BB7D1B466B68CF06"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\package.js",
+    "sha256": "9F938E1D44A0DD231B1660CA62F7DAE964859B79CBDC370B8542C5D375CA3C05"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\server\\chromium\\appIcon.png",
+    "sha256": "6BA994F05C5CF18E22D9B6BEF9898FBDEC6AD4D4D77F5187D0609CB42D72D01E"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\server\\electron\\loader.js",
+    "sha256": "552F6096D53D0C29C815C1CD342EA898F250199EC3EAB83FAC3B826D4DF1F3CA"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\serverRegistry.js",
+    "sha256": "38025F08F335705B099B9F188BF45B5908A56A722825FE895B1E90F56D5595B6"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\serverRegistry.js.LICENSE",
+    "sha256": "3098A6EFCBC11752CBDF6075FA65480F5470F78C8D981FAB9C0796DC9A41CEFE"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\cli-client\\channelSessions.js",
+    "sha256": "C1C54C5AD64D0107B21312A91CE165489651646AC9DD88A2D9F47B12265B4F88"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\cli-client\\cli.js",
+    "sha256": "3F9694E461EF0D6EBAB068FDF3DA98E1F3BCE7CD4D2C32E667F2D0FB218C6472"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\cli-client\\help.json",
+    "sha256": "FB7A0D46C08D5A2856A5CEB1D33F39425C9094F2769465DDFA0094747FADFAFF"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\cli-client\\minimist.js",
+    "sha256": "9430489EBC06FD02231DCCFE844516F743E812A9AC4FE8E6748A67718738851C"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\cli-client\\output.js",
+    "sha256": "DE5701D6DBA77B3C77471C3E81AD901DFD1A9122D38F25F5C06FA1356DC002B6"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\cli-client\\program.js",
+    "sha256": "C22D2D11C862DF198228D9612E6BF6D42D86079D0445F151F0EFA9A26D034189"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\cli-client\\registry.js",
+    "sha256": "4976CD5B2B3A25572CC1A4B5F055A756DACD4CC1B19D48987EE3253428E759B8"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\cli-client\\session.js",
+    "sha256": "8C3F9AFF3FAB537771CB560E1BAD3E417E16B3315B7A3DC10A305FAECA3F6024"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\dashboard\\appIcon.png",
+    "sha256": "38037BCF18C7F9B950DA2E1A2D8800D38FB27637CCDA293D38368A3704B67F18"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\element-attributes.md",
+    "sha256": "BF19AA4671E0A50A0FEFA9C790F39124E803060EEFE395042B723C29FCB7FAA2"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\playwright-tests.md",
+    "sha256": "C5B0719FEF2CFDFF50BD744051B2F9AFC119775DB4B48E9B2882C1CF3886797C"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\pr-attachments.md",
+    "sha256": "24B118E74598BE72E73E24FE223D295B9099C85B1860A7C8F6E5690C9038FA2A"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\request-mocking.md",
+    "sha256": "54E801C9663FC2B6D68CEB058CB1C360724C2499F42ACC7852A68E83E5B5F37C"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\running-code.md",
+    "sha256": "EAC97E0B77E723F8B1D7B64F276F92EFA72F74453F45A805352D27EA1853A495"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\session-management.md",
+    "sha256": "A4F16271F95D3EEC7BC56E659D8ADBB8F6AD7D603A6FA15EFDCDD071A50C6CE3"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\storage-state.md",
+    "sha256": "71E90F774B5A7D61367F2336940F30BE7C5693D43197B63D1154634B99AE5045"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\test-generation.md",
+    "sha256": "B9C5DDA349A469B9ABF9F10F3787135E6521F433F5743DE399A164E14E76F7CE"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\tracing.md",
+    "sha256": "4E397E16E6BD92D8696CB815C4EE6DC4CE0BE1DA9E760E261A9C30B44C7857C7"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\references\\video-recording.md",
+    "sha256": "1C800B897824CB54394C34265D8EBFFDBB530ADFC8D612C5D798B667A1799F48"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-cli\\SKILL.md",
+    "sha256": "B07A6CBE4E5B638046FE0B9DF0E84783CB9899F0AED3DB1EEF915601C3260A64"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-component-testing\\references\\gallery-spec.md",
+    "sha256": "0CA25DDE6112EB379F56EB618585B64DC2DFD13C2F7F956AC7EABBD76A68912B"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-component-testing\\references\\migration.md",
+    "sha256": "BC3A336F7970BB7455FA5A38F937E45B35FB0C18D6C3B9F37916A4FF757B7ACC"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-component-testing\\references\\react.md",
+    "sha256": "54AF9CC1CDB6D4CCDB8E811C0ABB29B960D5C9304F4DF7D1DCF9B8DF3F973102"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-component-testing\\references\\typing.md",
+    "sha256": "C511025B5C9B02D7F49034A5613C8B478193BF60C90EA6DDDB3FAF9C6985C82B"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-component-testing\\references\\vue.md",
+    "sha256": "D1B129F126C700702A3C00AD8EB6C86898BC941C29A656C1191EB7230650BF8B"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-component-testing\\SKILL.md",
+    "sha256": "60F57B31767D562C30CC5332081418C2945F4D9C998EFA6E09191333654DD429"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\skills\\playwright-trace\\SKILL.md",
+    "sha256": "C76D28244C05A6474F6030213127CD62253208B06430EA2378576F0669DB2C9A"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\utils\\extension.js",
+    "sha256": "404AE19E57A7C7C5ED3E6ECF9DF26A3FCF95867250732F954823078CCB879E63"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\tools\\utils\\socketConnection.js",
+    "sha256": "973C2BEA70A1F1445F4673F99E9FA351E50A2EC9FD93D7381B2C41BB4DE764DD"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\utilsBundle.js",
+    "sha256": "897440163BE29EA4C73C6203CE2FC244AEBB2916839D37B8591A94B72D929A0A"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\utilsBundle.js.LICENSE",
+    "sha256": "0B85CF59012E8A11C869ED21B61724E934F10222DFB29E95412BF0B8A8D341B1"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\assets\\codeMirrorModule--QdMvsKi.css",
+    "sha256": "20BE824A82832B62CC04642D31DA3C609FD280B23F1CDCB1E622C4F40AAC5AB8"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\assets\\codeMirrorModule-D5SeAdMv.js",
+    "sha256": "E1D0184CFEF64D586DB5A8760DEF0FE21EAC11D751E59AAA2BF9D45616FAF669"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\assets\\codicon-DCmgc-ay.ttf",
+    "sha256": "0F1D5219934E96E83B8DB162D60B4D8C09B5DE1E7D38031CBAFE4A3C0F2889C9"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\assets\\firefox-1bWoP6pv.svg",
+    "sha256": "3F3742D1E78C0DB6C2D3531250F70C30675EE5310DE32FA89BEFAF738C54EFD0"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\assets\\firefox-beta-k3eOH_eK.svg",
+    "sha256": "7EAB5FFDC25903BA33A7202F7FFFA1999F119C7BE45A39E9E703C118904F917A"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\assets\\firefox-nightly-Cp5nfeDT.svg",
+    "sha256": "F311C074B0FA999FCD6B73441301FB54EE87A48FF3BF05F318647928110476DA"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\assets\\index-BnQkOdFO.css",
+    "sha256": "61E4F8A0250F9570461C644A44269170D20D7E0C09F8FB2CFC3F172EF1528D7A"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\assets\\index-C_gcIYdA.js",
+    "sha256": "CEF8856224DAFFB1872D6510EACA5EF6E9DC4F24C8DCFF24E9DC00D592D8B4D8"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\assets\\safari-na3_-uQk.svg",
+    "sha256": "80FD72CA5EB8545F1981277B31F4F92951D469D4EFEBD078E4086B676FE517DC"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\index.html",
+    "sha256": "5648D7B798176F9EA70F1D644E0097F04A27403CA1CA32E247AAEA20857BDB42"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\dashboard\\playwright-logo.svg",
+    "sha256": "511524A1C145819303A18FB71870A4307C3E740F9E9722F7686A2B42B0995B6C"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\htmlReport\\index.html",
+    "sha256": "CE7C098020A0EB9CE10EDD416245EA6DA50DFEAAB18DFD0A2176979D22643BE6"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\htmlReport\\report.css",
+    "sha256": "D98A244BF950333ADE383B109E97D396F970F650B20F2E5EF5ECC2740205DFF7"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\htmlReport\\report.js",
+    "sha256": "1B5C5D6A5A192D029BB78F9D4FB9B06DAF3625A6FFB1D9F87AC10FAF03132843"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\recorder\\assets\\codeMirrorModule--QdMvsKi.css",
+    "sha256": "20BE824A82832B62CC04642D31DA3C609FD280B23F1CDCB1E622C4F40AAC5AB8"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\recorder\\assets\\codeMirrorModule-ClnuDfLq.js",
+    "sha256": "C9D222C4BF9A25448DBA761FD72C3FD205B2A99A09649316476E3E912D6F887B"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\recorder\\assets\\codicon-DCmgc-ay.ttf",
+    "sha256": "0F1D5219934E96E83B8DB162D60B4D8C09B5DE1E7D38031CBAFE4A3C0F2889C9"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\recorder\\assets\\index-BwOPSdeb.js",
+    "sha256": "94D99AE4C0E60394FBA226160F02E59940EED2CEF6E5BDB189719D3E51A09B45"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\recorder\\assets\\index-BZpYJZ-P.css",
+    "sha256": "CC24563B96F286614B88F74DA413E9984DE263227971C4CDFABE1F73BE095514"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\recorder\\index.html",
+    "sha256": "97F49B8D3A03D7AD4129BCBD1F7F3FB5A7A5DEA1837B16B9A3C1BAAB075E42AF"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\recorder\\playwright-logo.svg",
+    "sha256": "6B0A4367BDEAB10995BC239278F04C68C10E48ADBEC15E799E01909A0D66DCB9"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\assets\\codeMirrorModule-DNqxPF-E.js",
+    "sha256": "53102E1A7795F44C51B4F4172F9493D94922892A1F5CEFE31EDF50278E0B89CD"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\assets\\defaultSettingsView-BQT9Z6FV.js",
+    "sha256": "807A114BCF1E58A0F46A931B42AE3B94B1BA049D3D6A308F869DEA12E9D15034"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\assets\\rolldown-runtime-QTnfLwEv.js",
+    "sha256": "5DB5BA82EEF00D1DEE7E86E663098C9427D01183A88D357437DAFF295AEC3E75"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\assets\\urlMatch-Cgl6axSs.js",
+    "sha256": "2D35D162CC21790C6ADC218FBD1C3EF77865646B50F60157E04715F48974D182"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\assets\\xtermModule-Cv6bi7od.js",
+    "sha256": "D9711A3D5B304FCCF3252A2E6B7D471B5A9903AB61AE265A7AFEC9166E17991C"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\codeMirrorModule.-QdMvsKi.css",
+    "sha256": "20BE824A82832B62CC04642D31DA3C609FD280B23F1CDCB1E622C4F40AAC5AB8"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\codicon.DCmgc-ay.ttf",
+    "sha256": "0F1D5219934E96E83B8DB162D60B4D8C09B5DE1E7D38031CBAFE4A3C0F2889C9"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\defaultSettingsView.C8BeHuxd.css",
+    "sha256": "278101B68AB48EE6323A6AFBF4E0E629324E10E96902A62A0875643A1BBA3D94"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\index.B_TqY17P.css",
+    "sha256": "08A212FCACAE1866F44F065654AFCC4C7D03409C68C74B3315C5BDA17A0CA003"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\index.BY2vkw8A.js",
+    "sha256": "03747A9E732DA1E50A15438830D0E98C791C8DF4F7EFEA49DD24F628951BC77F"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\index.html",
+    "sha256": "8C62D0ABBC39BE5ECBFA799CDFD181A53D92F93C08C8BFBE622C2E96FECE9A95"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\manifest.webmanifest",
+    "sha256": "D8540500603A32A39FE7E5A0375DC0F9EBAFD11118E06A846DB7EFC608223AB9"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\playwright-logo.svg",
+    "sha256": "6B0A4367BDEAB10995BC239278F04C68C10E48ADBEC15E799E01909A0D66DCB9"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\snapshot.-ChLTbql.js",
+    "sha256": "339B2B5C67EF769F60FE959F78A3CFA42B2B8833E30F19CD32BF5194EFE833B6"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\snapshot.html",
+    "sha256": "7B889F89C715EADD359D10462E3D8B6292CC632A7A86DE75B07E8FC9934D1972"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\sw.bundle.js",
+    "sha256": "F2A3172345FBF372075D51204139002FE80DC573714A5C7508B581C049F94ACA"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\uiMode.CyMfwkXJ.css",
+    "sha256": "FB403CF0B07007BC1D771E29737F7408924DA300E2FAB8B289A3EF2E8FC08D7B"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\uiMode.DuLwZHRf.js",
+    "sha256": "185EFD95559D290F77CB5BB7C4EFD58AEB8F0F74A5AE0B31D40D7A5413F0314C"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\uiMode.html",
+    "sha256": "777B88825DACADA77675168A4B44E17406992B85C7245CDDE8588012CC42BA8B"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\vite\\traceViewer\\xtermModule.kHJ-D0s7.css",
+    "sha256": "0DD60056134E6A2994A86B59A1E9789B9F04E92924DA109AEF8C923ACAF08CE5"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\webp_codec.LICENSE",
+    "sha256": "995C7EE35ACEB7666829B7A501CA89C0864E12B493C1174B155774AB1E03D831"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\webp_codec.wasm",
+    "sha256": "164CD9583A3E4D081F767D3B41FF0A730443DC7535FCC5CAFF83561463384B79"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\lib\\xdg-open",
+    "sha256": "7D759D54F0D4CE1BEEB34EE62C587985B5042374E8DE237B0DCB8CD47AA698CF"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\LICENSE",
+    "sha256": "45873D00A0DD243596DEB4AA23B2493B3D1F0671921BF2538EA431D7380220EB"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\NOTICE",
+    "sha256": "6D602191187B35B9B01D2CFFA01C8469C2C8D9DE8A96F1BF868E0F264F51C81D"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\package.json",
+    "sha256": "8243AE9FE675146825391EBA8E2B06DB88EA5EC94B8291A7394525965F3E7A32"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\README.md",
+    "sha256": "D16FF7F8E38FA1FC954F695AD551CDC118D9C9BDD5F3D83203901F4C317D7D7E"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\ThirdPartyNotices.txt",
+    "sha256": "A549D329BAD8806FE279F0ECAE0FC0270DEC7E7C2DC8EC10F90E394F7C32B144"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\types\\protocol.d.ts",
+    "sha256": "DF8FCB60F2FEC7B482125AE69A99228ECC731A15C6452698B65A4AE27A3D865E"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\types\\structs.d.ts",
+    "sha256": "C9B9179B7291C8562EB0FB781219DDBDCF36149EBD7BD355E5B4A553D6B60B81"
+  },
+  {
+    "path": "tools\\browser\\node_modules\\playwright-core\\types\\types.d.ts",
+    "sha256": "345BF3CB397FAFE89A44A170C0EAC639ED620A2E3FDE3F09FBAD8C6DD29022CE"
+  },
+  {
+    "path": "tools\\browser\\package-lock.json",
+    "sha256": "61468F80011155F33E6B70C1053BD3B0C8D6231B36A2E6EB139BFA784D4BDD83"
+  },
+  {
+    "path": "tools\\browser\\package.json",
+    "sha256": "CDECAB6ACBF17B8134CC568BEC741B6D55731FE62C4514B615DE39098831D10D"
+  },
+  {
+    "path": "tools\\browser\\smoke.cjs",
+    "sha256": "1A13046C6A322CD15234C106E745CA385D8EE24B729EC54E94727484950415E2"
+  },
+  {
+    "path": "tools\\verify.ps1",
+    "sha256": "CEB76B9954B7DB0116ACDD953D8EE66A52369A0CBEBEC7E48D7FF3B5078F7901"
+  },
+  {
+    "path": "web\\favicon.png",
+    "sha256": "7AB2525F4B86B65D3E4C70358A17E5A1AAF6F437F99CBCC046DAD73D59BB9015"
+  },
+  {
+    "path": "web\\icons\\Icon-192.png",
+    "sha256": "3DCE99077602F70421C1C6B2A240BC9B83D64D86681D45F2154143310C980BE3"
+  },
+  {
+    "path": "web\\icons\\Icon-512.png",
+    "sha256": "BACCB205AE45F0B421BE1657259B4943AC40C95094AB877F3BCBE12CD544DCBE"
+  },
+  {
+    "path": "web\\icons\\Icon-maskable-192.png",
+    "sha256": "D2C842E22A9F4EC9D996B23373A905C88D9A203B220C5C151885AD621F974B5C"
+  },
+  {
+    "path": "web\\icons\\Icon-maskable-512.png",
+    "sha256": "6AEE06CDCAB6B2AEF74B1734C4778F4421D2DA100B0FF9E52B21B55240202929"
+  },
+  {
+    "path": "web\\index.html",
+    "sha256": "1FE6E9A49D7B09CFBFC295504B0C6F64CFBE559E11C58EF88A6B236D7661809D"
+  },
+  {
+    "path": "web\\manifest.json",
+    "sha256": "5FB9B81A014720EFAFD7070B848D9422B64CAE2D249F6E567897C78EAEF99FF0"
+  },
+  {
+    "path": "windows\\CMakeLists.txt",
+    "sha256": "E0527287A006F00AFBDBD8AD52B9F8BD482DD2A89C03DBE93AA3EC178EB90C80"
+  },
+  {
+    "path": "windows\\flutter\\CMakeLists.txt",
+    "sha256": "BD05E3268B2F246BCBAFDB778165FE67A7BAFDBA04EB73599502563A67B8AE7E"
+  },
+  {
+    "path": "windows\\flutter\\ephemeral\\generated_config.cmake",
+    "sha256": "736D60650D4430474DA6BB6F043BB5076193BFD12C1709F1DC303E7EEE2E4AAF"
+  },
+  {
+    "path": "windows\\flutter\\generated_plugin_registrant.cc",
+    "sha256": "82E02567F2FAF5E732DC92A2FB0D01104F7BA8C48973F8CFD41A860B4FAC3F3B"
+  },
+  {
+    "path": "windows\\flutter\\generated_plugin_registrant.h",
+    "sha256": "DBC11635D7B1BA1887ADF40DF5B83D634E9C3AB0BEE34510C71528BB4D73602A"
+  },
+  {
+    "path": "windows\\flutter\\generated_plugins.cmake",
+    "sha256": "3F02C11F2D7C72D742DD5B3871DEF3DC815F3AB70615D4A3293E15E7B45EB0E7"
+  },
+  {
+    "path": "windows\\runner\\CMakeLists.txt",
+    "sha256": "D765FDD05F63AD099E585A2CCED0CBFF13EC3229B7DE68C8681B2107DB850089"
+  },
+  {
+    "path": "windows\\runner\\flutter_window.cpp",
+    "sha256": "D615EEDC06AE37321E59C2C00C7687D1887DCD97904EB7225FAFD8DCB5B83DA6"
+  },
+  {
+    "path": "windows\\runner\\flutter_window.h",
+    "sha256": "0252B804F5DA380C7709CBE1DAFF2B8D18DAF6C49D7E6DD43E5AF3C99C19F56C"
+  },
+  {
+    "path": "windows\\runner\\main.cpp",
+    "sha256": "4E8CEA2DAE5983E4B2E30A6846511182CDF710B21793DB0196A25D64F06514F2"
+  },
+  {
+    "path": "windows\\runner\\resource.h",
+    "sha256": "D0E8BF7835468B4B6B1F8F0747F2E8F25C19841F2DF2AC60AAA584DDAE3AA7C6"
+  },
+  {
+    "path": "windows\\runner\\resources\\app_icon.ico",
+    "sha256": "C098D3FC85CACFF98B8E69811B48E9F0D852FCEE278132D794411D978869CBF8"
+  },
+  {
+    "path": "windows\\runner\\runner.exe.manifest",
+    "sha256": "639A56233FCD8CBCB8BBEFCD93E4680EC2664F32D9ACFB3D2EC1D8726A96E090"
+  },
+  {
+    "path": "windows\\runner\\Runner.rc",
+    "sha256": "01C269F5E9F2CCC726BFE7AE9D2E47B598895D9E774FC57C77421776E9AD3A99"
+  },
+  {
+    "path": "windows\\runner\\utils.cpp",
+    "sha256": "A128B67B9F3C2579E2ECEF5B0DDE2C33F222A097CDFE5DA2A3067C73D1485B39"
+  },
+  {
+    "path": "windows\\runner\\utils.h",
+    "sha256": "832E246B6758253F89016FB0374B30791242E97AD950D27FC678B3D9FEACFDC4"
+  },
+  {
+    "path": "windows\\runner\\win32_window.cpp",
+    "sha256": "4E4F4DCF8E86EA6E097562CB3476039E693449BD8045367538AFEE579C017511"
+  },
+  {
+    "path": "windows\\runner\\win32_window.h",
+    "sha256": "D154CF89BA85F820631A9B5BEDACBE64FC5815E428FE6BC5DA579CE649F69841"
+  }
+]

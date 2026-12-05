@@ -1,0 +1,31 @@
+{
+  "startedUtc": "2026-11-23T12:09:37.966Z",
+  "endedUtc": "2026-11-23T12:09:50.639Z",
+  "browser": "158.0.8127.36",
+  "command": "node tools/browser/smoke.cjs supabase-reply-wave-20261123",
+  "url": "http://127.0.0.1:8765/",
+  "target": "built Web release; isolated headless Chrome with default graphics (Light + Dark, Desktop + Mobile)",
+  "status": "PASS",
+  "checks": [
+    "Desktop Light Demo shows left/right conversation bubbles, original audio, in-app recorder, and expandable Xem bản dịch",
+    "Real UI adds a sample turn (processing -> complete)",
+    "Per-turn reply quotes parent turn, translates glossary term, and per-turn delete removes the reply",
+    "Sign-in screen connects to configured rahgtyduxampufklgbbf.supabase.co project",
+    "390x844 mobile Light render captured",
+    "1280x800 desktop Dark render with minimalist TurnInspector waveform (no PCM16/title tag) captured",
+    "390x844 mobile Dark render captured",
+    "Meeting minutes dialog generates concise skill-driven summary and Markdown minutes",
+    "Meeting minutes dialog deletes saved minutes and regenerates cleanly",
+    "Create conversation omits Số lượt lịch sử and saves cleanly",
+    "Add speaker accepts custom free-text role (Phản biện)",
+    "Sessions & devices screen shows labeled per-session actions and minutes status on desktop",
+    "390x844 mobile Sessions & devices render captured",
+    "Glossary omits ĐT–VT and không cần dấu, capitalizes EN/VI columns, and adds terms cleanly on desktop",
+    "390x844 mobile 3-column glossary table render captured",
+    "Settings screen omits Connection section and keeps Appearance cleanly",
+    "Select all and bulk delete clears all Demo sessions after confirmation"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshotDirectory": "D:\\hieu\\app\\.impeccable\\review"
+}

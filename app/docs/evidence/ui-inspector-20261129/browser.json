@@ -1,0 +1,28 @@
+{
+  "startedUtc": "2026-11-28T22:00:31.845Z",
+  "endedUtc": "2026-11-28T22:00:48.978Z",
+  "browser": "158.0.8127.36",
+  "command": "node tools/browser/smoke.cjs ui-inspector-20261129",
+  "url": "http://127.0.0.1:8765/",
+  "target": "built Web release; isolated headless Chrome with default graphics (Light + Dark, Desktop + Mobile)",
+  "status": "PASS",
+  "checks": [
+    "Moved original audio, VAD speech/noise chart with legend, and bottom delete button into TurnInspector without sequence number",
+    "Per-turn reply quotes parent turn, translates glossary term, and TurnInspector bottom delete removes the reply",
+    "Sign-in screen connects to configured rahgtyduxampufklgbbf.supabase.co project",
+    "390x844 mobile Trang chủ conversation list render captured",
+    "390x844 mobile Light conversation drill-down, VAD inspector sheet, and back navigation captured",
+    "1280x800 desktop Dark render with minimalist TurnInspector waveform captured",
+    "390x844 mobile Dark render captured",
+    "Right-side Summary icon opens dedicated Key Points Summary dialog and copies summary",
+    "Right-side Minutes icon opens dedicated Markdown Minutes dialog and deletes cleanly",
+    "Create conversation saves cleanly without sub-sessions",
+    "Dedicated Devices & Speakers tab adds speaker, attaches via session picker + notification, and deletes speaker cleanly",
+    "Glossary CRUD works cleanly on dedicated Tra cứu tab",
+    "Settings screen omits Connection section cleanly",
+    "Select all and bulk delete clears all Demo sessions after confirmation"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshotDirectory": "D:\\hieu\\app\\.impeccable\\review"
+}

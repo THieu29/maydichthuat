@@ -1,0 +1,429 @@
+{
+  "@@locale": "en",
+  "appTitle": "VTrans",
+  "live": "Transcript",
+  "sessions": "Conversations & devices",
+  "search": "Search",
+  "settings": "Settings",
+  "demoBanner": "Demo · Offline sample data, not live device activity.",
+  "liveBanner": "Connected · Your workspace",
+  "workspace": "Interpreter workspace",
+  "sessionTitle": "Thesis progress · RF receiver",
+  "noSession": "No conversation",
+  "chooseSession": "Select conversation",
+  "refresh": "Refresh",
+  "loading": "Loading data…",
+  "retry": "Retry",
+  "loadError": "Could not load data. Check your connection and retry.",
+  "emptyTurns": "No turns in this conversation",
+  "emptyTurnsBody": "Choose another conversation, record in the app, or add a sample turn to explore the bilingual transcript.",
+  "addDemoTurn": "Add sample turn",
+  "newTurns": "New turns · Jump to latest",
+  "older": "Load older turns",
+  "original": "Original",
+  "translation": "Translation",
+  "teacher": "Lecturer",
+  "student": "Student",
+  "other": "Speaker",
+  "processing": "Processing",
+  "ok": "Complete",
+  "noSpeech": "No speech",
+  "error": "Processing error",
+  "waiting": "Waiting for translation…",
+  "inspect": "Turn details",
+  "inspectHint": "Select a turn to inspect terminology and processing time.",
+  "close": "Close",
+  "glossary": "Glossary",
+  "latency": "Processing time",
+  "notMeasured": "No measurement in the sample data",
+  "speakerMatch": "Speaker similarity",
+  "identification": "Language identification",
+  "audio": "Play audio",
+  "audioUnavailable": "Original audio requires an app recording or a live conversation.",
+  "upload": "Upload WAV",
+  "liveOnly": "This feature requires a live conversation.",
+  "sessionList": "Conversations",
+  "devices": "Devices",
+  "speakers": "Speakers",
+  "newSession": "Create conversation",
+  "editSession": "Edit conversation",
+  "titleLabel": "Conversation title",
+  "translationMode": "Translation context",
+  "independent": "Independent",
+  "glossaryMode": "With glossary",
+  "glossaryHistory": "Glossary & history",
+  "historyTurns": "History turns",
+  "languageLock": "Language lock",
+  "automatic": "Automatic",
+  "save": "Save",
+  "cancel": "Cancel",
+  "saved": "Saved",
+  "invalidTitle": "Enter a title between 1 and 200 characters.",
+  "invalidHistory": "Enter a whole number greater than or equal to 0.",
+  "bind": "Bind to selected conversation",
+  "unbind": "Unbind conversation",
+  "unbound": "Unbound",
+  "lastSeen": "Last seen",
+  "sampleDevice": "Sample device · no live telemetry",
+  "enroll": "Enroll speaker",
+  "searchHint": "Find text or terms…",
+  "searchTurns": "In transcripts",
+  "noResults": "No matching results",
+  "appearance": "Appearance",
+  "systemTheme": "System",
+  "lightTheme": "Light",
+  "darkTheme": "Dark",
+  "language": "Language",
+  "connection": "Connection",
+  "demoMode": "Offline Demo mode",
+  "demoNote": "Demo works without an account. Sample conversation changes last for this run only.",
+  "supabaseUrl": "Supabase URL",
+  "publicKey": "Publishable / anon key",
+  "apiUrl": "VTrans server URL",
+  "invalidUrl": "Use HTTPS or HTTP on localhost / 127.0.0.1, without credentials or query parameters.",
+  "invalidKey": "Use only the project's publishable or anon key.",
+  "configRequired": "Enter both valid URLs and a public key before connecting.",
+  "saveError": "Could not save settings. Please retry.",
+  "configRecovered": "Saved settings were invalid. Restored safe Demo defaults.",
+  "signIn": "Sign in",
+  "email": "Email",
+  "password": "Password",
+  "continueDemo": "Continue Demo",
+  "signInNote": "Sign in to your Supabase workspace.",
+  "slice2Notice": "Live account connections arrive in Slice 2. You can explore Demo now.",
+  "signOut": "Sign out",
+  "invalidEmail": "Enter a valid email address.",
+  "passwordRequired": "Enter your password.",
+  "authError": "Sign-in failed. Check your credentials and connection.",
+  "sessionExpired": "Your login has expired. Please sign in again.",
+  "audioTooLarge": "WAV must be at most 2.5 MiB.",
+  "invalidAudio": "Choose a valid WAV file.",
+  "rejectedAudio": "Audio was rejected. Check the WAV content and retry.",
+  "deviceConflict": "The device has no active conversation.",
+  "notFound": "Resource not found or you do not have access.",
+  "requestFailed": "Request failed. Please retry.",
+  "health": "Check server",
+  "healthy": "Server responded",
+  "enrollment": "Voice enrollment",
+  "enrollFile": "Upload enrollment WAV",
+  "speakerName": "Speaker name",
+  "addSpeaker": "Add speaker",
+  "attach": "Attach to conversation",
+  "attached": "Attached to conversation",
+  "invalidName": "Enter a name between 1 and 100 characters.",
+  "emptyDevices": "No devices provisioned for this account.",
+  "emptySpeakers": "No speakers yet. Add a participant before enrollment.",
+  "sampleMetrics": "Sample turns illustrate content only; no performance measurements.",
+  "connected": "Connected",
+  "connecting": "Connecting…",
+  "offline": "Disconnected · try refreshing",
+  "selectSpeaker": "Select a speaker to enroll",
+  "startEnrollment": "Arm device enrollment",
+  "stopEnrollment": "Disarm device enrollment",
+  "playbackError": "Could not play audio. Please retry.",
+  "stopAudio": "Stop playback",
+  "speakerRole": "Role",
+  "clearSearch": "Clear search",
+  "deleteSession": "Delete conversation",
+  "deleteSelected": "Delete selected ({count})",
+  "@deleteSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAllSessions": "Delete all",
+  "selectAll": "Select all",
+  "clearSelection": "Clear selection",
+  "confirmDeleteTitle": "Confirm deletion",
+  "confirmDeleteSingle": "Delete \"{title}\" and all its turns? This action cannot be undone.",
+  "@confirmDeleteSingle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmDeleteMultiple": "Delete {count} selected conversations and all their turns? This action cannot be undone.",
+  "@confirmDeleteMultiple": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAction": "Delete",
+  "deletedSessions": "Deleted {count} conversations",
+  "@deletedSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingMinutes": "Summary & minutes",
+  "generateMinutes": "Generate summary & minutes",
+  "regenerateMinutes": "Regenerate minutes",
+  "summarySection": "Summary",
+  "minutesSection": "Meeting minutes",
+  "copyMinutes": "Copy minutes",
+  "copied": "Minutes copied to clipboard",
+  "minutesUpdated": "Meeting minutes generated and saved",
+  "noMinutesYet": "No minutes generated for this meeting yet. Use the action below to summarize its turns.",
+  "hasMinutes": "Minutes ready",
+  "turnCount": "{count} turns",
+  "@turnCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteMinutes": "Delete minutes",
+  "confirmDeleteMinutesTitle": "Delete meeting minutes?",
+  "confirmDeleteMinutesBody": "Delete the saved summary and minutes for \"{title}\"? Conversation turns will be kept.",
+  "@confirmDeleteMinutesBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesDeleted": "Summary and minutes deleted",
+  "addGlossaryTerm": "Add term",
+  "colAbbreviation": "Abbreviation",
+  "colEnglish": "English",
+  "colVietnamese": "Vietnamese",
+  "abbreviationHint": "e.g. FFT, SNR, OFDM (optional)",
+  "invalidTermText": "Enter English and Vietnamese terms (1–120 characters)",
+  "invalidAbbreviation": "Abbreviation must be at most 32 characters",
+  "glossaryTermAdded": "Added new term to glossary",
+  "duplicateGlossaryTerm": "This English and Vietnamese term already exists",
+  "originalAudio": "Original audio",
+  "showTranslation": "Show translation",
+  "hideTranslation": "Hide translation",
+  "meLabel": "Me",
+  "othersSideLabel": "Lecturer & other participants",
+  "meSideLabel": "My side",
+  "deviceConnected": "Device connected",
+  "deviceDisconnected": "Device disconnected",
+  "recordInApp": "Record on app",
+  "stopAndSend": "Stop & send ({duration})",
+  "@stopAndSend": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelRecording": "Cancel",
+  "recordingInProgress": "Recording audio directly on app…",
+  "sendingAudio": "Processing recording…",
+  "recordingFallbackNotice": "Disconnected — record directly in the app.",
+  "micPermissionError": "Cannot access microphone. Grant browser mic permission and try again.",
+  "recordingUnsupported": "Direct audio recording is not supported on this browser or device.",
+  "recordingTooShort": "Recording is too short. Please speak longer and try again.",
+  "sampleAudioLabel": "Demo sample",
+  "recordedOnApp": "App recording",
+  "speakerRoleHint": "e.g. Lecturer, Reviewer, Secretary, RF Engineer…",
+  "invalidRole": "Enter a role between 1 and 60 characters.",
+  "roleSuggestionReviewer": "Reviewer",
+  "roleSuggestionSecretary": "Secretary",
+  "waveformTitle": "Waveform chart",
+  "waveformMeasured": "PCM16 · {sampleRate} Hz",
+  "@waveformMeasured": {
+    "placeholders": {
+      "sampleRate": {
+        "type": "int"
+      }
+    }
+  },
+  "waveformDemoPreview": "Demo sample preview",
+  "waveformPeakRms": "Peak {peak} dBFS · RMS {rms} dBFS",
+  "@waveformPeakRms": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "rms": {
+        "type": "String"
+      }
+    }
+  },
+  "recordLangVi": "VI → EN",
+  "recordLangEn": "EN → VI",
+  "listeningLive": "Listening: {text}",
+  "@listeningLive": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "noSpeechDetected": "No clear speech was detected in the recording.",
+  "speechRecognitionUnavailable": "Live speech recognition is unavailable in this browser for this recording.",
+  "translationUnavailable": "Kept what was heard verbatim, but translation is unavailable right now.",
+  "replyTurn": "Reply",
+  "replyingTo": "Replying to #{idx} · {speaker}",
+  "@replyingTo": {
+    "placeholders": {
+      "idx": {
+        "type": "int"
+      },
+      "speaker": {
+        "type": "String"
+      }
+    }
+  },
+  "replyHint": "Write a reply…",
+  "sendReply": "Send reply",
+  "deleteTurn": "Delete",
+  "confirmDeleteTurnTitle": "Delete this turn?",
+  "confirmDeleteTurnBody": "Delete turn #{idx} from this conversation? This action cannot be undone.",
+  "@confirmDeleteTurnBody": {
+    "placeholders": {
+      "idx": {
+        "type": "int"
+      }
+    }
+  },
+  "deletedTurn": "Deleted turn #{idx}",
+  "@deletedTurn": {
+    "placeholders": {
+      "idx": {
+        "type": "int"
+      }
+    }
+  },
+  "waveformSeekLabel": "Audio scrubber: {current} of {total}",
+  "@waveformSeekLabel": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "createAccount": "Create new account",
+  "haveAccountSignIn": "Already have an account? Sign in",
+  "signUpConfirmEmail": "Account created. Verify your email, then sign in.",
+  "editGlossaryTerm": "Edit term",
+  "deleteGlossaryTerm": "Delete term",
+  "glossaryActions": "Actions",
+  "editAction": "Edit",
+  "glossaryTermUpdated": "Term updated",
+  "glossaryTermDeleted": "Term deleted",
+  "confirmDeleteGlossaryTitle": "Delete this term?",
+  "confirmDeleteGlossaryBody": "Delete \"{en}\" ({vi}) from the glossary?",
+  "@confirmDeleteGlossaryBody": {
+    "placeholders": {
+      "en": {
+        "type": "String"
+      },
+      "vi": {
+        "type": "String"
+      }
+    }
+  },
+  "home": "Home",
+  "conversationsTab": "Conversations",
+  "devicesSpeakersTab": "Devices & speakers",
+  "devicesSpeakersNav": "Devices",
+  "conversationsCount": "{count} conversations",
+  "@conversationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subSessionsCount": "{count} sub-sessions",
+  "@subSessionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addSubSession": "Add sub-session",
+  "subSessionTitleLabel": "Sub-session name",
+  "defaultSubSessionName": "Main session",
+  "backToConversations": "Conversations",
+  "homeSubtitle": "Pick a conversation to follow translations, view summaries, and create minutes.",
+  "noConversationSelected": "Select a conversation to follow translations and create minutes.",
+  "summaryTabTitle": "Summary",
+  "minutesTabTitle": "Minutes",
+  "generateSummary": "Generate summary",
+  "regenerateSummary": "Regenerate summary",
+  "copySummary": "Copy summary",
+  "copiedSummary": "Summary copied to clipboard",
+  "summaryUpdated": "Meeting summary generated and saved",
+  "noSummaryYet": "No summary generated for this meeting yet. Use the action below to summarize its turns.",
+  "deleteSummary": "Delete summary",
+  "deleteSpeaker": "Delete participant",
+  "confirmDeleteSpeakerTitle": "Delete participant?",
+  "confirmDeleteSpeakerBody": "Delete \"{name}\" from participants? This action cannot be undone.",
+  "@confirmDeleteSpeakerBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "speakerDeleted": "Deleted participant {name}",
+  "@speakerDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "selectSessionForSpeakerTitle": "Choose conversation",
+  "selectSessionLabel": "Conversation",
+  "speakerAttachedToSession": "Added {name} to conversation \"{session}\"",
+  "@speakerAttachedToSession": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "speakerAdded": "Added participant {name}",
+  "@speakerAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noSessionToAttach": "Create at least one conversation before adding participants.",
+  "supabaseProjectLabel": "Supabase project: {host}",
+  "@supabaseProjectLabel": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceActivityTitle": "Voice activity",
+  "vadSpeechLabel": "Speech",
+  "vadNoiseLabel": "Noise",
+  "vadSummaryLabel": "Voice activity: Speech {speech}%, Noise {noise}%",
+  "@vadSummaryLabel": {
+    "placeholders": {
+      "speech": {
+        "type": "int"
+      },
+      "noise": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteTurnAction": "Delete turn"
+}

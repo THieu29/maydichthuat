@@ -1,0 +1,8 @@
+﻿{
+    "command":  "flutter analyze",
+    "cwd":  "D:\\hieu\\app",
+    "startedUtc":  "2026-11-22T15:31:44.7534499Z",
+    "endedUtc":  "2026-11-22T15:31:52.2786082Z",
+    "exitCode":  0,
+    "log":  "docs\\evidence\\chat-audio-20261122\\analyze.log"
+}

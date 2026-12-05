@@ -1,0 +1,64 @@
+[project]
+name = "vtrans"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "THieu29", email = "hieun2068@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.163.0",
+    "google-genai>=3.3.0",
+    "groq>=1.7.0",
+    "httpx>=0.28.1",
+    "numpy>=2.5.4",
+    "onnxruntime>=1.32.0",
+    "pydantic-settings>=2.16.3",
+    "pyjwt>=2.15.1",
+    "python-multipart>=0.0.33",
+    "sherpa-onnx>=2.0.1",
+    "soundfile>=0.14.0",
+    "supabase>=2.34.1",
+    "tenacity>=9.1.4",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+vtrans = "vtrans:main"
+
+[project.optional-dependencies]
+eval = [
+    "jiwer>=4.0.0",
+    "pandas>=3.1.1",
+    "sacrebleu>=2.6.0",
+    "scikit-learn>=1.9.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jiwer>=4.0.0",
+    "pandas>=3.1.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.5",
+    "sacrebleu>=2.6.0",
+    "scikit-learn>=1.9.1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 105
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

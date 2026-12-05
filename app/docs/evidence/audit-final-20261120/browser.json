@@ -1,0 +1,19 @@
+{
+  "startedUtc": "2026-11-20T13:19:45.679Z",
+  "endedUtc": "2026-11-20T13:19:49.021Z",
+  "browser": "158.0.8127.36",
+  "command": "node tools/browser/smoke.cjs audit-final-20261120",
+  "url": "http://127.0.0.1:8765/",
+  "target": "built Web release; isolated headless Chrome with default graphics (Light + Dark, Desktop + Mobile)",
+  "status": "PASS",
+  "checks": [
+    "Desktop Light Demo loads with 12 turns; navigation and mode are accessible",
+    "Real UI adds a sample turn (processing -> complete)",
+    "390x844 mobile Light render captured",
+    "1280x800 desktop Dark render with TurnInspector captured",
+    "390x844 mobile Dark render captured"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshotDirectory": "D:\\hieu\\app\\.impeccable\\review"
+}

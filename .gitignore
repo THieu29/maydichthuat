@@ -1,0 +1,47 @@
+# Secrets & keys
+.env
+.env.*
+!.env.example
+serverkey.json
+*.pem
+*.key
+*.p12
+*.jks
+
+# Directory Junctions
+.agents/
+
+# Flutter/Dart & local tooling (app/)
+app/build/
+app/.dart_tool/
+app/.idea/
+app/.pub/
+app/.pub-cache/
+app/.flutter-plugins-dependencies
+app/coverage/
+app/.widget_preview/
+app/tools/browser/node_modules/
+app/tools/browser/.npm-cache/
+app/.impeccable/review/
+app/third_party/
+*.iml
+
+# Python & ONNX weights (python/)
+python/.venv/
+python/models/*.onnx
+python/.cache/
+python/.pytest_cache/
+python/.ruff_cache/
+**/__pycache__/
+*.py[oc]
+python/build/
+python/dist/
+python/wheels/
+*.egg-info/
+
+# General OS/Node/logs
+**/node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.swp

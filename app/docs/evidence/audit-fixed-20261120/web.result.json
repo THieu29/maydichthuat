@@ -1,0 +1,8 @@
+{
+  "command": "flutter build web --release --no-web-resources-cdn",
+  "cwd": "D:\\hieu\\app",
+  "startedUtc": "2026-11-20T13:14:16.6961120Z",
+  "endedUtc": "2026-11-20T13:15:51.2210512Z",
+  "exitCode": 0,
+  "log": "docs\\evidence\\audit-fixed-20261120\\web.log"
+}

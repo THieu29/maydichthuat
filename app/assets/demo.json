@@ -1,0 +1,3234 @@
+{
+  "sessions": [
+    {
+      "lang_lock": null,
+      "created_at": "2026-11-15T09:00:00Z",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "title": "Tiến độ đồ án · Tầng thu RF",
+      "translate_mode": "glossary_history",
+      "ended_at": null,
+      "owner": "22222222-2222-4222-8222-222222222222",
+      "history_turns": 6
+    }
+  ],
+  "devices": [
+    {
+      "enroll_speaker_id": null,
+      "owner": "22222222-2222-4222-8222-222222222222",
+      "name": "Desk Demo",
+      "id": "desk-demo",
+      "last_seen": null,
+      "active_session_id": "11111111-1111-4111-8111-111111111111"
+    }
+  ],
+  "speakers": [
+    {
+      "role": "teacher",
+      "owner": "22222222-2222-4222-8222-222222222222",
+      "lang": "en",
+      "enroll_seconds": 0,
+      "created_at": "2026-11-15T09:00:00Z",
+      "name": "Prof. Smith",
+      "id": "33333333-3333-4333-8333-333333333333"
+    },
+    {
+      "role": "student",
+      "owner": "22222222-2222-4222-8222-222222222222",
+      "lang": "vi",
+      "enroll_seconds": 0,
+      "created_at": "2026-11-15T09:00:00Z",
+      "name": "Minh",
+      "id": "44444444-4444-4444-8444-444444444444"
+    }
+  ],
+  "turns": [
+    {
+      "id": "55555555-5555-4555-8555-000000000001",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 1,
+      "speaker_id": "33333333-3333-4333-8333-333333333333",
+      "device_id": "desk-demo",
+      "src_lang": "en",
+      "tgt_lang": "vi",
+      "asr_text": "Good morning Minh. For today's progress report on your graduation thesis, please walk me through the system block diagram of your receiver front-end.",
+      "translation": "Chào Minh. Trong buổi báo cáo tiến độ đồ án tốt nghiệp hôm nay, em trình bày giúp thầy sơ đồ khối hệ thống của tầng thu đầu vào nhé.",
+      "glossary_hits": [
+        [
+          "báo cáo tiến độ",
+          "progress report"
+        ],
+        [
+          "đồ án tốt nghiệp",
+          "graduation thesis"
+        ],
+        [
+          "sơ đồ khối hệ thống",
+          "system block diagram"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000002",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 2,
+      "speaker_id": "44444444-4444-4444-8444-444444444444",
+      "device_id": "desk-demo",
+      "src_lang": "vi",
+      "tgt_lang": "en",
+      "asr_text": "Dạ thưa thầy, ở tầng đầu em dùng anten vi dải thu tín hiệu 2,4 GHz, rồi cho qua mạch LNA và bộ lọc thông dải.",
+      "translation": "Yes sir, at the first stage I use a microstrip patch antenna to receive the 2.4 GHz signal, then pass it through an LNA and a band-pass filter.",
+      "glossary_hits": [
+        [
+          "anten vi dải",
+          "microstrip patch antenna"
+        ],
+        [
+          "bộ khuếch đại tạp âm thấp",
+          "low-noise amplifier"
+        ],
+        [
+          "bộ lọc thông dải",
+          "band-pass filter"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000003",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 3,
+      "speaker_id": "33333333-3333-4333-8333-333333333333",
+      "device_id": "desk-demo",
+      "src_lang": "en",
+      "tgt_lang": "vi",
+      "asr_text": "How did you design the impedance matching network between the microstrip patch antenna and the low-noise amplifier, and what return loss did you get?",
+      "translation": "Em thiết kế mạng phối hợp trở kháng giữa anten vi dải và mạch LNA như thế nào, và suy hao phản xạ đo được là bao nhiêu?",
+      "glossary_hits": [
+        [
+          "phối hợp trở kháng",
+          "impedance matching"
+        ],
+        [
+          "anten vi dải",
+          "microstrip patch antenna"
+        ],
+        [
+          "bộ khuếch đại tạp âm thấp",
+          "low-noise amplifier"
+        ],
+        [
+          "suy hao phản xạ",
+          "return loss"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000004",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 4,
+      "speaker_id": "44444444-4444-4444-8444-444444444444",
+      "device_id": "desk-demo",
+      "src_lang": "vi",
+      "tgt_lang": "en",
+      "asr_text": "Em dùng đồ thị Smith để phối hợp trở kháng về 50 ôm trên đường truyền vi dải. Khi đo bằng máy đo VNA thì hệ số S11 đạt âm 16 dB và hệ số sóng đứng nhỏ hơn 1,4.",
+      "translation": "I used a Smith chart for impedance matching to 50 ohms on a microstrip line. When measured with a VNA, the S11 return loss reached -16 dB and the voltage standing wave ratio stayed below 1.4.",
+      "glossary_hits": [
+        [
+          "đồ thị Smith",
+          "Smith chart"
+        ],
+        [
+          "phối hợp trở kháng",
+          "impedance matching"
+        ],
+        [
+          "đường truyền vi dải",
+          "microstrip line"
+        ],
+        [
+          "máy phân tích mạng véc-tơ",
+          "vector network analyzer"
+        ],
+        [
+          "suy hao phản xạ",
+          "return loss"
+        ],
+        [
+          "hệ số sóng đứng điện áp",
+          "voltage standing wave ratio"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000005",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 5,
+      "speaker_id": "33333333-3333-4333-8333-333333333333",
+      "device_id": "desk-demo",
+      "src_lang": "en",
+      "tgt_lang": "vi",
+      "asr_text": "Good. After down-conversion with the local oscillator and frequency mixer, how do you prevent aliasing before the analog-to-digital converter?",
+      "translation": "Tốt rồi. Sau khi hạ tần bằng bộ dao động nội và bộ trộn tần, em chống hiện tượng chồng phổ trước bộ chuyển đổi ADC bằng cách nào?",
+      "glossary_hits": [
+        [
+          "bộ dao động nội",
+          "local oscillator"
+        ],
+        [
+          "bộ trộn tần",
+          "frequency mixer"
+        ],
+        [
+          "hiện tượng chồng phổ",
+          "aliasing"
+        ],
+        [
+          "bộ chuyển đổi tương tự sang số",
+          "analog-to-digital converter"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000006",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 6,
+      "speaker_id": "44444444-4444-4444-8444-444444444444",
+      "device_id": "desk-demo",
+      "src_lang": "vi",
+      "tgt_lang": "en",
+      "asr_text": "Em đặt một bộ lọc thông thấp bậc bốn có tần số cắt bằng một phần ba tần số lấy mẫu để thỏa định lý lấy mẫu Nyquist và khử hiện tượng chồng phổ trước khi vào ADC.",
+      "translation": "I placed a fourth-order low-pass filter with a cutoff frequency set to one-third of the sampling frequency to satisfy the Nyquist sampling theorem and eliminate aliasing before the ADC.",
+      "glossary_hits": [
+        [
+          "bộ lọc thông thấp",
+          "low-pass filter"
+        ],
+        [
+          "tần số cắt",
+          "cutoff frequency"
+        ],
+        [
+          "tần số lấy mẫu",
+          "sampling frequency"
+        ],
+        [
+          "định lý lấy mẫu Nyquist",
+          "Nyquist sampling theorem"
+        ],
+        [
+          "hiện tượng chồng phổ",
+          "aliasing"
+        ],
+        [
+          "bộ chuyển đổi tương tự sang số",
+          "analog-to-digital converter"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000007",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 7,
+      "speaker_id": "33333333-3333-4333-8333-333333333333",
+      "device_id": "desk-demo",
+      "src_lang": "en",
+      "tgt_lang": "vi",
+      "asr_text": "In the baseband processing on the microcontroller, are you running a finite impulse response filter with a Hamming window and computing the FFT using direct memory access?",
+      "translation": "Ở phần xử lý băng gốc trên vi điều khiển, có phải em đang chạy bộ lọc FIR dùng cửa sổ Hamming rồi tính biến đổi FFT bằng cơ chế DMA không?",
+      "glossary_hits": [
+        [
+          "vi điều khiển",
+          "microcontroller"
+        ],
+        [
+          "bộ lọc đáp ứng xung hữu hạn",
+          "finite impulse response filter"
+        ],
+        [
+          "hàm cửa sổ Hamming",
+          "Hamming window"
+        ],
+        [
+          "biến đổi Fourier nhanh",
+          "fast Fourier transform"
+        ],
+        [
+          "truy cập bộ nhớ trực tiếp",
+          "direct memory access"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000008",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 8,
+      "speaker_id": "44444444-4444-4444-8444-444444444444",
+      "device_id": "desk-demo",
+      "src_lang": "vi",
+      "tgt_lang": "en",
+      "asr_text": "Dạ đúng ạ. Vi điều khiển đọc mẫu qua giao tiếp I2S bằng kênh DMA, chạy bộ lọc FIR 64 hệ số với cửa sổ Hamming rồi tính biến đổi FFT để ước lượng tỷ số SNR.",
+      "translation": "Yes sir. The microcontroller reads samples over I2S using DMA, runs a 64-tap FIR filter with a Hamming window, and computes the FFT to estimate the SNR.",
+      "glossary_hits": [
+        [
+          "vi điều khiển",
+          "microcontroller"
+        ],
+        [
+          "giao tiếp I2S",
+          "inter-IC sound"
+        ],
+        [
+          "truy cập bộ nhớ trực tiếp",
+          "direct memory access"
+        ],
+        [
+          "bộ lọc đáp ứng xung hữu hạn",
+          "finite impulse response filter"
+        ],
+        [
+          "hàm cửa sổ Hamming",
+          "Hamming window"
+        ],
+        [
+          "biến đổi Fourier nhanh",
+          "fast Fourier transform"
+        ],
+        [
+          "tỷ số tín hiệu trên nhiễu",
+          "signal-to-noise ratio"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000009",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 9,
+      "speaker_id": "33333333-3333-4333-8333-333333333333",
+      "device_id": "desk-demo",
+      "src_lang": "en",
+      "tgt_lang": "vi",
+      "asr_text": "On your PCB layout, keep the ground plane unbroken and put decoupling capacitors close to the low-dropout regulator to cut down electromagnetic interference.",
+      "translation": "Trên bản bố trí mạch in, em nhớ giữ mặt phẳng đất liền mạch và đặt tụ lọc nguồn sát bộ ổn áp LDO để giảm nhiễu điện từ nhé.",
+      "glossary_hits": [
+        [
+          "bố trí mạch in",
+          "PCB layout"
+        ],
+        [
+          "mặt phẳng đất",
+          "ground plane"
+        ],
+        [
+          "tụ lọc nguồn",
+          "decoupling capacitor"
+        ],
+        [
+          "bộ ổn áp sụt áp thấp",
+          "low-dropout regulator"
+        ],
+        [
+          "nhiễu điện từ",
+          "electromagnetic interference"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000010",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 10,
+      "speaker_id": "44444444-4444-4444-8444-444444444444",
+      "device_id": "desk-demo",
+      "src_lang": "vi",
+      "tgt_lang": "en",
+      "asr_text": "Dạ vâng, em sẽ sửa lại sơ đồ nguyên lý, bố trí mạch in và danh mục linh kiện, rồi đo lại tỷ lệ lỗi bit trên kênh AWGN để bổ sung vào kết quả thực nghiệm.",
+      "translation": "Yes sir, I will revise the schematic diagram, PCB layout, and bill of materials, and then re-measure the bit error rate over the AWGN channel for the experimental results.",
+      "glossary_hits": [
+        [
+          "sơ đồ nguyên lý",
+          "schematic diagram"
+        ],
+        [
+          "bố trí mạch in",
+          "PCB layout"
+        ],
+        [
+          "danh mục linh kiện",
+          "bill of materials"
+        ],
+        [
+          "tỷ lệ lỗi bit",
+          "bit error rate"
+        ],
+        [
+          "kênh tạp âm trắng cộng tính Gauss",
+          "additive white Gaussian noise channel"
+        ],
+        [
+          "kết quả thực nghiệm",
+          "experimental results"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000011",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 11,
+      "speaker_id": "33333333-3333-4333-8333-333333333333",
+      "device_id": "desk-demo",
+      "src_lang": "en",
+      "tgt_lang": "vi",
+      "asr_text": "Also double-check the noise figure of that stage before you send the board out for fabrication.",
+      "translation": "Em cũng kiểm tra lại hệ số tạp âm của tầng đó trước khi gửi đặt gia công mạch nhé.",
+      "glossary_hits": [
+        [
+          "hệ số tạp âm",
+          "noise figure"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    },
+    {
+      "id": "55555555-5555-4555-8555-000000000012",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "idx": 12,
+      "speaker_id": "44444444-4444-4444-8444-444444444444",
+      "device_id": "desk-demo",
+      "src_lang": "vi",
+      "tgt_lang": "en",
+      "asr_text": "Dạ em ghi lại rồi ạ, tối nay em chạy mô phỏng mạch lại toàn bộ tầng LNA rồi gửi báo cáo tiến độ cho thầy xem trước ạ.",
+      "translation": "Yes sir, I noted it down. Tonight I will re-run the circuit simulation for the entire LNA stage and send you the progress report to review first.",
+      "glossary_hits": [
+        [
+          "mô phỏng mạch",
+          "circuit simulation"
+        ],
+        [
+          "bộ khuếch đại tạp âm thấp",
+          "low-noise amplifier"
+        ],
+        [
+          "báo cáo tiến độ",
+          "progress report"
+        ]
+      ],
+      "mode": "glossary_history",
+      "status": "ok",
+      "created_at": "2026-11-15T09:00:00Z"
+    }
+  ],
+  "glossary": [
+    {
+      "id": 1,
+      "vi": "bộ lọc thông thấp",
+      "en": "low-pass filter",
+      "aliases_vi": [
+        "lọc thông thấp",
+        "mạch lọc thông thấp"
+      ],
+      "aliases_en": [
+        "LPF",
+        "low pass filter"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 2,
+      "vi": "bộ lọc thông cao",
+      "en": "high-pass filter",
+      "aliases_vi": [
+        "lọc thông cao",
+        "mạch lọc thông cao"
+      ],
+      "aliases_en": [
+        "HPF",
+        "high pass filter"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 3,
+      "vi": "bộ lọc thông dải",
+      "en": "band-pass filter",
+      "aliases_vi": [
+        "lọc thông dải",
+        "mạch lọc thông dải"
+      ],
+      "aliases_en": [
+        "BPF",
+        "band pass filter"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 4,
+      "vi": "bộ lọc chắn dải",
+      "en": "band-stop filter",
+      "aliases_vi": [
+        "lọc chắn dải",
+        "bộ lọc notch"
+      ],
+      "aliases_en": [
+        "BSF",
+        "notch filter",
+        "band stop filter"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 5,
+      "vi": "bộ lọc chống chồng phổ",
+      "en": "anti-aliasing filter",
+      "aliases_vi": [
+        "lọc chống chồng phổ",
+        "mạch lọc chống chồng phổ"
+      ],
+      "aliases_en": [
+        "anti aliasing filter",
+        "AAF"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 6,
+      "vi": "tần số cắt",
+      "en": "cutoff frequency",
+      "aliases_vi": [
+        "tần số giới hạn"
+      ],
+      "aliases_en": [
+        "cut-off frequency",
+        "corner frequency"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 7,
+      "vi": "tần số lấy mẫu",
+      "en": "sampling frequency",
+      "aliases_vi": [
+        "tốc độ lấy mẫu",
+        "tần số mẫu"
+      ],
+      "aliases_en": [
+        "sampling rate",
+        "sample rate"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 8,
+      "vi": "định lý lấy mẫu Nyquist",
+      "en": "Nyquist sampling theorem",
+      "aliases_vi": [
+        "định lý Nyquist",
+        "tiêu chuẩn Nyquist"
+      ],
+      "aliases_en": [
+        "Nyquist theorem",
+        "Nyquist criterion"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 9,
+      "vi": "hiện tượng chồng phổ",
+      "en": "aliasing",
+      "aliases_vi": [
+        "nhiễu chồng phổ",
+        "chồng lấn phổ"
+      ],
+      "aliases_en": [
+        "spectral aliasing"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 10,
+      "vi": "biến đổi Fourier nhanh",
+      "en": "fast Fourier transform",
+      "aliases_vi": [
+        "biến đổi FFT",
+        "phép biến đổi FFT"
+      ],
+      "aliases_en": [
+        "FFT"
+      ],
+      "category": "dsp",
+      "note": "can also say phép biến đổi FFT in spoken Vietnamese"
+    },
+    {
+      "id": 11,
+      "vi": "biến đổi Fourier rời rạc",
+      "en": "discrete Fourier transform",
+      "aliases_vi": [
+        "biến đổi DFT",
+        "phép biến đổi DFT"
+      ],
+      "aliases_en": [
+        "DFT"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 12,
+      "vi": "đáp ứng xung",
+      "en": "impulse response",
+      "aliases_vi": [
+        "đáp ứng xung đơn vị"
+      ],
+      "aliases_en": [
+        "unit impulse response"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 13,
+      "vi": "đáp ứng tần số",
+      "en": "frequency response",
+      "aliases_vi": [
+        "đặc tuyến tần số"
+      ],
+      "aliases_en": [
+        "magnitude response"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 14,
+      "vi": "đáp ứng pha",
+      "en": "phase response",
+      "aliases_vi": [
+        "đặc tuyến pha"
+      ],
+      "aliases_en": [
+        "linear phase response"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 15,
+      "vi": "độ trễ nhóm",
+      "en": "group delay",
+      "aliases_vi": [
+        "trễ nhóm"
+      ],
+      "aliases_en": [
+        "phase delay"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 16,
+      "vi": "bộ lọc đáp ứng xung hữu hạn",
+      "en": "finite impulse response filter",
+      "aliases_vi": [
+        "bộ lọc FIR",
+        "lọc FIR"
+      ],
+      "aliases_en": [
+        "FIR filter",
+        "FIR"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 17,
+      "vi": "bộ lọc đáp ứng xung vô hạn",
+      "en": "infinite impulse response filter",
+      "aliases_vi": [
+        "bộ lọc IIR",
+        "lọc IIR"
+      ],
+      "aliases_en": [
+        "IIR filter",
+        "IIR"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 18,
+      "vi": "hàm cửa sổ Hamming",
+      "en": "Hamming window",
+      "aliases_vi": [
+        "cửa sổ Hamming"
+      ],
+      "aliases_en": [
+        "Hamming windowing"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 19,
+      "vi": "hàm cửa sổ Hanning",
+      "en": "Hanning window",
+      "aliases_vi": [
+        "cửa sổ Hanning",
+        "cửa sổ Hann"
+      ],
+      "aliases_en": [
+        "Hann window"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 20,
+      "vi": "mật độ phổ công suất",
+      "en": "power spectral density",
+      "aliases_vi": [
+        "phổ mật độ công suất"
+      ],
+      "aliases_en": [
+        "PSD"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 21,
+      "vi": "nhiễu lượng tử hóa",
+      "en": "quantization noise",
+      "aliases_vi": [
+        "tạp âm lượng tử hóa",
+        "sai số lượng tử hóa"
+      ],
+      "aliases_en": [
+        "quantization error"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 22,
+      "vi": "dải chuyển tiếp",
+      "en": "transition band",
+      "aliases_vi": [
+        "vùng chuyển tiếp"
+      ],
+      "aliases_en": [
+        "roll-off band"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 23,
+      "vi": "độ gợn dải thông",
+      "en": "passband ripple",
+      "aliases_vi": [
+        "gợn sóng dải thông"
+      ],
+      "aliases_en": [
+        "passband attenuation"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 24,
+      "vi": "suy hao dải chắn",
+      "en": "stopband attenuation",
+      "aliases_vi": [
+        "độ suy giảm dải chắn"
+      ],
+      "aliases_en": [
+        "stopband rejection"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 25,
+      "vi": "lấy mẫu xuống",
+      "en": "downsampling",
+      "aliases_vi": [
+        "giảm tần số lấy mẫu"
+      ],
+      "aliases_en": [
+        "decimation",
+        "subsampling"
+      ],
+      "category": "dsp",
+      "note": ""
+    },
+    {
+      "id": 26,
+      "vi": "tỷ số tín hiệu trên nhiễu",
+      "en": "signal-to-noise ratio",
+      "aliases_vi": [
+        "tỉ số tín hiệu trên tạp âm",
+        "tỷ số SNR",
+        "chỉ số SNR"
+      ],
+      "aliases_en": [
+        "SNR",
+        "S/N ratio"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 27,
+      "vi": "tỷ lệ lỗi bit",
+      "en": "bit error rate",
+      "aliases_vi": [
+        "tỉ lệ lỗi bit",
+        "xác suất lỗi bit"
+      ],
+      "aliases_en": [
+        "BER"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 28,
+      "vi": "tỷ lệ lỗi khung",
+      "en": "frame error rate",
+      "aliases_vi": [
+        "tỉ lệ lỗi gói"
+      ],
+      "aliases_en": [
+        "FER",
+        "packet error rate",
+        "PER"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 29,
+      "vi": "điều chế biên độ",
+      "en": "amplitude modulation",
+      "aliases_vi": [
+        "điều biên",
+        "điều chế AM"
+      ],
+      "aliases_en": [
+        "AM modulation"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 30,
+      "vi": "điều chế tần số",
+      "en": "frequency modulation",
+      "aliases_vi": [
+        "điều tần",
+        "điều chế FM"
+      ],
+      "aliases_en": [
+        "FM modulation"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 31,
+      "vi": "điều chế pha",
+      "en": "phase modulation",
+      "aliases_vi": [
+        "điều pha",
+        "điều chế PM"
+      ],
+      "aliases_en": [
+        "PM modulation"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 32,
+      "vi": "khóa dịch pha nhị phân",
+      "en": "binary phase-shift keying",
+      "aliases_vi": [
+        "điều chế BPSK"
+      ],
+      "aliases_en": [
+        "BPSK",
+        "binary phase shift keying"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 33,
+      "vi": "khóa dịch pha cầu phương",
+      "en": "quadrature phase-shift keying",
+      "aliases_vi": [
+        "điều chế QPSK"
+      ],
+      "aliases_en": [
+        "QPSK",
+        "quadrature phase shift keying"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 34,
+      "vi": "điều chế biên độ cầu phương",
+      "en": "quadrature amplitude modulation",
+      "aliases_vi": [
+        "điều chế QAM"
+      ],
+      "aliases_en": [
+        "QAM",
+        "16-QAM",
+        "64-QAM"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 35,
+      "vi": "ghép kênh phân chia theo tần số trực giao",
+      "en": "orthogonal frequency-division multiplexing",
+      "aliases_vi": [
+        "điều chế OFDM",
+        "kỹ thuật OFDM"
+      ],
+      "aliases_en": [
+        "OFDM"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 36,
+      "vi": "sóng mang con",
+      "en": "subcarrier",
+      "aliases_vi": [
+        "sóng mang phụ"
+      ],
+      "aliases_en": [
+        "sub-carrier",
+        "OFDM subcarrier"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 37,
+      "vi": "tiền tố vòng",
+      "en": "cyclic prefix",
+      "aliases_vi": [
+        "tiền tố lặp vòng",
+        "CP vòng"
+      ],
+      "aliases_en": [
+        "cyclic prefix CP"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 38,
+      "vi": "nhiễu liên ký tự",
+      "en": "intersymbol interference",
+      "aliases_vi": [
+        "giao thoa liên ký tự"
+      ],
+      "aliases_en": [
+        "ISI",
+        "inter-symbol interference"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 39,
+      "vi": "kênh tạp âm trắng cộng tính Gauss",
+      "en": "additive white Gaussian noise channel",
+      "aliases_vi": [
+        "kênh AWGN",
+        "tạp âm trắng Gauss"
+      ],
+      "aliases_en": [
+        "AWGN channel",
+        "AWGN"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 40,
+      "vi": "pha đinh Rayleigh",
+      "en": "Rayleigh fading",
+      "aliases_vi": [
+        "suy hao Rayleigh",
+        "kênh Rayleigh"
+      ],
+      "aliases_en": [
+        "Rayleigh channel"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 41,
+      "vi": "pha đinh Rician",
+      "en": "Rician fading",
+      "aliases_vi": [
+        "suy hao Rician",
+        "kênh Rician"
+      ],
+      "aliases_en": [
+        "Rician channel"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 42,
+      "vi": "ước lượng kênh truyền",
+      "en": "channel estimation",
+      "aliases_vi": [
+        "ước lượng kênh"
+      ],
+      "aliases_en": [
+        "CSI estimation"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 43,
+      "vi": "cân bằng kênh",
+      "en": "channel equalization",
+      "aliases_vi": [
+        "bộ cân bằng kênh"
+      ],
+      "aliases_en": [
+        "equalizer",
+        "channel equalizer"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 44,
+      "vi": "mã hóa kênh",
+      "en": "channel coding",
+      "aliases_vi": [
+        "mã sửa sai"
+      ],
+      "aliases_en": [
+        "error control coding"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 45,
+      "vi": "sửa lỗi tiến",
+      "en": "forward error correction",
+      "aliases_vi": [
+        "mã sửa lỗi FEC"
+      ],
+      "aliases_en": [
+        "FEC"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 46,
+      "vi": "mã chập",
+      "en": "convolutional code",
+      "aliases_vi": [
+        "mã xoắn"
+      ],
+      "aliases_en": [
+        "convolutional coding"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 47,
+      "vi": "giải mã Viterbi",
+      "en": "Viterbi decoding",
+      "aliases_vi": [
+        "thuật toán Viterbi"
+      ],
+      "aliases_en": [
+        "Viterbi decoder",
+        "Viterbi algorithm"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 48,
+      "vi": "mã kiểm tra chẵn lẻ mật độ thấp",
+      "en": "low-density parity-check code",
+      "aliases_vi": [
+        "mã LDPC"
+      ],
+      "aliases_en": [
+        "LDPC code",
+        "LDPC"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 49,
+      "vi": "đa đầu vào đa đầu ra",
+      "en": "multiple-input multiple-output",
+      "aliases_vi": [
+        "hệ thống MIMO",
+        "kỹ thuật MIMO"
+      ],
+      "aliases_en": [
+        "MIMO"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 50,
+      "vi": "giản đồ chòm sao",
+      "en": "constellation diagram",
+      "aliases_vi": [
+        "biểu đồ chòm sao"
+      ],
+      "aliases_en": [
+        "signal constellation"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 51,
+      "vi": "tỷ số công suất đỉnh trên trung bình",
+      "en": "peak-to-average power ratio",
+      "aliases_vi": [
+        "chỉ số PAPR"
+      ],
+      "aliases_en": [
+        "PAPR"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 52,
+      "vi": "đồng bộ khung",
+      "en": "frame synchronization",
+      "aliases_vi": [
+        "bắt đồng bộ khung"
+      ],
+      "aliases_en": [
+        "packet synchronization"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 53,
+      "vi": "tốc độ ký hiệu",
+      "en": "symbol rate",
+      "aliases_vi": [
+        "tốc độ truyền ký hiệu"
+      ],
+      "aliases_en": [
+        "baud rate"
+      ],
+      "category": "comm",
+      "note": ""
+    },
+    {
+      "id": 54,
+      "vi": "định dạng búp sóng",
+      "en": "beamforming",
+      "aliases_vi": [
+        "tạo búp sóng"
+      ],
+      "aliases_en": [
+        "beam-forming"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 55,
+      "vi": "phối hợp trở kháng",
+      "en": "impedance matching",
+      "aliases_vi": [
+        "mạng phối hợp trở kháng"
+      ],
+      "aliases_en": [
+        "matching network"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 56,
+      "vi": "trở kháng đặc tính",
+      "en": "characteristic impedance",
+      "aliases_vi": [
+        "trở kháng đường truyền"
+      ],
+      "aliases_en": [
+        "50-ohm impedance"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 57,
+      "vi": "hệ số sóng đứng điện áp",
+      "en": "voltage standing wave ratio",
+      "aliases_vi": [
+        "tỉ số sóng đứng",
+        "hệ số sóng đứng"
+      ],
+      "aliases_en": [
+        "VSWR",
+        "SWR"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 58,
+      "vi": "suy hao phản xạ",
+      "en": "return loss",
+      "aliases_vi": [
+        "tổn hao phản xạ",
+        "hệ số S11"
+      ],
+      "aliases_en": [
+        "S11",
+        "return loss RL"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 59,
+      "vi": "suy hao chèn",
+      "en": "insertion loss",
+      "aliases_vi": [
+        "tổn hao chèn",
+        "hệ số S21"
+      ],
+      "aliases_en": [
+        "S21",
+        "insertion loss IL"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 60,
+      "vi": "tham số tán xạ",
+      "en": "scattering parameters",
+      "aliases_vi": [
+        "ma trận tán xạ",
+        "tham số S"
+      ],
+      "aliases_en": [
+        "S-parameters",
+        "S parameters"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 61,
+      "vi": "đồ thị Smith",
+      "en": "Smith chart",
+      "aliases_vi": [
+        "biểu đồ Smith"
+      ],
+      "aliases_en": [
+        "Smith impedance chart"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 62,
+      "vi": "đường truyền vi dải",
+      "en": "microstrip line",
+      "aliases_vi": [
+        "đường vi dải"
+      ],
+      "aliases_en": [
+        "microstrip",
+        "microstrip trace"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 63,
+      "vi": "anten vi dải",
+      "en": "microstrip patch antenna",
+      "aliases_vi": [
+        "anten patch",
+        "anten mạch in"
+      ],
+      "aliases_en": [
+        "patch antenna",
+        "microstrip antenna"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 64,
+      "vi": "anten lưỡng cực",
+      "en": "dipole antenna",
+      "aliases_vi": [
+        "anten chấn tử đối xứng"
+      ],
+      "aliases_en": [
+        "half-wave dipole"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 65,
+      "vi": "anten định hướng Yagi",
+      "en": "Yagi-Uda antenna",
+      "aliases_vi": [
+        "anten Yagi"
+      ],
+      "aliases_en": [
+        "Yagi antenna"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 66,
+      "vi": "độ lợi anten",
+      "en": "antenna gain",
+      "aliases_vi": [
+        "hệ số tăng ích anten"
+      ],
+      "aliases_en": [
+        "antennas gain",
+        "bore-sight gain"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 67,
+      "vi": "búp sóng chính",
+      "en": "main lobe",
+      "aliases_vi": [
+        "cánh sóng chính"
+      ],
+      "aliases_en": [
+        "major lobe"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 68,
+      "vi": "búp sóng phụ",
+      "en": "side lobe",
+      "aliases_vi": [
+        "cánh sóng phụ"
+      ],
+      "aliases_en": [
+        "sidelobe"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 69,
+      "vi": "đồ thị bức xạ",
+      "en": "radiation pattern",
+      "aliases_vi": [
+        "giản đồ bức xạ anten"
+      ],
+      "aliases_en": [
+        "antenna pattern"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 70,
+      "vi": "phân cực tuyến tính",
+      "en": "linear polarization",
+      "aliases_vi": [
+        "phân cực thẳng"
+      ],
+      "aliases_en": [
+        "vertical polarization",
+        "horizontal polarization"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 71,
+      "vi": "phân cực tròn",
+      "en": "circular polarization",
+      "aliases_vi": [
+        "phân cực xoáy"
+      ],
+      "aliases_en": [
+        "RHCP",
+        "LHCP"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 72,
+      "vi": "băng thông",
+      "en": "bandwidth",
+      "aliases_vi": [
+        "độ rộng băng tần"
+      ],
+      "aliases_en": [
+        "impedance bandwidth",
+        "bandwidth BW"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 73,
+      "vi": "tần số cộng hưởng",
+      "en": "resonant frequency",
+      "aliases_vi": [
+        "tần số dao động riêng"
+      ],
+      "aliases_en": [
+        "resonance frequency"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 74,
+      "vi": "bộ khuếch đại tạp âm thấp",
+      "en": "low-noise amplifier",
+      "aliases_vi": [
+        "khuếch đại tạp âm thấp",
+        "mạch LNA"
+      ],
+      "aliases_en": [
+        "LNA",
+        "low noise amplifier"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 75,
+      "vi": "bộ khuếch đại công suất",
+      "en": "power amplifier",
+      "aliases_vi": [
+        "khuếch đại công suất",
+        "mạch PA"
+      ],
+      "aliases_en": [
+        "PA stage",
+        "RF power amplifier"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 76,
+      "vi": "bộ trộn tần",
+      "en": "frequency mixer",
+      "aliases_vi": [
+        "mạch trộn tần"
+      ],
+      "aliases_en": [
+        "RF mixer"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 77,
+      "vi": "bộ dao động nội",
+      "en": "local oscillator",
+      "aliases_vi": [
+        "dao động nội"
+      ],
+      "aliases_en": [
+        "LO signal",
+        "local oscillator LO"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 78,
+      "vi": "vòng khóa pha",
+      "en": "phase-locked loop",
+      "aliases_vi": [
+        "mạch vòng khóa pha"
+      ],
+      "aliases_en": [
+        "PLL",
+        "phase locked loop"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 79,
+      "vi": "bộ dao động điều khiển bằng điện áp",
+      "en": "voltage-controlled oscillator",
+      "aliases_vi": [
+        "mạch VCO"
+      ],
+      "aliases_en": [
+        "VCO"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 80,
+      "vi": "hệ số tạp âm",
+      "en": "noise figure",
+      "aliases_vi": [
+        "chỉ số tạp âm"
+      ],
+      "aliases_en": [
+        "noise figure NF"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 81,
+      "vi": "máy phân tích mạng véc-tơ",
+      "en": "vector network analyzer",
+      "aliases_vi": [
+        "máy phân tích mạng vector",
+        "máy đo VNA"
+      ],
+      "aliases_en": [
+        "VNA"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 82,
+      "vi": "máy phân tích phổ",
+      "en": "spectrum analyzer",
+      "aliases_vi": [
+        "máy đo phổ"
+      ],
+      "aliases_en": [
+        "RF spectrum analyzer"
+      ],
+      "category": "rf",
+      "note": ""
+    },
+    {
+      "id": 83,
+      "vi": "máy hiện sóng số",
+      "en": "digital storage oscilloscope",
+      "aliases_vi": [
+        "máy hiện sóng",
+        "dao động ký"
+      ],
+      "aliases_en": [
+        "oscilloscope",
+        "DSO"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 84,
+      "vi": "khuếch đại thuật toán",
+      "en": "operational amplifier",
+      "aliases_vi": [
+        "vi mạch thuật toán",
+        "op-amp"
+      ],
+      "aliases_en": [
+        "op-amp",
+        "opamp",
+        "operational amp"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 85,
+      "vi": "bộ chuyển đổi tương tự sang số",
+      "en": "analog-to-digital converter",
+      "aliases_vi": [
+        "bộ chuyển đổi ADC",
+        "bộ biến đổi ADC",
+        "chuyển đổi ADC"
+      ],
+      "aliases_en": [
+        "ADC",
+        "A/D converter"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 86,
+      "vi": "bộ chuyển đổi số sang tương tự",
+      "en": "digital-to-analog converter",
+      "aliases_vi": [
+        "bộ chuyển đổi DAC",
+        "bộ biến đổi DAC",
+        "chuyển đổi DAC"
+      ],
+      "aliases_en": [
+        "DAC",
+        "D/A converter"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 87,
+      "vi": "độ phân giải bit",
+      "en": "bit resolution",
+      "aliases_vi": [
+        "số bit phân giải"
+      ],
+      "aliases_en": [
+        "ADC resolution"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 88,
+      "vi": "điện áp tham chiếu",
+      "en": "reference voltage",
+      "aliases_vi": [
+        "áp chuẩn"
+      ],
+      "aliases_en": [
+        "VREF"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 89,
+      "vi": "điều chế độ rộng xung",
+      "en": "pulse-width modulation",
+      "aliases_vi": [
+        "băm xung PWM"
+      ],
+      "aliases_en": [
+        "PWM",
+        "pulse width modulation"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 90,
+      "vi": "bộ ổn áp sụt áp thấp",
+      "en": "low-dropout regulator",
+      "aliases_vi": [
+        "bộ ổn áp tuyến tính sụt áp thấp",
+        "IC ổn áp LDO",
+        "mạch ổn áp LDO",
+        "bộ ổn áp LDO"
+      ],
+      "aliases_en": [
+        "LDO",
+        "LDO regulator"
+      ],
+      "category": "circuit",
+      "note": "can say ổn áp LDO in Vietnamese"
+    },
+    {
+      "id": 91,
+      "vi": "mạch nguồn hạ áp",
+      "en": "buck converter",
+      "aliases_vi": [
+        "bộ biến đổi nguồn xung hạ áp",
+        "mạch buck",
+        "bộ hạ áp buck"
+      ],
+      "aliases_en": [
+        "step-down converter",
+        "DC-DC buck"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 92,
+      "vi": "mạch nguồn tăng áp",
+      "en": "boost converter",
+      "aliases_vi": [
+        "bộ biến đổi nguồn xung tăng áp",
+        "mạch boost",
+        "bộ tăng áp boost"
+      ],
+      "aliases_en": [
+        "step-up converter",
+        "DC-DC boost"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 93,
+      "vi": "tần số chuyển mạch",
+      "en": "switching frequency",
+      "aliases_vi": [
+        "tần số đóng cắt"
+      ],
+      "aliases_en": [
+        "PWM switching frequency"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 94,
+      "vi": "độ gợn điện áp",
+      "en": "voltage ripple",
+      "aliases_vi": [
+        "nhiễu gợn nguồn",
+        "gợn sóng nguồn"
+      ],
+      "aliases_en": [
+        "output ripple",
+        "power ripple"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 95,
+      "vi": "tụ lọc nguồn",
+      "en": "decoupling capacitor",
+      "aliases_vi": [
+        "tụ khử nhiễu",
+        "tụ bypass"
+      ],
+      "aliases_en": [
+        "bypass capacitor"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 96,
+      "vi": "điện trở kéo lên",
+      "en": "pull-up resistor",
+      "aliases_vi": [
+        "trở kéo lên"
+      ],
+      "aliases_en": [
+        "pull up resistor"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 97,
+      "vi": "bảo vệ phóng tĩnh điện",
+      "en": "electrostatic discharge protection",
+      "aliases_vi": [
+        "mạch chống tĩnh điện",
+        "chống ESD"
+      ],
+      "aliases_en": [
+        "ESD protection",
+        "TVS diode"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 98,
+      "vi": "nhiễu xuyên âm",
+      "en": "crosstalk",
+      "aliases_vi": [
+        "xuyên nhiễu giữa các đường mạch"
+      ],
+      "aliases_en": [
+        "signal crosstalk"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 99,
+      "vi": "nhiễu điện từ",
+      "en": "electromagnetic interference",
+      "aliases_vi": [
+        "giao thoa điện từ"
+      ],
+      "aliases_en": [
+        "EMI"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 100,
+      "vi": "tương thích điện từ",
+      "en": "electromagnetic compatibility",
+      "aliases_vi": [
+        "chuẩn EMC"
+      ],
+      "aliases_en": [
+        "EMC"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 101,
+      "vi": "mạch in",
+      "en": "printed circuit board",
+      "aliases_vi": [
+        "bo mạch in",
+        "mạch PCB"
+      ],
+      "aliases_en": [
+        "PCB"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 102,
+      "vi": "mặt phẳng đất",
+      "en": "ground plane",
+      "aliases_vi": [
+        "lớp phủ mass",
+        "lớp đất"
+      ],
+      "aliases_en": [
+        "GND plane"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 103,
+      "vi": "lỗ xuyên mạch",
+      "en": "PCB via",
+      "aliases_vi": [
+        "lỗ mạ xuyên",
+        "lỗ via"
+      ],
+      "aliases_en": [
+        "through-hole via",
+        "stitching via",
+        "via hole"
+      ],
+      "category": "circuit",
+      "note": "only for PCB via hole not preposition"
+    },
+    {
+      "id": 104,
+      "vi": "linh kiện dán bề mặt",
+      "en": "surface-mount device",
+      "aliases_vi": [
+        "linh kiện dán",
+        "linh kiện SMD"
+      ],
+      "aliases_en": [
+        "SMD",
+        "SMT component"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 105,
+      "vi": "đầu nối đồng trục",
+      "en": "coaxial connector",
+      "aliases_vi": [
+        "đầu nối SMA",
+        "jack SMA"
+      ],
+      "aliases_en": [
+        "SMA connector",
+        "coax connector"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 106,
+      "vi": "tổng trở vào",
+      "en": "input impedance",
+      "aliases_vi": [
+        "trở kháng đầu vào"
+      ],
+      "aliases_en": [
+        "input Z"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 107,
+      "vi": "độ méo hài tổng",
+      "en": "total harmonic distortion",
+      "aliases_vi": [
+        "méo hài tổng"
+      ],
+      "aliases_en": [
+        "THD"
+      ],
+      "category": "circuit",
+      "note": ""
+    },
+    {
+      "id": 108,
+      "vi": "vi điều khiển",
+      "en": "microcontroller",
+      "aliases_vi": [
+        "chip vi điều khiển",
+        "bộ vi điều khiển"
+      ],
+      "aliases_en": [
+        "MCU",
+        "microcontroller unit"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 109,
+      "vi": "vi xử lý",
+      "en": "microprocessor",
+      "aliases_vi": [
+        "bộ vi xử lý"
+      ],
+      "aliases_en": [
+        "MPU",
+        "CPU"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 110,
+      "vi": "chip FPGA",
+      "en": "field-programmable gate array",
+      "aliases_vi": [
+        "mảng cổng lập trình được tại hiện trường",
+        "mạch FPGA"
+      ],
+      "aliases_en": [
+        "FPGA"
+      ],
+      "category": "embedded",
+      "note": "keep acronym FPGA in Vietnamese"
+    },
+    {
+      "id": 111,
+      "vi": "ngôn ngữ mô tả phần cứng",
+      "en": "hardware description language",
+      "aliases_vi": [
+        "ngôn ngữ HDL"
+      ],
+      "aliases_en": [
+        "HDL",
+        "Verilog",
+        "VHDL"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 112,
+      "vi": "hệ điều hành thời gian thực",
+      "en": "real-time operating system",
+      "aliases_vi": [
+        "nhân thời gian thực"
+      ],
+      "aliases_en": [
+        "RTOS",
+        "FreeRTOS"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 113,
+      "vi": "truy cập bộ nhớ trực tiếp",
+      "en": "direct memory access",
+      "aliases_vi": [
+        "kênh DMA",
+        "cơ chế DMA"
+      ],
+      "aliases_en": [
+        "DMA"
+      ],
+      "category": "embedded",
+      "note": "keep acronym DMA when natural"
+    },
+    {
+      "id": 114,
+      "vi": "trình phục vụ ngắt",
+      "en": "interrupt service routine",
+      "aliases_vi": [
+        "hàm xử lý ngắt",
+        "ngắt ngoài"
+      ],
+      "aliases_en": [
+        "ISR",
+        "interrupt handler"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 115,
+      "vi": "bộ định thời giám sát",
+      "en": "watchdog timer",
+      "aliases_vi": [
+        "bộ đếm watchdog"
+      ],
+      "aliases_en": [
+        "WDT",
+        "watchdog"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 116,
+      "vi": "giao tiếp SPI",
+      "en": "serial peripheral interface",
+      "aliases_vi": [
+        "giao tiếp ngoại vi nối tiếp",
+        "chuẩn giao tiếp SPI",
+        "bus SPI"
+      ],
+      "aliases_en": [
+        "SPI",
+        "SPI bus"
+      ],
+      "category": "embedded",
+      "note": "keep acronym SPI in Vietnamese"
+    },
+    {
+      "id": 117,
+      "vi": "giao tiếp I2C",
+      "en": "inter-integrated circuit",
+      "aliases_vi": [
+        "mạch tích hợp liên kết",
+        "chuẩn giao tiếp I2C",
+        "bus I2C"
+      ],
+      "aliases_en": [
+        "I2C",
+        "IIC"
+      ],
+      "category": "embedded",
+      "note": "keep acronym I2C in Vietnamese"
+    },
+    {
+      "id": 118,
+      "vi": "giao tiếp UART",
+      "en": "universal asynchronous receiver-transmitter",
+      "aliases_vi": [
+        "truyền nhận nối tiếp không đồng bộ vạn năng",
+        "cổng UART",
+        "chuẩn UART"
+      ],
+      "aliases_en": [
+        "UART",
+        "serial port"
+      ],
+      "category": "embedded",
+      "note": "keep acronym UART in Vietnamese"
+    },
+    {
+      "id": 119,
+      "vi": "giao tiếp I2S",
+      "en": "inter-IC sound",
+      "aliases_vi": [
+        "giao tiếp âm thanh liên chip",
+        "chuẩn I2S",
+        "bus I2S"
+      ],
+      "aliases_en": [
+        "I2S",
+        "I2S bus"
+      ],
+      "category": "embedded",
+      "note": "keep acronym I2S in Vietnamese"
+    },
+    {
+      "id": 120,
+      "vi": "tốc độ baud",
+      "en": "baud rate",
+      "aliases_vi": [
+        "tốc độ truyền nối tiếp"
+      ],
+      "aliases_en": [
+        "serial baud rate"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 121,
+      "vi": "xung nhịp hệ thống",
+      "en": "system clock",
+      "aliases_vi": [
+        "tần số xung nhịp"
+      ],
+      "aliases_en": [
+        "clock frequency",
+        "bit clock"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 122,
+      "vi": "cảm biến MEMS",
+      "en": "micro-electro-mechanical systems",
+      "aliases_vi": [
+        "vi cơ điện tử",
+        "công nghệ MEMS",
+        "vi cơ điện"
+      ],
+      "aliases_en": [
+        "MEMS"
+      ],
+      "category": "embedded",
+      "note": "keep acronym MEMS in Vietnamese"
+    },
+    {
+      "id": 123,
+      "vi": "micro đa hướng",
+      "en": "omnidirectional microphone",
+      "aliases_vi": [
+        "micro hướng thu đa hướng"
+      ],
+      "aliases_en": [
+        "omnidirectional mic"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 124,
+      "vi": "bộ nhớ PSRAM",
+      "en": "pseudo-static random-access memory",
+      "aliases_vi": [
+        "bộ nhớ bán dẫn ngoài"
+      ],
+      "aliases_en": [
+        "PSRAM"
+      ],
+      "category": "embedded",
+      "note": "keep acronym PSRAM in Vietnamese"
+    },
+    {
+      "id": 125,
+      "vi": "bộ nhớ flash",
+      "en": "flash memory",
+      "aliases_vi": [
+        "bộ nhớ chương trình"
+      ],
+      "aliases_en": [
+        "NOR flash",
+        "SPI flash"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 126,
+      "vi": "bộ nhớ không bay hơi",
+      "en": "non-volatile storage",
+      "aliases_vi": [
+        "bộ nhớ NVS",
+        "lưu trữ NVS"
+      ],
+      "aliases_en": [
+        "NVS",
+        "non-volatile memory"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 127,
+      "vi": "bộ đệm vòng",
+      "en": "ring buffer",
+      "aliases_vi": [
+        "hàng đợi vòng"
+      ],
+      "aliases_en": [
+        "circular buffer"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 128,
+      "vi": "bộ đệm kép",
+      "en": "double buffering",
+      "aliases_vi": [
+        "đệm kép ping-pong"
+      ],
+      "aliases_en": [
+        "ping-pong buffer"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 129,
+      "vi": "độ ưu tiên tác vụ",
+      "en": "task priority",
+      "aliases_vi": [
+        "mức ưu tiên tác vụ"
+      ],
+      "aliases_en": [
+        "FreeRTOS task priority"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 130,
+      "vi": "hàng đợi thông điệp",
+      "en": "message queue",
+      "aliases_vi": [
+        "hàng đợi dữ liệu"
+      ],
+      "aliases_en": [
+        "FreeRTOS queue"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 131,
+      "vi": "chân vào ra đa năng",
+      "en": "general-purpose input/output",
+      "aliases_vi": [
+        "chân GPIO",
+        "cổng GPIO"
+      ],
+      "aliases_en": [
+        "GPIO"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 132,
+      "vi": "dòng tiêu thụ chế độ ngủ",
+      "en": "deep-sleep current consumption",
+      "aliases_vi": [
+        "tiêu thụ dòng ở chế độ ngủ",
+        "dòng ngủ sâu",
+        "chế độ deep sleep"
+      ],
+      "aliases_en": [
+        "deep sleep current"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 133,
+      "vi": "nút nhấn giữ để nói",
+      "en": "push-to-talk button",
+      "aliases_vi": [
+        "nút bấm giữ nói",
+        "nút PTT"
+      ],
+      "aliases_en": [
+        "PTT button",
+        "push-to-talk"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 134,
+      "vi": "chống dội phím",
+      "en": "button debouncing",
+      "aliases_vi": [
+        "khử nhiễu nút nhấn",
+        "lọc dội nút"
+      ],
+      "aliases_en": [
+        "hardware debounce",
+        "software debounce"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 135,
+      "vi": "đèn báo trạng thái",
+      "en": "status LED",
+      "aliases_vi": [
+        "đèn LED trạng thái"
+      ],
+      "aliases_en": [
+        "indicator LED"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 136,
+      "vi": "cấp nguồn qua USB",
+      "en": "USB power delivery",
+      "aliases_vi": [
+        "nguồn USB-C"
+      ],
+      "aliases_en": [
+        "USB Type-C power"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 137,
+      "vi": "cổng gỡ lỗi nối tiếp",
+      "en": "JTAG debugging interface",
+      "aliases_vi": [
+        "cổng nạp gỡ lỗi"
+      ],
+      "aliases_en": [
+        "JTAG",
+        "USB-JTAG"
+      ],
+      "category": "embedded",
+      "note": ""
+    },
+    {
+      "id": 138,
+      "vi": "giao thức HTTPS",
+      "en": "HTTPS protocol",
+      "aliases_vi": [
+        "giao thức truyền tải siêu văn bản bảo mật",
+        "kết nối HTTPS"
+      ],
+      "aliases_en": [
+        "HTTPS",
+        "TLS over HTTP"
+      ],
+      "category": "net",
+      "note": "keep acronym HTTPS"
+    },
+    {
+      "id": 139,
+      "vi": "giao thức TCP",
+      "en": "transmission control protocol",
+      "aliases_vi": [
+        "giao thức điều khiển truyền vận"
+      ],
+      "aliases_en": [
+        "TCP"
+      ],
+      "category": "net",
+      "note": "keep acronym TCP"
+    },
+    {
+      "id": 140,
+      "vi": "giao thức UDP",
+      "en": "user datagram protocol",
+      "aliases_vi": [
+        "giao thức gói dữ liệu người dùng"
+      ],
+      "aliases_en": [
+        "UDP"
+      ],
+      "category": "net",
+      "note": "keep acronym UDP"
+    },
+    {
+      "id": 141,
+      "vi": "giao thức MQTT",
+      "en": "message queuing telemetry transport",
+      "aliases_vi": [
+        "giao thức truyền tin hàng đợi từ xa"
+      ],
+      "aliases_en": [
+        "MQTT"
+      ],
+      "category": "net",
+      "note": "keep acronym MQTT"
+    },
+    {
+      "id": 142,
+      "vi": "giao thức WebSocket",
+      "en": "WebSocket protocol",
+      "aliases_vi": [
+        "kết nối WebSocket"
+      ],
+      "aliases_en": [
+        "WebSocket"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 143,
+      "vi": "bắt tay bảo mật TLS",
+      "en": "TLS handshake",
+      "aliases_vi": [
+        "bắt tay SSL/TLS"
+      ],
+      "aliases_en": [
+        "SSL handshake"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 144,
+      "vi": "mã xác thực thiết bị",
+      "en": "authentication token",
+      "aliases_vi": [
+        "token xác thực"
+      ],
+      "aliases_en": [
+        "device token",
+        "bearer token"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 145,
+      "vi": "truyền thông diện rộng công suất thấp",
+      "en": "low-power wide-area network",
+      "aliases_vi": [
+        "mạng diện rộng năng lượng thấp"
+      ],
+      "aliases_en": [
+        "LPWAN"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 146,
+      "vi": "điều chế trải phổ chirp",
+      "en": "chirp spread spectrum",
+      "aliases_vi": [
+        "trải phổ LoRa"
+      ],
+      "aliases_en": [
+        "CSS",
+        "LoRa modulation"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 147,
+      "vi": "chỉ số cường độ tín hiệu thu",
+      "en": "received signal strength indicator",
+      "aliases_vi": [
+        "cường độ sóng thu",
+        "chỉ số RSSI"
+      ],
+      "aliases_en": [
+        "RSSI"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 148,
+      "vi": "độ trễ đầu cuối",
+      "en": "end-to-end latency",
+      "aliases_vi": [
+        "thời gian phản hồi đầu cuối",
+        "độ trễ toàn trình"
+      ],
+      "aliases_en": [
+        "latency",
+        "round-trip latency"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 149,
+      "vi": "thông lượng mạng",
+      "en": "network throughput",
+      "aliases_vi": [
+        "băng thông thực tế",
+        "thông lượng"
+      ],
+      "aliases_en": [
+        "throughput"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 150,
+      "vi": "mất gói tin",
+      "en": "packet loss",
+      "aliases_vi": [
+        "tỉ lệ rớt gói"
+      ],
+      "aliases_en": [
+        "packet loss rate"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 151,
+      "vi": "biến thiên độ trễ",
+      "en": "jitter",
+      "aliases_vi": [
+        "độ lệch trễ"
+      ],
+      "aliases_en": [
+        "network jitter"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 152,
+      "vi": "chất lượng dịch vụ",
+      "en": "quality of service",
+      "aliases_vi": [
+        "ưu tiên QoS"
+      ],
+      "aliases_en": [
+        "QoS"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 153,
+      "vi": "giao thức DHCP",
+      "en": "dynamic host configuration protocol",
+      "aliases_vi": [
+        "cấp phát địa chỉ động"
+      ],
+      "aliases_en": [
+        "DHCP"
+      ],
+      "category": "net",
+      "note": "keep acronym DHCP"
+    },
+    {
+      "id": 154,
+      "vi": "hệ thống tên miền",
+      "en": "domain name system",
+      "aliases_vi": [
+        "hệ thống phân giải tên miền",
+        "phân giải DNS"
+      ],
+      "aliases_en": [
+        "DNS"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 155,
+      "vi": "cổng định tuyến mặc định",
+      "en": "default gateway",
+      "aliases_vi": [
+        "gateway mặc định"
+      ],
+      "aliases_en": [
+        "network gateway"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 156,
+      "vi": "mạng cục bộ không dây",
+      "en": "wireless local area network",
+      "aliases_vi": [
+        "mạng Wi-Fi",
+        "mạng WLAN"
+      ],
+      "aliases_en": [
+        "WLAN",
+        "Wi-Fi"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 157,
+      "vi": "điểm phát sóng cấu hình",
+      "en": "soft access point",
+      "aliases_vi": [
+        "chế độ SoftAP",
+        "điểm truy cập mềm"
+      ],
+      "aliases_en": [
+        "SoftAP"
+      ],
+      "category": "net",
+      "note": "for ESP32 SoftAP Wi-Fi setup"
+    },
+    {
+      "id": 158,
+      "vi": "cổng cấu hình mạng",
+      "en": "captive portal",
+      "aliases_vi": [
+        "trang cấu hình Wi-Fi"
+      ],
+      "aliases_en": [
+        "Wi-Fi provisioning portal"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 159,
+      "vi": "mã định danh mạng Wi-Fi",
+      "en": "service set identifier",
+      "aliases_vi": [
+        "tên mạng Wi-Fi"
+      ],
+      "aliases_en": [
+        "SSID"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 160,
+      "vi": "tự động kết nối lại",
+      "en": "automatic reconnection",
+      "aliases_vi": [
+        "kết nối lại tự động"
+      ],
+      "aliases_en": [
+        "Wi-Fi reconnect"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 161,
+      "vi": "cơ chế giữ kết nối",
+      "en": "keep-alive mechanism",
+      "aliases_vi": [
+        "tín hiệu giữ kết nối"
+      ],
+      "aliases_en": [
+        "HTTP keep-alive"
+      ],
+      "category": "net",
+      "note": ""
+    },
+    {
+      "id": 162,
+      "vi": "phát hiện hoạt động tiếng nói",
+      "en": "voice activity detection",
+      "aliases_vi": [
+        "phát hiện khoảng có tiếng nói",
+        "bộ lọc VAD"
+      ],
+      "aliases_en": [
+        "VAD"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 163,
+      "vi": "nhận dạng tiếng nói tự động",
+      "en": "automatic speech recognition",
+      "aliases_vi": [
+        "chuyển tiếng nói thành văn bản"
+      ],
+      "aliases_en": [
+        "ASR",
+        "speech-to-text",
+        "STT"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 164,
+      "vi": "tỷ lệ lỗi từ",
+      "en": "word error rate",
+      "aliases_vi": [
+        "tỉ lệ sai từ"
+      ],
+      "aliases_en": [
+        "WER"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 165,
+      "vi": "tỷ lệ lỗi ký tự",
+      "en": "character error rate",
+      "aliases_vi": [
+        "tỉ lệ sai ký tự"
+      ],
+      "aliases_en": [
+        "CER"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 166,
+      "vi": "nhận diện người nói",
+      "en": "speaker identification",
+      "aliases_vi": [
+        "định danh người nói",
+        "nhận dạng giọng nói"
+      ],
+      "aliases_en": [
+        "speaker ID",
+        "voice identification"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 167,
+      "vi": "nhận diện ngôn ngữ",
+      "en": "language identification",
+      "aliases_vi": [
+        "tự nhận diện ngôn ngữ"
+      ],
+      "aliases_en": [
+        "LID",
+        "language detection"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 168,
+      "vi": "véc-tơ đặc trưng giọng nói",
+      "en": "speaker embedding",
+      "aliases_vi": [
+        "vector đặc trưng giọng nói",
+        "embedding giọng nói",
+        "đặc trưng người nói"
+      ],
+      "aliases_en": [
+        "voice embedding",
+        "d-vector",
+        "x-vector"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 169,
+      "vi": "tỷ lệ lỗi cân bằng",
+      "en": "equal error rate",
+      "aliases_vi": [
+        "tỉ lệ lỗi ngang bằng"
+      ],
+      "aliases_en": [
+        "EER"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 170,
+      "vi": "độ tương đồng cô-sin",
+      "en": "cosine similarity",
+      "aliases_vi": [
+        "điểm tương đồng cosine"
+      ],
+      "aliases_en": [
+        "cosine score"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 171,
+      "vi": "ngưỡng quyết định",
+      "en": "decision threshold",
+      "aliases_vi": [
+        "ngưỡng phân loại"
+      ],
+      "aliases_en": [
+        "classification threshold"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 172,
+      "vi": "dịch máy thần kinh",
+      "en": "neural machine translation",
+      "aliases_vi": [
+        "mô hình dịch máy"
+      ],
+      "aliases_en": [
+        "NMT",
+        "machine translation"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 173,
+      "vi": "mô hình ngôn ngữ lớn",
+      "en": "large language model",
+      "aliases_vi": [
+        "mô hình LLM"
+      ],
+      "aliases_en": [
+        "LLM"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 174,
+      "vi": "cửa sổ ngữ cảnh",
+      "en": "context window",
+      "aliases_vi": [
+        "ngữ cảnh hội thoại"
+      ],
+      "aliases_en": [
+        "dialogue context"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 175,
+      "vi": "bộ thuật ngữ chuyên ngành",
+      "en": "domain glossary",
+      "aliases_vi": [
+        "từ điển thuật ngữ"
+      ],
+      "aliases_en": [
+        "technical terminology",
+        "glossary"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 176,
+      "vi": "hiện tượng trộn mã ngôn ngữ",
+      "en": "code-switching",
+      "aliases_vi": [
+        "chuyển mã Việt Anh",
+        "chen từ tiếng Anh"
+      ],
+      "aliases_en": [
+        "code switching",
+        "code-mixing"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 177,
+      "vi": "cơ sở dữ liệu thời gian thực",
+      "en": "realtime database",
+      "aliases_vi": [
+        "đồng bộ thời gian thực"
+      ],
+      "aliases_en": [
+        "database realtime"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 178,
+      "vi": "tìm kiếm toàn văn",
+      "en": "full-text search",
+      "aliases_vi": [
+        "tra cứu toàn văn"
+      ],
+      "aliases_en": [
+        "FTS"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 179,
+      "vi": "trung bình trượt hàm mũ",
+      "en": "exponential moving average",
+      "aliases_vi": [
+        "cập nhật EMA"
+      ],
+      "aliases_en": [
+        "EMA"
+      ],
+      "category": "speech",
+      "note": ""
+    },
+    {
+      "id": 180,
+      "vi": "đồ án tốt nghiệp",
+      "en": "graduation thesis",
+      "aliases_vi": [
+        "khóa luận tốt nghiệp",
+        "đồ án cuối khóa"
+      ],
+      "aliases_en": [
+        "capstone project",
+        "undergraduate thesis"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 181,
+      "vi": "giảng viên hướng dẫn",
+      "en": "thesis supervisor",
+      "aliases_vi": [
+        "thầy hướng dẫn",
+        "cô hướng dẫn"
+      ],
+      "aliases_en": [
+        "advisor",
+        "academic supervisor"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 182,
+      "vi": "báo cáo tiến độ",
+      "en": "progress report",
+      "aliases_vi": [
+        "buổi báo cáo tiến độ"
+      ],
+      "aliases_en": [
+        "status update"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 183,
+      "vi": "hội đồng bảo vệ",
+      "en": "thesis defense committee",
+      "aliases_vi": [
+        "hội đồng chấm đồ án"
+      ],
+      "aliases_en": [
+        "defense panel"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 184,
+      "vi": "sơ đồ khối hệ thống",
+      "en": "system block diagram",
+      "aliases_vi": [
+        "sơ đồ khối"
+      ],
+      "aliases_en": [
+        "block diagram"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 185,
+      "vi": "sơ đồ nguyên lý",
+      "en": "schematic diagram",
+      "aliases_vi": [
+        "mạch nguyên lý"
+      ],
+      "aliases_en": [
+        "circuit schematic",
+        "schematic"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 186,
+      "vi": "bố trí mạch in",
+      "en": "PCB layout",
+      "aliases_vi": [
+        "vẽ mạch PCB",
+        "layout mạch"
+      ],
+      "aliases_en": [
+        "board layout"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 187,
+      "vi": "danh mục linh kiện",
+      "en": "bill of materials",
+      "aliases_vi": [
+        "bảng kê linh kiện"
+      ],
+      "aliases_en": [
+        "BOM"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 188,
+      "vi": "mô phỏng mạch",
+      "en": "circuit simulation",
+      "aliases_vi": [
+        "chạy mô phỏng"
+      ],
+      "aliases_en": [
+        "SPICE simulation",
+        "ADS simulation"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 189,
+      "vi": "kết quả thực nghiệm",
+      "en": "experimental results",
+      "aliases_vi": [
+        "số liệu đo đạc",
+        "kết quả đo kiểm"
+      ],
+      "aliases_en": [
+        "measurement results"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 190,
+      "vi": "sai số đo",
+      "en": "measurement error",
+      "aliases_vi": [
+        "độ lệch đo"
+      ],
+      "aliases_en": [
+        "error margin"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 191,
+      "vi": "tài liệu đặc tả kỹ thuật",
+      "en": "datasheet",
+      "aliases_vi": [
+        "tài liệu tra cứu linh kiện"
+      ],
+      "aliases_en": [
+        "component datasheet",
+        "technical specification"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 192,
+      "vi": "chương trình nạp vi điều khiển",
+      "en": "firmware",
+      "aliases_vi": [
+        "phần mềm nhúng"
+      ],
+      "aliases_en": [
+        "embedded firmware"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 193,
+      "vi": "giao diện lập trình ứng dụng",
+      "en": "application programming interface",
+      "aliases_vi": [
+        "cổng API"
+      ],
+      "aliases_en": [
+        "API",
+        "REST API"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 194,
+      "vi": "môi trường thử nghiệm",
+      "en": "testbed",
+      "aliases_vi": [
+        "bàn thử nghiệm"
+      ],
+      "aliases_en": [
+        "experimental setup"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 195,
+      "vi": "đánh giá định lượng",
+      "en": "quantitative evaluation",
+      "aliases_vi": [
+        "phân tích định lượng"
+      ],
+      "aliases_en": [
+        "quantitative metrics"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 196,
+      "vi": "kiểm thử hồi quy",
+      "en": "regression testing",
+      "aliases_vi": [
+        "chạy lại kiểm thử"
+      ],
+      "aliases_en": [
+        "unit testing"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 197,
+      "vi": "lưu đồ thuật toán",
+      "en": "algorithm flowchart",
+      "aliases_vi": [
+        "sơ đồ thuật toán"
+      ],
+      "aliases_en": [
+        "flowchart"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 198,
+      "vi": "kiến trúc hệ thống",
+      "en": "system architecture",
+      "aliases_vi": [
+        "cấu trúc hệ thống"
+      ],
+      "aliases_en": [
+        "software architecture"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 199,
+      "vi": "thiết bị nguyên mẫu",
+      "en": "hardware prototype",
+      "aliases_vi": [
+        "bản mẫu phần cứng"
+      ],
+      "aliases_en": [
+        "prototype board"
+      ],
+      "category": "edu",
+      "note": ""
+    },
+    {
+      "id": 200,
+      "vi": "tài liệu báo cáo khoa học",
+      "en": "technical report",
+      "aliases_vi": [
+        "báo cáo đồ án"
+      ],
+      "aliases_en": [
+        "thesis report"
+      ],
+      "category": "edu",
+      "note": ""
+    }
+  ]
+}

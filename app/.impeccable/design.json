@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-22T12:00:00Z",
+  "title": "Design System: VTrans (Facing-Page Bilingual Folio)",
+  "extensions": {
+    "colorMeta": {
+      "academic-forest": {
+        "role": "primary",
+        "displayName": "Academic Forest Green",
+        "canonical": "#14532D",
+        "tonalRamp": ["#08261A", "#0E241A", "#133828", "#14532D", "#1F513B", "#4ADE80", "#6EE7B7", "#D7ECE0"]
+      },
+      "teacher-navy": {
+        "role": "secondary",
+        "displayName": "Teacher Oxford Navy",
+        "canonical": "#1E466E",
+        "tonalRamp": ["#102A43", "#1E466E", "#2B6CB0", "#63B3ED", "#93C5FD", "#DBEAFE"]
+      },
+      "student-ochre": {
+        "role": "secondary",
+        "displayName": "Student Burnished Ochre",
+        "canonical": "#7C4A03",
+        "tonalRamp": ["#422006", "#7C4A03", "#9A3412", "#D97706", "#FBBF24", "#FCD34D", "#F8E7B6"]
+      },
+      "cotton-canvas": {
+        "role": "neutral",
+        "displayName": "Archival Cotton Canvas",
+        "canonical": "#F4F1E8",
+        "tonalRamp": ["#131613", "#171B18", "#1D201D", "#4A4E47", "#6B6E66", "#D5CEBF", "#EAE5D9", "#F4F1E8", "#FDFCF9"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline Small", "purpose": "Top-level folio section headings." },
+      "title": { "displayName": "Title Large / Medium", "purpose": "Session titles, device headers, and glossary headwords." },
+      "body": { "displayName": "Body Large", "purpose": "Parallel facing-page original transcript and translation text." },
+      "label": { "displayName": "Label Large / Medium", "purpose": "Tabular turn indices (#01), speaker attribution, language route badges, and millisecond latency metrics." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "standard-transition", "value": "180ms ease-out", "purpose": "Theme switch and scroll jump transition (0ms when reduced motion is enabled)." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "600px" },
+      { "name": "facingPage", "value": "640px" },
+      { "name": "expanded", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "48dp minimum height Academic Forest action button with 8dp architectural radius.",
+      "html": "<button class=\"ds-btn-primary\">Tạo phiên</button>",
+      "css": ".ds-btn-primary { min-height: 48px; min-width: 48px; padding: 12px 20px; background: #14532D; color: #FFFFFF; border: none; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.18s ease-out; } .ds-btn-primary:hover { opacity: 0.92; } .ds-btn-primary:focus-visible { outline: 2px solid #14532D; outline-offset: 2px; }"
+    },
+    {
+      "name": "Facing-Page Bilingual Turn Row",
+      "kind": "custom",
+      "refersTo": "turn-row",
+      "description": "Parallel original and translated utterance columns separated by a 1px vertical hairline with tabular index, role attribution, directional badge, status indicator, and inline ĐT-VT chips.",
+      "html": "<div class=\"ds-turn-row\"><div class=\"ds-turn-meta\"><span class=\"ds-idx\">#01</span><span class=\"ds-role\">Prof. Smith · Giảng viên</span><span class=\"ds-route\">EN → VI</span><span class=\"ds-ok\">Hoàn tất</span></div><div class=\"ds-cols\"><div class=\"ds-col\"><div class=\"ds-label\">Nguyên bản</div><div class=\"ds-body\">Walk me through the system block diagram of your receiver front-end.</div></div><div class=\"ds-col ds-col-right\"><div class=\"ds-label-tgt\">Bản dịch</div><div class=\"ds-body-tgt\">Em trình bày giúp thầy sơ đồ khối hệ thống của tầng thu đầu vào nhé.</div></div></div><div class=\"ds-chips\"><span class=\"ds-chip\">sơ đồ khối hệ thống</span></div></div>",
+      "css": ".ds-turn-row { padding: 24px; background: #FDFCF9; color: #181A17; border: 1px solid #D5CEBF; border-radius: 8px; font-family: Inter, sans-serif; } .ds-turn-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 16px; } .ds-idx { font-variant-numeric: tabular-nums; background: #EAE5D9; padding: 4px 8px; border-radius: 6px; } .ds-role { color: #1E466E; } .ds-route { font-variant-numeric: tabular-nums; background: #E4EDE7; color: #143B2A; padding: 4px 8px; border-radius: 6px; } .ds-ok { color: #14532D; } .ds-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .ds-col-right { border-left: 1px solid #D5CEBF; padding-left: 20px; } .ds-label { font-size: 12px; font-weight: 600; color: #4A4E47; margin-bottom: 4px; } .ds-body { font-size: 16px; line-height: 1.55; } .ds-label-tgt { font-size: 12px; font-weight: 600; color: #14532D; margin-bottom: 4px; } .ds-body-tgt { font-size: 16px; line-height: 1.55; font-weight: 500; } .ds-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .ds-chip { background: #E7F0EA; color: #1A3D2E; border: 1px solid #BDD4C5; border-radius: 6px; padding: 4px 10px; font-size: 12px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Facing-Page Bilingual Folio",
+    "overview": "VTrans is an Operate-mode bilingual thesis-supervision workspace built for Electronics and Telecommunications Engineering (ĐT-VT) meetings between lecturers and undergraduate students. Anchored by an Academic Forest navigation spine and warm archival cotton reading sheets, wide panes display original transcripts and translations side-by-side while warm stone marginalia surface terminology and tabular latency telemetry.",
+    "keyCharacteristics": [
+      "Facing-page parallel Nguyên bản | Bản dịch columns divided by a 1px vertical rule on wide screens, collapsing cleanly on mobile or 2.0x text scaling.",
+      "Committed Academic Forest navigation spine (#133828 Light / #0E241A Dark) separating global navigation from the reading plane.",
+      "Single-family Inter typography with tabular numerals on turn indices, timestamps, similarity scores, and latency metrics.",
+      "High-contrast semantic badges paired with localized text and Material vector icons (all pairs >= 6.4:1)."
+    ],
+    "rules": [
+      {
+        "name": "The Token-Only Surface Rule",
+        "body": "Feature screens never instantiate raw Color(0x...) literals; all colors resolve through Theme.of(context).colorScheme or context.colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Non-Color Redundancy Rule",
+        "body": "Speaker roles, turn statuses, and connection modes always include explicit text labels and/or vector icons alongside color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "All turn indices, timestamps, latency figures, and similarity scores enable FontFeature.tabularFigures().",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Elevation is communicated through tonal surface contrast and 1px hairline borders, never decorative drop shadows or nested card shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do align Nguyên bản and Bản dịch side-by-side on >= 640dp inner panes (textScale <= 1.5x) and stack automatically on mobile.",
+      "Do preserve user scroll position when new Realtime turns arrive, surfacing the #new-turns jump action.",
+      "Do honor MediaQuery.disableAnimationsOf(context) for instant theme switches, scroll jumps, and reduced-motion bottom sheets.",
+      "Do verify every screen across Light and Dark modes, VI/EN, 390x844 / 800x900 / 1280x800, and 2.0x text scale."
+    ],
+    "donts": [
+      "Don't use emojis as UI icons; use consistent outlined Material vector icons.",
+      "Don't place eyebrow kickers above section headings, chat bubbles, or border-left accent stripes > 1px.",
+      "Don't request server-only columns (emb_enrolled, emb_current, token_hash) or expose secret keys in the client."
+    ]
+  }
+}

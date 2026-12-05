@@ -1,0 +1,429 @@
+{
+  "@@locale": "vi",
+  "appTitle": "VTrans",
+  "live": "Biên bản",
+  "sessions": "Hội thoại & thiết bị",
+  "search": "Tra cứu",
+  "settings": "Cài đặt",
+  "demoBanner": "Demo · Dữ liệu mẫu ngoại tuyến, không phải thiết bị đang hoạt động.",
+  "liveBanner": "Đã kết nối · Dữ liệu của bạn",
+  "workspace": "Không gian phiên dịch",
+  "sessionTitle": "Tiến độ đồ án · Tầng thu RF",
+  "noSession": "Chưa có hội thoại",
+  "chooseSession": "Chọn hội thoại",
+  "refresh": "Làm mới",
+  "loading": "Đang tải dữ liệu…",
+  "retry": "Thử lại",
+  "loadError": "Không tải được dữ liệu. Kiểm tra kết nối rồi thử lại.",
+  "emptyTurns": "Hội thoại chưa có lượt nói",
+  "emptyTurnsBody": "Chọn một hội thoại khác, thu âm trên ứng dụng hoặc thêm lượt mẫu để xem biên bản song ngữ.",
+  "addDemoTurn": "Thêm lượt mẫu",
+  "newTurns": "Có lượt mới · Chuyển đến cuối",
+  "older": "Tải lượt cũ hơn",
+  "original": "Nguyên bản",
+  "translation": "Bản dịch",
+  "teacher": "Giảng viên",
+  "student": "Sinh viên",
+  "other": "Người nói",
+  "processing": "Đang xử lý",
+  "ok": "Hoàn tất",
+  "noSpeech": "Không có lời nói",
+  "error": "Lỗi xử lý",
+  "waiting": "Đang chờ bản dịch…",
+  "inspect": "Chi tiết lượt nói",
+  "inspectHint": "Chọn một lượt để xem thuật ngữ và thời gian xử lý.",
+  "close": "Đóng",
+  "glossary": "Thuật ngữ",
+  "latency": "Thời gian xử lý",
+  "notMeasured": "Không có số đo trong dữ liệu mẫu",
+  "speakerMatch": "Độ tương đồng người nói",
+  "identification": "Nhận diện ngôn ngữ",
+  "audio": "Nghe âm thanh",
+  "audioUnavailable": "Âm thanh gốc chỉ phát được khi có bản thu trên ứng dụng hoặc kết nối hội thoại thật.",
+  "upload": "Tải WAV",
+  "liveOnly": "Tính năng này cần kết nối hội thoại thật.",
+  "sessionList": "Các hội thoại",
+  "devices": "Thiết bị",
+  "speakers": "Người tham gia",
+  "newSession": "Tạo hội thoại",
+  "editSession": "Sửa hội thoại",
+  "titleLabel": "Tên hội thoại",
+  "translationMode": "Ngữ cảnh dịch",
+  "independent": "Độc lập",
+  "glossaryMode": "Kèm thuật ngữ",
+  "glossaryHistory": "Thuật ngữ & lịch sử",
+  "historyTurns": "Số lượt lịch sử",
+  "languageLock": "Khóa ngôn ngữ",
+  "automatic": "Tự động",
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "saved": "Đã lưu",
+  "invalidTitle": "Nhập tên từ 1 đến 200 ký tự.",
+  "invalidHistory": "Nhập số nguyên lớn hơn hoặc bằng 0.",
+  "bind": "Gắn vào hội thoại đang chọn",
+  "unbind": "Ngắt liên kết hội thoại",
+  "unbound": "Chưa gắn hội thoại",
+  "lastSeen": "Hoạt động gần nhất",
+  "sampleDevice": "Thiết bị mẫu · không có telemetry trực tiếp",
+  "enroll": "Thu giọng người nói",
+  "searchHint": "Tìm nội dung, thuật ngữ…",
+  "searchTurns": "Trong biên bản",
+  "noResults": "Không có kết quả phù hợp",
+  "appearance": "Giao diện",
+  "systemTheme": "Theo hệ thống",
+  "lightTheme": "Sáng",
+  "darkTheme": "Tối",
+  "language": "Ngôn ngữ",
+  "connection": "Kết nối",
+  "demoMode": "Chế độ Demo ngoại tuyến",
+  "demoNote": "Bản Demo hoạt động không cần tài khoản. Thay đổi hội thoại mẫu chỉ được giữ trong lần chạy này.",
+  "supabaseUrl": "URL Supabase",
+  "publicKey": "Khóa publishable / anon",
+  "apiUrl": "URL máy chủ VTrans",
+  "invalidUrl": "Dùng HTTPS hoặc HTTP với localhost / 127.0.0.1, không kèm tài khoản hay tham số.",
+  "invalidKey": "Chỉ dùng khóa publishable hoặc anon của dự án.",
+  "configRequired": "Điền hai URL hợp lệ và khóa công khai trước khi kết nối.",
+  "saveError": "Không lưu được cài đặt. Hãy thử lại.",
+  "configRecovered": "Cài đặt lưu trước đó không hợp lệ. Đã trở về Demo an toàn.",
+  "signIn": "Đăng nhập",
+  "email": "Email",
+  "password": "Mật khẩu",
+  "continueDemo": "Tiếp tục Demo",
+  "signInNote": "Đăng nhập vào không gian làm việc Supabase của bạn.",
+  "slice2Notice": "Kết nối tài khoản thật sẽ được bật ở Slice 2. Bạn có thể khám phá bản Demo ngay.",
+  "signOut": "Đăng xuất",
+  "invalidEmail": "Nhập địa chỉ email hợp lệ.",
+  "passwordRequired": "Nhập mật khẩu.",
+  "authError": "Đăng nhập thất bại. Kiểm tra thông tin và kết nối.",
+  "sessionExpired": "Đăng nhập đã hết hạn. Hãy đăng nhập lại.",
+  "audioTooLarge": "WAV phải nhỏ hơn hoặc bằng 2,5 MiB.",
+  "invalidAudio": "Chọn tệp WAV hợp lệ.",
+  "rejectedAudio": "Âm thanh bị từ chối. Kiểm tra nội dung WAV rồi thử lại.",
+  "deviceConflict": "Thiết bị chưa được gắn vào hội thoại.",
+  "notFound": "Không tìm thấy tài nguyên hoặc bạn không có quyền truy cập.",
+  "requestFailed": "Yêu cầu thất bại. Hãy thử lại.",
+  "health": "Kiểm tra máy chủ",
+  "healthy": "Máy chủ phản hồi",
+  "enrollment": "Thu mẫu giọng",
+  "enrollFile": "Tải WAV thu giọng",
+  "speakerName": "Tên người nói",
+  "addSpeaker": "Thêm người nói",
+  "attach": "Thêm vào hội thoại",
+  "attached": "Đã tham gia hội thoại",
+  "invalidName": "Nhập tên từ 1 đến 100 ký tự.",
+  "emptyDevices": "Chưa có thiết bị được cấp cho tài khoản.",
+  "emptySpeakers": "Chưa có người nói. Thêm người tham gia trước khi thu giọng.",
+  "sampleMetrics": "Các lượt mẫu chỉ minh họa nội dung; không có số đo hiệu năng.",
+  "connected": "Đã kết nối",
+  "connecting": "Đang kết nối…",
+  "offline": "Mất kết nối · thử làm mới",
+  "selectSpeaker": "Chọn người nói để thu giọng",
+  "startEnrollment": "Bắt đầu thu giọng qua thiết bị",
+  "stopEnrollment": "Dừng thu giọng qua thiết bị",
+  "playbackError": "Không phát được âm thanh. Hãy thử lại.",
+  "stopAudio": "Dừng phát",
+  "speakerRole": "Vai trò",
+  "clearSearch": "Xóa tìm kiếm",
+  "deleteSession": "Xóa cuộc hội thoại",
+  "deleteSelected": "Xóa đã chọn ({count})",
+  "@deleteSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAllSessions": "Xóa tất cả",
+  "selectAll": "Chọn tất cả",
+  "clearSelection": "Bỏ chọn",
+  "confirmDeleteTitle": "Xác nhận xóa cuộc hội thoại",
+  "confirmDeleteSingle": "Xóa cuộc hội thoại \"{title}\" và toàn bộ lượt nói liên quan? Thao tác này không thể hoàn tác.",
+  "@confirmDeleteSingle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmDeleteMultiple": "Xóa {count} cuộc hội thoại đã chọn và toàn bộ lượt nói liên quan? Thao tác này không thể hoàn tác.",
+  "@confirmDeleteMultiple": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAction": "Xóa",
+  "deletedSessions": "Đã xóa {count} cuộc hội thoại",
+  "@deletedSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingMinutes": "Tóm tắt & biên bản",
+  "generateMinutes": "Tạo tóm tắt & biên bản",
+  "regenerateMinutes": "Tạo lại biên bản",
+  "summarySection": "Tóm tắt",
+  "minutesSection": "Biên bản cuộc họp",
+  "copyMinutes": "Sao chép biên bản",
+  "copied": "Đã sao chép biên bản",
+  "minutesUpdated": "Đã tạo và lưu biên bản cuộc họp",
+  "noMinutesYet": "Chưa có biên bản cho cuộc họp này. Bấm nút bên dưới để tự động tổng hợp từ các lượt nói.",
+  "hasMinutes": "Đã có biên bản",
+  "turnCount": "{count} lượt nói",
+  "@turnCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteMinutes": "Xóa biên bản",
+  "confirmDeleteMinutesTitle": "Xóa biên bản cuộc họp?",
+  "confirmDeleteMinutesBody": "Xóa tóm tắt và biên bản đã lưu của \"{title}\"? Các lượt nói của cuộc hội thoại vẫn được giữ nguyên.",
+  "@confirmDeleteMinutesBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesDeleted": "Đã xóa tóm tắt và biên bản",
+  "addGlossaryTerm": "Thêm từ ngữ",
+  "colAbbreviation": "Từ viết tắt",
+  "colEnglish": "Tiếng Anh",
+  "colVietnamese": "Tiếng Việt",
+  "abbreviationHint": "VD: FFT, SNR, OFDM (không bắt buộc)",
+  "invalidTermText": "Nhập thuật ngữ tiếng Anh và tiếng Việt từ 1 đến 120 ký tự",
+  "invalidAbbreviation": "Từ viết tắt tối đa 32 ký tự",
+  "glossaryTermAdded": "Đã thêm từ ngữ mới vào bảng tra cứu",
+  "duplicateGlossaryTerm": "Thuật ngữ tiếng Anh và tiếng Việt này đã tồn tại",
+  "originalAudio": "Âm thanh gốc",
+  "showTranslation": "Xem bản dịch",
+  "hideTranslation": "Ẩn bản dịch",
+  "meLabel": "Tôi",
+  "othersSideLabel": "Thầy giáo & người tham gia khác",
+  "meSideLabel": "Phía tôi",
+  "deviceConnected": "Thiết bị đã kết nối",
+  "deviceDisconnected": "Thiết bị ngắt kết nối",
+  "recordInApp": "Thu âm trên ứng dụng",
+  "stopAndSend": "Dừng & gửi ({duration})",
+  "@stopAndSend": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelRecording": "Hủy thu",
+  "recordingInProgress": "Đang thu âm trực tiếp trên ứng dụng…",
+  "sendingAudio": "Đang xử lý bản thu…",
+  "recordingFallbackNotice": "Ngắt kết nối — thu âm trực tiếp trên ứng dụng.",
+  "micPermissionError": "Không thể truy cập micro. Hãy cấp quyền micro cho trình duyệt rồi thử lại.",
+  "recordingUnsupported": "Trình duyệt hoặc thiết bị hiện chưa hỗ trợ thu âm trực tiếp.",
+  "recordingTooShort": "Bản thu quá ngắn. Hãy nói dài hơn rồi thử lại.",
+  "sampleAudioLabel": "Mẫu demo",
+  "recordedOnApp": "Thu trên ứng dụng",
+  "speakerRoleHint": "VD: Giảng viên, Phản biện, Thư ký, Kỹ sư RF…",
+  "invalidRole": "Nhập vai trò từ 1 đến 60 ký tự.",
+  "roleSuggestionReviewer": "Phản biện",
+  "roleSuggestionSecretary": "Thư ký",
+  "waveformTitle": "Biểu đồ dạng sóng",
+  "waveformMeasured": "PCM16 · {sampleRate} Hz",
+  "@waveformMeasured": {
+    "placeholders": {
+      "sampleRate": {
+        "type": "int"
+      }
+    }
+  },
+  "waveformDemoPreview": "Mô phỏng mẫu demo",
+  "waveformPeakRms": "Đỉnh {peak} dBFS · RMS {rms} dBFS",
+  "@waveformPeakRms": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      },
+      "rms": {
+        "type": "String"
+      }
+    }
+  },
+  "recordLangVi": "VI → EN",
+  "recordLangEn": "EN → VI",
+  "listeningLive": "Đang nghe: {text}",
+  "@listeningLive": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "noSpeechDetected": "Không nghe thấy lời nói rõ ràng trong bản thu.",
+  "speechRecognitionUnavailable": "Trình duyệt chưa hỗ trợ nhận diện giọng nói trực tiếp cho bản thu này.",
+  "translationUnavailable": "Đã giữ nguyên văn bản nghe được nhưng dịch vụ dịch hiện chưa phản hồi.",
+  "replyTurn": "Trả lời",
+  "replyingTo": "Trả lời #{idx} · {speaker}",
+  "@replyingTo": {
+    "placeholders": {
+      "idx": {
+        "type": "int"
+      },
+      "speaker": {
+        "type": "String"
+      }
+    }
+  },
+  "replyHint": "Nhập câu trả lời…",
+  "sendReply": "Gửi trả lời",
+  "deleteTurn": "Xóa",
+  "confirmDeleteTurnTitle": "Xóa lượt nói này?",
+  "confirmDeleteTurnBody": "Xóa lượt #{idx} khỏi cuộc hội thoại? Thao tác này không thể hoàn tác.",
+  "@confirmDeleteTurnBody": {
+    "placeholders": {
+      "idx": {
+        "type": "int"
+      }
+    }
+  },
+  "deletedTurn": "Đã xóa lượt #{idx}",
+  "@deletedTurn": {
+    "placeholders": {
+      "idx": {
+        "type": "int"
+      }
+    }
+  },
+  "waveformSeekLabel": "Thanh tua âm thanh: {current} trên {total}",
+  "@waveformSeekLabel": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "createAccount": "Tạo tài khoản mới",
+  "haveAccountSignIn": "Đã có tài khoản? Đăng nhập",
+  "signUpConfirmEmail": "Đã tạo tài khoản. Kiểm tra email để xác nhận rồi đăng nhập lại.",
+  "editGlossaryTerm": "Chỉnh sửa thuật ngữ",
+  "deleteGlossaryTerm": "Xóa thuật ngữ",
+  "glossaryActions": "Thao tác",
+  "editAction": "Sửa",
+  "glossaryTermUpdated": "Đã cập nhật thuật ngữ",
+  "glossaryTermDeleted": "Đã xóa thuật ngữ",
+  "confirmDeleteGlossaryTitle": "Xóa thuật ngữ này?",
+  "confirmDeleteGlossaryBody": "Xóa thuật ngữ \"{en}\" ({vi}) khỏi danh sách?",
+  "@confirmDeleteGlossaryBody": {
+    "placeholders": {
+      "en": {
+        "type": "String"
+      },
+      "vi": {
+        "type": "String"
+      }
+    }
+  },
+  "home": "Trang chủ",
+  "conversationsTab": "Hội thoại",
+  "devicesSpeakersTab": "Thiết bị & Người nói",
+  "devicesSpeakersNav": "Thiết bị",
+  "conversationsCount": "{count} hội thoại",
+  "@conversationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subSessionsCount": "{count} phiên nhỏ",
+  "@subSessionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addSubSession": "Thêm phiên nhỏ",
+  "subSessionTitleLabel": "Tên phiên nhỏ",
+  "defaultSubSessionName": "Phiên chính",
+  "backToConversations": "Danh sách hội thoại",
+  "homeSubtitle": "Chọn cuộc hội thoại để theo dõi bản dịch, xem tóm tắt và tạo biên bản.",
+  "noConversationSelected": "Chọn một cuộc hội thoại để bắt đầu theo dõi bản dịch và tạo biên bản.",
+  "summaryTabTitle": "Tóm tắt",
+  "minutesTabTitle": "Biên bản",
+  "generateSummary": "Tạo tóm tắt",
+  "regenerateSummary": "Tạo lại tóm tắt",
+  "copySummary": "Sao chép tóm tắt",
+  "copiedSummary": "Đã sao chép tóm tắt",
+  "summaryUpdated": "Đã tạo và lưu tóm tắt cuộc họp",
+  "noSummaryYet": "Chưa có tóm tắt cho cuộc họp này. Bấm nút bên dưới để tự động tóm tắt từ các lượt nói.",
+  "deleteSummary": "Xóa tóm tắt",
+  "deleteSpeaker": "Xóa người tham gia",
+  "confirmDeleteSpeakerTitle": "Xóa người tham gia?",
+  "confirmDeleteSpeakerBody": "Xóa \"{name}\" khỏi danh sách người tham gia? Thao tác này không thể hoàn tác.",
+  "@confirmDeleteSpeakerBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "speakerDeleted": "Đã xóa người tham gia {name}",
+  "@speakerDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "selectSessionForSpeakerTitle": "Chọn phiên tham gia",
+  "selectSessionLabel": "Phiên hội thoại",
+  "speakerAttachedToSession": "Đã thêm {name} vào hội thoại \"{session}\"",
+  "@speakerAttachedToSession": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "speakerAdded": "Đã thêm người tham gia {name}",
+  "@speakerAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noSessionToAttach": "Cần có ít nhất một cuộc hội thoại trước khi thêm người tham gia.",
+  "supabaseProjectLabel": "Dự án Supabase: {host}",
+  "@supabaseProjectLabel": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceActivityTitle": "Nhận diện giọng nói",
+  "vadSpeechLabel": "Giọng nói",
+  "vadNoiseLabel": "Tạp âm",
+  "vadSummaryLabel": "Nhận diện giọng nói: Giọng nói {speech}%, Tạp âm {noise}%",
+  "@vadSummaryLabel": {
+    "placeholders": {
+      "speech": {
+        "type": "int"
+      },
+      "noise": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteTurnAction": "Xóa lượt nói"
+}
