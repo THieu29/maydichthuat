@@ -49,9 +49,11 @@ final class SupabaseGateway implements AuthRepository {
   final _userController = StreamController<String?>.broadcast();
 
   String? _accessToken;
+  String? _refreshToken;
   String? _userId;
 
   String? get accessToken => _accessToken;
+  String? get refreshToken => _refreshToken;
 
   @override
   String? get userId => _userId;
@@ -118,6 +120,7 @@ final class SupabaseGateway implements AuthRepository {
     );
     final map = _decodeObject(response);
     final token = map['access_token'];
+    final refresh = map['refresh_token'];
     final user = map['user'];
     final uid = user is Map<String, dynamic> ? user['id'] : null;
     if (token is! String ||
@@ -130,6 +133,9 @@ final class SupabaseGateway implements AuthRepository {
       );
     }
     _accessToken = token.trim();
+    _refreshToken = refresh is String && refresh.trim().isNotEmpty
+        ? refresh.trim()
+        : null;
     _userId = uid.trim();
     _userController.add(_userId);
   }
@@ -152,6 +158,7 @@ final class SupabaseGateway implements AuthRepository {
     );
     final map = _decodeObject(response);
     final token = map['access_token'];
+    final refresh = map['refresh_token'];
     final user = map['user'];
     final uid = user is Map<String, dynamic> ? user['id'] : null;
     if (token is String &&
@@ -159,11 +166,48 @@ final class SupabaseGateway implements AuthRepository {
         uid is String &&
         uid.trim().isNotEmpty) {
       _accessToken = token.trim();
+      _refreshToken = refresh is String && refresh.trim().isNotEmpty
+          ? refresh.trim()
+          : null;
       _userId = uid.trim();
       _userController.add(_userId);
       return true;
     }
     return false;
+  }
+
+  Future<bool> restoreSession({required String refreshToken}) async {
+    final clean = refreshToken.trim();
+    if (clean.isEmpty) return false;
+    try {
+      final response = await _send(
+        () => _client.post(
+          _uri('/auth/v1/token', const {'grant_type': 'refresh_token'}),
+          headers: _headers(requireAuth: false, jsonBody: true),
+          body: jsonEncode({'refresh_token': clean}),
+        ),
+      );
+      final map = _decodeObject(response);
+      final token = map['access_token'];
+      final user = map['user'];
+      final uid = user is Map<String, dynamic> ? user['id'] : null;
+      if (token is! String ||
+          token.trim().isEmpty ||
+          uid is! String ||
+          uid.trim().isEmpty) {
+        return false;
+      }
+      final nextRefresh = map['refresh_token'];
+      _accessToken = token.trim();
+      _refreshToken = nextRefresh is String && nextRefresh.trim().isNotEmpty
+          ? nextRefresh.trim()
+          : clean;
+      _userId = uid.trim();
+      _userController.add(_userId);
+      return true;
+    } on Object {
+      return false;
+    }
   }
 
   @override
@@ -173,6 +217,7 @@ final class SupabaseGateway implements AuthRepository {
         ? _headers(requireAuth: true)
         : _headers(requireAuth: false);
     _accessToken = null;
+    _refreshToken = null;
     _userId = null;
     _userController.add(null);
     if (hadToken) {

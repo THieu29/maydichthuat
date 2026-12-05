@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../domain/glossary_matcher.dart';
 import '../../domain/language_detector.dart';
@@ -13,6 +14,29 @@ import '../services/app_translator.dart';
 import '../services/vtrans_api_client.dart';
 import 'workspace_repository.dart';
 
+abstract interface class DemoStateStore {
+  Future<String?> read();
+  Future<void> write(String payload);
+  Future<void> clear();
+}
+
+final class SharedPrefsDemoStateStore implements DemoStateStore {
+  SharedPrefsDemoStateStore({SharedPreferencesAsync? preferences})
+    : _preferences = preferences ?? SharedPreferencesAsync();
+
+  static const key = 'vtrans.demo_state.v1';
+  final SharedPreferencesAsync _preferences;
+
+  @override
+  Future<String?> read() => _preferences.getString(key);
+
+  @override
+  Future<void> write(String payload) => _preferences.setString(key, payload);
+
+  @override
+  Future<void> clear() => _preferences.remove(key);
+}
+
 final class DemoRepository extends WorkspaceRepository {
   DemoRepository._(
     this._sessions,
@@ -20,33 +44,126 @@ final class DemoRepository extends WorkspaceRepository {
     this._speakers,
     this._turns,
     this._glossary,
-    AppTranslator? translator,
-  ) : _translator = translator ?? createAppTranslator(),
-      _defaultOwner =
-          _sessions.firstOrNull?.owner ??
-          '22222222-2222-4222-8222-222222222222',
-      _templateTurn = _turns.first {
-    final firstSessionId = _sessions.firstOrNull?.id;
-    if (firstSessionId != null) {
-      _sessionSpeakers[firstSessionId] = {
-        for (final speaker in _speakers) speaker.id,
-      };
+    AppTranslator? translator, {
+    this._store,
+    Turn? fallbackTemplateTurn,
+    this._sequence = 100,
+    Map<String, Set<String>>? sessionSpeakers,
+  }) : _translator = translator ?? createAppTranslator(),
+       _defaultOwner =
+           _sessions.firstOrNull?.owner ??
+           '22222222-2222-4222-8222-222222222222',
+       _templateTurn =
+           fallbackTemplateTurn ??
+           _turns.firstOrNull ??
+           _buildDefaultTemplateTurn() {
+    if (sessionSpeakers != null) {
+      _sessionSpeakers.addAll(sessionSpeakers);
+    } else {
+      final firstSessionId = _sessions.firstOrNull?.id;
+      if (firstSessionId != null) {
+        _sessionSpeakers[firstSessionId] = {
+          for (final speaker in _speakers) speaker.id,
+        };
+      }
     }
   }
-  static Future<DemoRepository> load({AppTranslator? translator}) async =>
-      DemoRepository.fromJson(
+
+  static Turn _buildDefaultTemplateTurn() => Turn(
+    id: 'demo-template-turn',
+    sessionId: 'demo-session',
+    idx: 1,
+    deviceId: 'desk-demo',
+    speakerId: null,
+    spkScore: null,
+    spkMargin: null,
+    srcLang: 'en',
+    tgtLang: 'vi',
+    lidMethod: null,
+    audioPath: null,
+    durationS: 2.0,
+    asrText: 'Demo sample turn',
+    translation: 'Lượt nói mẫu demo',
+    mode: 'glossary_history',
+    sttModel: null,
+    llmModel: null,
+    glossaryHits: const [],
+    tVadMs: null,
+    tSpkMs: null,
+    tSttMs: null,
+    tMtMs: null,
+    tTotalMs: null,
+    status: 'ok',
+    error: null,
+    createdAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+  );
+
+  static Future<DemoRepository> load({
+    AppTranslator? translator,
+    DemoStateStore? store,
+  }) async {
+    final seedJson =
         jsonDecode(await rootBundle.loadString('assets/demo.json'))
-            as Map<String, dynamic>,
-        translator: translator,
-      );
+            as Map<String, dynamic>;
+    final seedTurnsRaw = seedJson['turns'] as List<dynamic>? ?? const [];
+    final seedTemplateTurn = seedTurnsRaw.isNotEmpty
+        ? Turn.fromJson(seedTurnsRaw.first as Map<String, dynamic>)
+        : null;
+    final stateStore = store ?? SharedPrefsDemoStateStore();
+    try {
+      final raw = await stateStore.read();
+      if (raw != null && raw.trim().isNotEmpty) {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map<String, dynamic>) {
+          return DemoRepository.fromJson(
+            decoded,
+            translator: translator,
+            store: stateStore,
+            fallbackTemplateTurn: seedTemplateTurn,
+          );
+        }
+        await stateStore.clear();
+      }
+    } on Object {
+      try {
+        await stateStore.clear();
+      } on Object {
+        // Ignore storage errors when clearing corrupted state.
+      }
+    }
+    return DemoRepository.fromJson(
+      seedJson,
+      translator: translator,
+      store: stateStore,
+      fallbackTemplateTurn: seedTemplateTurn,
+    );
+  }
+
   factory DemoRepository.fromJson(
     Map<String, dynamic> json, {
     AppTranslator? translator,
+    DemoStateStore? store,
+    Turn? fallbackTemplateTurn,
   }) {
     List<T> rows<T>(String key, T Function(Map<String, dynamic>) parse) =>
         (json[key] as List<dynamic>)
             .map((Object? row) => parse(row as Map<String, dynamic>))
             .toList();
+    final sequenceRaw = json['sequence'];
+    final sequence = sequenceRaw is int ? sequenceRaw : 100;
+    Map<String, Set<String>>? parsedSessionSpeakers;
+    if (json.containsKey('session_speakers')) {
+      final rawMap = json['session_speakers'];
+      if (rawMap is! Map<String, dynamic>) {
+        throw const FormatException('Invalid session_speakers');
+      }
+      parsedSessionSpeakers = <String, Set<String>>{
+        for (final entry in rawMap.entries)
+          entry.key: {
+            for (final item in entry.value as List<dynamic>) item as String,
+          },
+      };
+    }
     return DemoRepository._(
       rows('sessions', Session.fromJson),
       rows('devices', Device.fromJson),
@@ -54,20 +171,55 @@ final class DemoRepository extends WorkspaceRepository {
       rows('turns', Turn.fromJson),
       rows('glossary', GlossaryTerm.fromJson),
       translator,
+      store: store,
+      fallbackTemplateTurn: fallbackTemplateTurn,
+      sequence: sequence,
+      sessionSpeakers: parsedSessionSpeakers,
     );
   }
+
   final List<Session> _sessions;
   final List<Device> _devices;
   final List<Speaker> _speakers;
   final List<Turn> _turns;
   final List<GlossaryTerm> _glossary;
   final AppTranslator _translator;
+  final DemoStateStore? _store;
   final String _defaultOwner;
   final Turn _templateTurn;
   final Map<String, Set<String>> _sessionSpeakers = {};
   final _events = StreamController<Turn>.broadcast();
   final List<Timer> _timers = [];
-  int _sequence = 100;
+  Future<void> _persistQueue = Future<void>.value();
+  int _sequence;
+
+  Map<String, dynamic> toSnapshotJson() => {
+    'version': 1,
+    'sequence': _sequence,
+    'sessions': [for (final s in _sessions) s.toJson()],
+    'devices': [for (final d in _devices) d.toJson()],
+    'speakers': [for (final sp in _speakers) sp.toJson()],
+    'turns': [for (final t in _turns) t.toJson()],
+    'glossary': [for (final g in _glossary) g.toJson()],
+    'session_speakers': {
+      for (final entry in _sessionSpeakers.entries)
+        entry.key: entry.value.toList(),
+    },
+  };
+
+  Future<void> _persist() {
+    final store = _store;
+    if (store == null) return Future<void>.value();
+    final payload = jsonEncode(toSnapshotJson());
+    _persistQueue = _persistQueue.then((_) async {
+      try {
+        await store.write(payload);
+      } on Object {
+        // Keep in-memory state responsive if browser storage rejects writes.
+      }
+    });
+    return _persistQueue;
+  }
   @override
   bool get isDemo => true;
   @override
@@ -122,6 +274,7 @@ final class DemoRepository extends WorkspaceRepository {
       note: null,
     );
     _glossary.insert(0, created);
+    await _persist();
     return created;
   }
 
@@ -184,6 +337,7 @@ final class DemoRepository extends WorkspaceRepository {
       owner: existing.owner,
     );
     _glossary[idx] = updated;
+    await _persist();
     return updated;
   }
 
@@ -197,7 +351,9 @@ final class DemoRepository extends WorkspaceRepository {
       );
     }
     _glossary.removeAt(idx);
+    await _persist();
   }
+
   @override
   Future<List<Turn>> turns(
     String sessionId, {
@@ -257,6 +413,7 @@ final class DemoRepository extends WorkspaceRepository {
     });
     _sessions.removeWhere((s) => s.id == session.id);
     _sessions.insert(0, session);
+    await _persist();
     return session;
   }
 
@@ -277,6 +434,7 @@ final class DemoRepository extends WorkspaceRepository {
         });
       }
     }
+    await _persist();
   }
 
   @override
@@ -315,6 +473,7 @@ final class DemoRepository extends WorkspaceRepository {
       ...patch,
     });
     _sessions[idx] = updated;
+    await _persist();
     return updated;
   }
 
@@ -341,6 +500,7 @@ final class DemoRepository extends WorkspaceRepository {
       'created_at': DateTime.now().toUtc().toIso8601String(),
     });
     _speakers.add(speaker);
+    await _persist();
     return speaker;
   }
 
@@ -373,6 +533,7 @@ final class DemoRepository extends WorkspaceRepository {
         });
       }
     }
+    await _persist();
   }
 
   @override
@@ -385,6 +546,7 @@ final class DemoRepository extends WorkspaceRepository {
       );
     }
     _sessionSpeakers.putIfAbsent(sessionId, () => <String>{}).add(speakerId);
+    await _persist();
   }
 
   @override
@@ -398,6 +560,7 @@ final class DemoRepository extends WorkspaceRepository {
       ..._devices[index].toJson(),
       'active_session_id': sessionId,
     });
+    await _persist();
   }
 
   @override
@@ -414,6 +577,7 @@ final class DemoRepository extends WorkspaceRepository {
       ..._devices[index].toJson(),
       'enroll_speaker_id': speakerId,
     });
+    await _persist();
   }
 
   @override
@@ -436,6 +600,7 @@ final class DemoRepository extends WorkspaceRepository {
       'emb_model': '3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k',
       'enroll_seconds': nextSeconds,
     });
+    await _persist();
     return EnrollmentResult(
       speakerId: speakerId,
       speechSeconds: 3.5,
@@ -536,6 +701,7 @@ final class DemoRepository extends WorkspaceRepository {
     final turn = Turn.fromJson(turnJson);
     _turns.add(turn);
     _events.add(turn);
+    await _persist();
     return turn;
   }
 
@@ -596,6 +762,7 @@ final class DemoRepository extends WorkspaceRepository {
     });
     _turns.add(turn);
     _events.add(turn);
+    await _persist();
     return turn;
   }
 
@@ -610,6 +777,7 @@ final class DemoRepository extends WorkspaceRepository {
         });
       }
     }
+    await _persist();
   }
 
   @override
@@ -643,6 +811,7 @@ final class DemoRepository extends WorkspaceRepository {
     final processing = Turn.fromJson(json);
     _turns.add(processing);
     _events.add(processing);
+    unawaited(_persist());
     _timers.add(
       Timer(const Duration(milliseconds: 600), () {
         final index = _turns.indexWhere((turn) => turn.id == processing.id);
@@ -654,6 +823,7 @@ final class DemoRepository extends WorkspaceRepository {
         });
         _turns[index] = complete;
         _events.add(complete);
+        unawaited(_persist());
       }),
     );
   }
@@ -662,6 +832,13 @@ final class DemoRepository extends WorkspaceRepository {
   Future<void> dispose() async {
     for (final timer in _timers) {
       timer.cancel();
+    }
+    if (_store != null) {
+      try {
+        await _persistQueue;
+      } on Object {
+        // Ignore pending storage errors on disposal.
+      }
     }
     _translator.dispose();
     await _events.close();

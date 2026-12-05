@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'data/repositories/auth_repository.dart';
@@ -19,11 +20,36 @@ import 'ui/core/widgets/state_view.dart';
 import 'ui/features/live_session/workspace_view_model.dart';
 import 'ui/features/settings/settings_view_model.dart';
 
+abstract interface class AuthSessionStore {
+  Future<String?> loadRefreshToken();
+  Future<void> saveRefreshToken(String token);
+  Future<void> clear();
+}
+
+final class SharedPrefsAuthSessionStore implements AuthSessionStore {
+  SharedPrefsAuthSessionStore({SharedPreferencesAsync? preferences})
+    : _preferences = preferences ?? SharedPreferencesAsync();
+
+  static const key = 'vtrans.auth_refresh.v1';
+  final SharedPreferencesAsync _preferences;
+
+  @override
+  Future<String?> loadRefreshToken() => _preferences.getString(key);
+
+  @override
+  Future<void> saveRefreshToken(String token) =>
+      _preferences.setString(key, token);
+
+  @override
+  Future<void> clear() => _preferences.remove(key);
+}
+
 final class AppSessionCoordinator implements AuthRepository {
   AppSessionCoordinator({
     required this.settings,
     required this.workspace,
     required this.demoRepository,
+    this.authStore,
     this.httpClient,
     this.realtimeConnector,
   }) {
@@ -33,6 +59,7 @@ final class AppSessionCoordinator implements AuthRepository {
   final SettingsViewModel settings;
   final WorkspaceViewModel workspace;
   final DemoRepository demoRepository;
+  final AuthSessionStore? authStore;
   final http.Client? httpClient;
   final RealtimeSocketConnector? realtimeConnector;
   final _userChanges = StreamController<String?>.broadcast();
@@ -57,6 +84,11 @@ final class AppSessionCoordinator implements AuthRepository {
     final oldGateway = _gateway;
     _liveRepository = null;
     _gateway = null;
+    try {
+      await authStore?.clear();
+    } on Object {
+      // Ignore storage errors while clearing local session token.
+    }
     _userChanges.add(null);
     await workspace.useRepository(demoRepository);
     await oldLive?.dispose();
@@ -138,10 +170,51 @@ final class AppSessionCoordinator implements AuthRepository {
     if (cfg.demo) {
       await settings.save(cfg.copyWith(demo: false));
     }
+    final refreshToken = nextGateway.refreshToken;
+    if (refreshToken != null && refreshToken.isNotEmpty) {
+      try {
+        await authStore?.saveRefreshToken(refreshToken);
+      } on Object {
+        // Ignore storage errors while keeping active in-memory session.
+      }
+    }
     _userChanges.add(nextGateway.userId);
     await workspace.useRepository(nextLive);
     await prevLive?.dispose();
     await prevGateway?.dispose();
+  }
+
+  Future<bool> restoreSessionIfAvailable() async {
+    final store = authStore;
+    if (store == null) return false;
+    final cfg = settings.config;
+    if (cfg.demo || !cfg.supabaseReady) return false;
+    String? token;
+    try {
+      token = await store.loadRefreshToken();
+    } on Object {
+      return false;
+    }
+    final clean = token?.trim();
+    if (clean == null || clean.isEmpty) return false;
+    final nextGateway = SupabaseGateway(
+      supabaseUrl: cfg.supabaseUrl,
+      publishableKey: cfg.publishableKey,
+      client: httpClient,
+      realtimeConnector: realtimeConnector,
+    );
+    final restored = await nextGateway.restoreSession(refreshToken: clean);
+    if (!restored) {
+      await nextGateway.dispose();
+      try {
+        await store.clear();
+      } on Object {
+        // Ignore storage errors while clearing stale session token.
+      }
+      return false;
+    }
+    await _activateGateway(nextGateway, cfg);
+    return true;
   }
 
   @override
@@ -168,12 +241,16 @@ Future<void> launchApp() async {
     await settings.load();
     final repository = await DemoRepository.load();
     final workspace = WorkspaceViewModel(repository);
-    await workspace.refresh();
     final coordinator = AppSessionCoordinator(
       settings: settings,
       workspace: workspace,
       demoRepository: repository,
+      authStore: SharedPrefsAuthSessionStore(),
     );
+    final restoredLive = await coordinator.restoreSessionIfAvailable();
+    if (!restoredLive) {
+      await workspace.refresh();
+    }
     runApp(
       VtransApp(
         settings: settings,
