@@ -53,13 +53,14 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
     assert.match(tree, /Thiết bị & Người nói/);
     assert.match(tree, /Tra cứu/);
     assert.match(tree, /Cài đặt/);
-    assert.match(tree, /Demo/);
+    assert.match(tree, /Vi - En Translate/);
     assert.match(tree, /Tiến độ đồ án/);
     assert.equal(await page.getByRole('heading', { name: 'Trang chủ', exact: true }).count(), 0);
     assert.equal(await page.getByRole('button', { name: 'Xóa', exact: true }).count(), 0);
+    assert.equal(await page.getByRole('button', { name: 'Đăng nhập', exact: true }).count(), 0);
     assert.doesNotMatch(
       tree,
-      /Thêm phiên nhỏ|Desk Demo|\d+ lượt nói|Hoàn tất|Chọn cuộc hội thoại để theo dõi|Làm mới|Thêm lượt mẫu|Thầy giáo & người tham gia khác|Phía tôi|1 hội thoại|Thiết bị ngắt kết nối|#01|#02|Âm thanh gốc/,
+      /Thêm phiên nhỏ|Desk Demo|\d+ lượt nói|Hoàn tất|Chọn cuộc hội thoại để theo dõi|Làm mới|Thêm lượt mẫu|Thầy giáo & người tham gia khác|Phía tôi|1 hội thoại|Thiết bị ngắt kết nối|#01|#02|Âm thanh gốc|Dữ liệu mẫu ngoại tuyến|VTrans|\bDemo\b/,
     );
     assert.match(tree, /Thu âm trên ứng dụng/);
     assert.match(tree, /Xem bản dịch/);
@@ -105,10 +106,6 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
     await waitForAria(page, /Đã xóa lượt #13/);
     checks.push('Per-turn reply quotes parent turn, translates glossary term, and TurnInspector bottom delete removes the reply');
 
-    // Verify SignInScreen shows configured Supabase project host
-    await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
-    await waitForAria(page, /rahgtyduxampufklgbbf\.supabase\.co/);
-    await page.getByRole('button', { name: 'Tiếp tục Demo', exact: true }).click();
     await page.getByRole('heading', { name: 'Chi tiết lượt nói', exact: true }).waitFor();
     await page.mouse.move(650, 450);
     for (let i = 0; i < 8; i++) {
@@ -117,7 +114,7 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
     }
     await page.getByRole('button', { name: 'Tạo hội thoại', exact: true }).waitFor();
     await page.getByRole('button', { name: /Prof\. Smith · Giảng viên/ }).first().waitFor();
-    checks.push('Sign-in screen connects to configured rahgtyduxampufklgbbf.supabase.co project');
+    checks.push('Removed Demo pill, login button, and yellow demo banner from header');
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole('button', { name: /Tiến độ đồ án/ }).waitFor();

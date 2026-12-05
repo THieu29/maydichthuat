@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'VTrans';
+  String get appTitle => 'Vi - En Translate';
 
   @override
   String get live => 'Transcript';

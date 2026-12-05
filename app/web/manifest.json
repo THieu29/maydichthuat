@@ -1,6 +1,6 @@
 {
-    "name": "vtrans_app",
-    "short_name": "vtrans_app",
+    "name": "Vi - En Translate",
+    "short_name": "Vi - En Translate",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

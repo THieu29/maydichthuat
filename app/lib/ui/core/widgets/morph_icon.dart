@@ -84,6 +84,15 @@ abstract final class MorphIcons {
     MorphPath('M2 17l10 5 10-5'),
   ]);
 
+  static const languages = MorphIconData('languages', [
+    MorphPath('M5 8L11 14'),
+    MorphPath('M4 14L10 8L12 5'),
+    MorphPath('M2 5H14'),
+    MorphPath('M7 2H8'),
+    MorphPath('M22 22L17 12L12 22'),
+    MorphPath('M14 18H20'),
+  ]);
+
   static const List<MorphIconData> all = [
     activity,
     alert,
@@ -105,6 +114,7 @@ abstract final class MorphIcons {
     graduation,
     home,
     info,
+    languages,
     layers,
     mic,
     monitor,

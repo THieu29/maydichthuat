@@ -84,10 +84,13 @@ void main() {
           tester,
         ) async {
           await mount(tester, size: size, theme: theme, scale: scale);
+          expect(find.text('Vi - En Translate'), findsOneWidget);
+          expect(find.text('Demo'), findsNothing);
           expect(
             find.textContaining('Dữ liệu mẫu ngoại tuyến'),
-            findsOneWidget,
+            findsNothing,
           );
+          expect(find.byKey(const Key('account')), findsNothing);
           expect(
             find.byKey(
               Key(size.width < 600 ? 'navigation-bar' : 'navigation-rail'),
@@ -104,9 +107,6 @@ void main() {
             await settle(tester);
             expect(tester.takeException(), isNull, reason: 'branch $i');
           }
-          await tester.tap(find.byKey(const Key('account')));
-          await settle(tester);
-          expect(find.text('Tiếp tục Demo'), findsOneWidget);
           expect(tester.takeException(), isNull);
         });
       }
@@ -442,7 +442,9 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('sign-in-submit')));
       await settle(tester);
-      expect(find.textContaining('Đã kết nối · Dữ liệu của bạn'), findsOneWidget);
+      expect(workspace.repository.isDemo, isFalse);
+      expect(find.byKey(const Key('check-health')), findsOneWidget);
+      expect(find.textContaining('Đã kết nối · Dữ liệu của bạn'), findsNothing);
       expect(workspace.turns, hasLength(1));
 
       // Check server health
@@ -1307,19 +1309,6 @@ void main() {
       await settle(tester);
       expect(vm.turns, hasLength(13));
       expect(vm.turns.any((t) => t.id == replyTurn.id), isFalse);
-
-      // Verify Supabase project host and Sign-Up toggle on SignInScreen
-      await tester.tap(find.byKey(const Key('account')));
-      await settle(tester);
-      expect(
-        find.text('Dự án Supabase: rahgtyduxampufklgbbf.supabase.co'),
-        findsOneWidget,
-      );
-      await tester.tap(find.byKey(const Key('toggle-auth-mode')));
-      await settle(tester);
-      expect(find.text('Tạo tài khoản mới'), findsAtLeastNWidgets(1));
-      await tester.tap(find.byKey(const Key('continue-demo')));
-      await settle(tester);
 
       // Simulate online hardware device -> hide in-app recorder fallback
       vm.devices = [

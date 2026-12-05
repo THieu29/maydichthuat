@@ -46,12 +46,6 @@ class AdaptiveScaffold extends StatelessWidget {
       MorphIcons.sliders,
     ];
     final theme = Theme.of(context);
-    final isDemo = settings.config.demo;
-    final pillBg = isDemo ? context.colors.demoBackground : context.colors.badgeBg;
-    final pillFg = isDemo ? context.colors.demoInk : context.colors.badgeFg;
-    final pillBorder = isDemo
-        ? context.colors.demoInk.withValues(alpha: 0.25)
-        : theme.colorScheme.outlineVariant;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -89,8 +83,8 @@ class AdaptiveScaffold extends StatelessWidget {
                                 ),
                                 child: Center(
                                   child: MorphIcon(
-                                    icon: MorphIcons.send,
-                                    size: 17,
+                                    icon: MorphIcons.languages,
+                                    size: 18,
                                     color: AppPalette.onPrimaryLight,
                                   ),
                                 ),
@@ -111,119 +105,12 @@ class AdaptiveScaffold extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Flexible(
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: pillBg,
-                                  border: Border.all(color: pillBorder),
-                                  borderRadius: BorderRadius.circular(
-                                    AppRadii.pill,
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    ExcludeSemantics(
-                                      child: MorphIcon(
-                                        icon: isDemo
-                                            ? MorphIcons.sparkles
-                                            : MorphIcons.cloud,
-                                        size: 15,
-                                        color: pillFg,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Flexible(
-                                      child: Text(
-                                        isDemo ? 'Demo' : context.l.connected,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.labelMedium
-                                            ?.copyWith(
-                                              color: pillFg,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.xs),
-                            IconButton(
-                              key: const Key('account'),
-                              tooltip: context.l.signIn,
-                              style: IconButton.styleFrom(
-                                backgroundColor: context.colors.inputFill,
-                                shape: const CircleBorder(),
-                              ),
-                              onPressed: () => context.push('/signin'),
-                              icon: const MorphIcon(
-                                icon: MorphIcons.user,
-                                size: 20,
-                              ),
-                            ),
                           ],
                         ),
                       ),
                     ),
                   ),
                   const Divider(),
-                  Semantics(
-                    container: true,
-                    liveRegion: true,
-                    child: Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: compact ? AppSpacing.lg : AppSpacing.xl,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: isDemo
-                            ? context.colors.demoBackground
-                            : context.colors.rail,
-                        border: Border(
-                          bottom: BorderSide(
-                            color: theme.colorScheme.outlineVariant,
-                          ),
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          ExcludeSemantics(
-                            child: MorphIcon(
-                              icon: isDemo
-                                  ? MorphIcons.info
-                                  : MorphIcons.checkCircle,
-                              size: 16,
-                              color: isDemo
-                                  ? context.colors.demoInk
-                                  : theme.colorScheme.primary,
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(
-                            child: Text(
-                              isDemo
-                                  ? context.l.demoBanner
-                                  : context.l.liveBanner,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: isDemo
-                                    ? context.colors.demoInk
-                                    : theme.colorScheme.onSurface,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
                   if (settings.recovered)
                     Semantics(
                       container: true,

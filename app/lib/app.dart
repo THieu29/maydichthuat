@@ -136,7 +136,7 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.settings,
     builder: (context, _) => MaterialApp.router(
-      title: 'VTrans',
+      title: 'Vi - En Translate',
       debugShowCheckedModeBanner: false,
       routerConfig: _router,
       locale: Locale(widget.settings.config.locale),

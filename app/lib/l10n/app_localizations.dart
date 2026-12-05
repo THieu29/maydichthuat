@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In vi, this message translates to:
-  /// **'VTrans'**
+  /// **'Vi - En Translate'**
   String get appTitle;
 
   /// No description provided for @live.
