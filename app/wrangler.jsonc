@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
-  "name": "maydichthuat",
+  "name": "app",
   "compatibility_date": "2026-12-05",
   "assets": {
     "directory": "./build/web",
