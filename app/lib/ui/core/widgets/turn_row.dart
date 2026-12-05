@@ -180,11 +180,23 @@ class _TurnRowState extends State<TurnRow> {
     final card = Semantics(
       container: true,
       explicitChildNodes: true,
-      child: Material(
-        color: fillColor,
-        shape: bubbleShape,
-        clipBehavior: Clip.antiAlias,
-        child: Column(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: bubbleRadius,
+          boxShadow: [
+            BoxShadow(
+              color: context.colors.glassShadow,
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+              spreadRadius: -4,
+            ),
+          ],
+        ),
+        child: Material(
+          color: fillColor,
+          shape: bubbleShape,
+          clipBehavior: Clip.antiAlias,
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Semantics(
@@ -482,6 +494,7 @@ class _TurnRowState extends State<TurnRow> {
           ],
         ),
       ),
+      ),
     );
 
     if (!widget.useChatAlignment) return card;
@@ -570,13 +583,11 @@ class TurnInspector extends StatelessWidget {
                 seed: '${t.id}:${t.idx}',
                 durationSeconds: t.durationS,
               ));
-    return ColoredBox(
-      color: theme.colorScheme.surface,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.xl),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           Row(
             children: [
               ExcludeSemantics(
@@ -611,8 +622,8 @@ class TurnInspector extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
-                color: context.colors.rail,
-                border: Border.all(color: theme.colorScheme.outlineVariant),
+                color: context.colors.glassSurface,
+                border: Border.all(color: context.colors.glassStroke),
                 borderRadius: BorderRadius.circular(AppRadii.md),
               ),
               child: Text(
@@ -630,8 +641,8 @@ class TurnInspector extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: context.colors.rail,
-                  border: Border.all(color: theme.colorScheme.outlineVariant),
+                  color: context.colors.glassSurface,
+                  border: Border.all(color: context.colors.glassStroke),
                   borderRadius: BorderRadius.circular(AppRadii.md),
                 ),
                 child: Text(
@@ -725,9 +736,17 @@ class TurnInspector extends StatelessWidget {
                   margin: const EdgeInsets.only(top: AppSpacing.sm),
                   padding: const EdgeInsets.all(AppSpacing.md),
                   decoration: BoxDecoration(
-                    color: context.colors.rail,
-                    border: Border.all(color: theme.colorScheme.outlineVariant),
+                    color: context.colors.glassSurface,
+                    border: Border.all(color: context.colors.glassStroke),
                     borderRadius: BorderRadius.circular(AppRadii.md),
+                    boxShadow: [
+                      BoxShadow(
+                        color: context.colors.glassShadow,
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                        spreadRadius: -4,
+                      ),
+                    ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -773,9 +792,17 @@ class TurnInspector extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
-                  color: context.colors.rail,
-                  border: Border.all(color: theme.colorScheme.outlineVariant),
+                  color: context.colors.glassSurface,
+                  border: Border.all(color: context.colors.glassStroke),
                   borderRadius: BorderRadius.circular(AppRadii.md),
+                  boxShadow: [
+                    BoxShadow(
+                      color: context.colors.glassShadow,
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                      spreadRadius: -4,
+                    ),
+                  ],
                 ),
                 child: Column(
                   children: [
@@ -828,9 +855,17 @@ class TurnInspector extends StatelessWidget {
                 margin: const EdgeInsets.only(top: AppSpacing.lg),
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
-                  color: context.colors.rail,
-                  border: Border.all(color: theme.colorScheme.outlineVariant),
+                  color: context.colors.glassSurface,
+                  border: Border.all(color: context.colors.glassStroke),
                   borderRadius: BorderRadius.circular(AppRadii.md),
+                  boxShadow: [
+                    BoxShadow(
+                      color: context.colors.glassShadow,
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                      spreadRadius: -4,
+                    ),
+                  ],
                 ),
                 child: Row(
                   children: [
@@ -873,7 +908,6 @@ class TurnInspector extends StatelessWidget {
           ],
         ],
       ),
-    ),
-  );
+    );
   }
 }

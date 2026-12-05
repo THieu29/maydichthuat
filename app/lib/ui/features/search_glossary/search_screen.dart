@@ -5,6 +5,7 @@ import '../../../domain/models/models.dart';
 import '../../../domain/search_text.dart';
 import '../../core/l10n.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../core/widgets/glass_surface.dart';
 import '../../core/widgets/morph_icon.dart';
 import '../../core/widgets/turn_row.dart';
 import '../live_session/workspace_view_model.dart';
@@ -233,15 +234,11 @@ class _SearchScreenState extends State<SearchScreen> {
                   Semantics(
                     container: true,
                     liveRegion: true,
-                    child: Container(
+                    child: GlassSurface(
+                      enableBlur: false,
+                      strong: true,
+                      borderRadius: BorderRadius.circular(AppRadii.md),
                       padding: const EdgeInsets.all(AppSpacing.lg),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surface,
-                        border: Border.all(
-                          color: theme.colorScheme.outlineVariant,
-                        ),
-                        borderRadius: BorderRadius.circular(AppRadii.md),
-                      ),
                       child: Text(context.l.noResults),
                     ),
                   ),
@@ -298,27 +295,18 @@ class _SearchScreenState extends State<SearchScreen> {
                 Semantics(
                   container: true,
                   liveRegion: true,
-                  child: Container(
+                  child: GlassSurface(
+                    enableBlur: false,
+                    strong: true,
+                    borderRadius: BorderRadius.circular(AppRadii.md),
                     padding: const EdgeInsets.all(AppSpacing.lg),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surface,
-                      border: Border.all(
-                        color: theme.colorScheme.outlineVariant,
-                      ),
-                      borderRadius: BorderRadius.circular(AppRadii.md),
-                    ),
                     child: Text(context.l.noResults),
                   ),
                 )
               else
-                Material(
+                GlassSurface(
                   key: const Key('glossary-table'),
-                  color: theme.colorScheme.surface,
-                  shape: RoundedRectangleBorder(
-                    side: BorderSide(color: theme.colorScheme.outlineVariant),
-                    borderRadius: BorderRadius.circular(AppRadii.lg),
-                  ),
-                  clipBehavior: Clip.antiAlias,
+                  strong: true,
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       final wide = constraints.maxWidth >= 600;

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/settings/settings_view_model.dart';
 import '../l10n.dart';
 import '../theme/app_tokens.dart';
+import 'glass_surface.dart';
 import 'morph_icon.dart';
 
 class AdaptiveScope extends InheritedWidget {
@@ -53,65 +54,78 @@ class AdaptiveScaffold extends StatelessWidget {
         return AdaptiveScope(
           wide: constraints.maxWidth >= 960,
           child: Scaffold(
-            body: SafeArea(
-              child: Column(
-                children: [
-                  FocusTraversalGroup(
-                    child: Material(
-                      color: theme.colorScheme.surface,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: compact ? AppSpacing.lg : AppSpacing.xl,
-                          vertical: 6,
+            body: AmbientWorkspaceBackground(
+              child: SafeArea(
+                child: Column(
+                  children: [
+                    FocusTraversalGroup(
+                      child: GlassSurface(
+                        strong: true,
+                        borderRadius: BorderRadius.zero,
+                        elevated: false,
+                        border: Border(
+                          bottom: BorderSide(color: context.colors.glassStroke),
                         ),
-                        child: Row(
-                          children: [
-                            ExcludeSemantics(
-                              child: Container(
-                                width: 36,
-                                height: 36,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                    colors: [
-                                      context.colors.brandGradientStart,
-                                      context.colors.brandGradientEnd,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: compact ? AppSpacing.lg : AppSpacing.xl,
+                            vertical: 8,
+                          ),
+                          child: Row(
+                            children: [
+                              ExcludeSemantics(
+                                child: Container(
+                                  width: 36,
+                                  height: 36,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                      colors: [
+                                        context.colors.brandGradientStart,
+                                        context.colors.brandGradientEnd,
+                                      ],
+                                    ),
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: context.colors.brandGradientStart
+                                            .withValues(alpha: 0.28),
+                                        blurRadius: 12,
+                                        offset: const Offset(0, 4),
+                                      ),
                                     ],
                                   ),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Center(
-                                  child: MorphIcon(
-                                    icon: MorphIcons.languages,
-                                    size: 18,
-                                    color: AppPalette.onPrimaryLight,
+                                  child: Center(
+                                    child: MorphIcon(
+                                      icon: MorphIcons.languages,
+                                      size: 18,
+                                      color: AppPalette.onPrimaryLight,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: AppSpacing.md),
-                            Expanded(
-                              child: Semantics(
-                                header: true,
-                                child: Text(
-                                  context.l.appTitle,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.titleLarge?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: -0.3,
+                              const SizedBox(width: AppSpacing.md),
+                              Expanded(
+                                child: Semantics(
+                                  header: true,
+                                  child: Text(
+                                    context.l.appTitle,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.titleLarge?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: -0.3,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const Divider(),
-                  if (settings.recovered)
+                    if (settings.recovered)
                     Semantics(
                       container: true,
                       liveRegion: true,
@@ -125,35 +139,54 @@ class AdaptiveScaffold extends StatelessWidget {
                       children: [
                         if (!compact)
                           FocusTraversalGroup(
-                            child: NavigationRail(
-                              key: const Key('navigation-rail'),
-                              selectedIndex: shell.currentIndex,
-                              labelType: NavigationRailLabelType.all,
-                              onDestinationSelected: shell.goBranch,
-                              destinations: [
-                                for (var i = 0; i < railLabels.length; i++)
-                                  NavigationRailDestination(
-                                    icon: MorphIcon(
-                                      icon: icons[i],
-                                      key: Key('nav-$i'),
-                                      size: 22,
-                                    ),
-                                    label: ConstrainedBox(
-                                      constraints: const BoxConstraints(
-                                        maxWidth: 96,
-                                      ),
-                                      child: Text(
-                                        railLabels[i],
-                                        textAlign: TextAlign.center,
-                                        maxLines: 3,
-                                        softWrap: true,
-                                      ),
-                                    ),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    context.colors.spine,
+                                    theme.brightness == Brightness.dark
+                                        ? context.colors.ambientBottom
+                                        : context.colors.brandGradientEnd,
+                                  ],
+                                ),
+                                border: Border(
+                                  right: BorderSide(
+                                    color: context.colors.glassStroke,
                                   ),
-                              ],
+                                ),
+                              ),
+                              child: NavigationRail(
+                                key: const Key('navigation-rail'),
+                                backgroundColor: Colors.transparent,
+                                selectedIndex: shell.currentIndex,
+                                labelType: NavigationRailLabelType.all,
+                                onDestinationSelected: shell.goBranch,
+                                destinations: [
+                                  for (var i = 0; i < railLabels.length; i++)
+                                    NavigationRailDestination(
+                                      icon: MorphIcon(
+                                        icon: icons[i],
+                                        key: Key('nav-$i'),
+                                        size: 22,
+                                      ),
+                                      label: ConstrainedBox(
+                                        constraints: const BoxConstraints(
+                                          maxWidth: 96,
+                                        ),
+                                        child: Text(
+                                          railLabels[i],
+                                          textAlign: TextAlign.center,
+                                          maxLines: 3,
+                                          softWrap: true,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ),
                           ),
-                        if (!compact) const VerticalDivider(width: 1),
                         Expanded(
                           child: FocusTraversalGroup(
                             child: Semantics(container: true, child: shell),
@@ -162,18 +195,22 @@ class AdaptiveScaffold extends StatelessWidget {
                       ],
                     ),
                   ),
-                ],
+                  ],
+                ),
               ),
             ),
             bottomNavigationBar: compact
-                ? DecoratedBox(
-                    decoration: BoxDecoration(
-                      border: Border(
-                        top: BorderSide(color: theme.colorScheme.outlineVariant),
-                      ),
+                ? GlassSurface(
+                    strong: true,
+                    borderRadius: BorderRadius.zero,
+                    elevated: false,
+                    border: Border(
+                      top: BorderSide(color: context.colors.glassStroke),
                     ),
                     child: NavigationBar(
                       key: const Key('navigation-bar'),
+                      backgroundColor: Colors.transparent,
+                      surfaceTintColor: Colors.transparent,
                       selectedIndex: shell.currentIndex,
                       onDestinationSelected: shell.goBranch,
                       destinations: [

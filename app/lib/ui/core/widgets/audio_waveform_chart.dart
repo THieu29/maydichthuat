@@ -54,9 +54,17 @@ class AudioWaveformChart extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          border: Border.all(color: theme.colorScheme.outlineVariant),
+          color: context.colors.glassSurface,
+          border: Border.all(color: context.colors.glassStroke),
           borderRadius: BorderRadius.circular(AppRadii.md),
+          boxShadow: [
+            BoxShadow(
+              color: context.colors.glassShadow,
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+              spreadRadius: -4,
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -262,9 +270,17 @@ class VoiceActivityChart extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          border: Border.all(color: theme.colorScheme.outlineVariant),
+          color: context.colors.glassSurface,
+          border: Border.all(color: context.colors.glassStroke),
           borderRadius: BorderRadius.circular(AppRadii.md),
+          boxShadow: [
+            BoxShadow(
+              color: context.colors.glassShadow,
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+              spreadRadius: -4,
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

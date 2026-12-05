@@ -9,9 +9,9 @@ abstract final class AppRadii {
 }
 
 abstract final class AppPalette {
-  static const canvasLight = Color(0xFFEEF2F8), canvasDark = Color(0xFF18191A);
+  static const canvasLight = Color(0xFFEEF2F8), canvasDark = Color(0xFF0B1120);
   static const surfaceLight = Color(0xFFFFFFFF),
-      surfaceDark = Color(0xFF242526);
+      surfaceDark = Color(0xFF151E2E);
   static const inkLight = Color(0xFF14181F), inkDark = Color(0xFFF0F2F5);
   static const secondaryLight = Color(0xFF525C6B),
       secondaryDark = Color(0xFFB5BDC9);
@@ -22,7 +22,7 @@ abstract final class AppPalette {
   static const outlineLight = Color(0xFF8A94A6),
       outlineDark = Color(0xFF565E6B);
   static const dividerLight = Color(0xFFDCE2EC),
-      dividerDark = Color(0xFF36393F);
+      dividerDark = Color(0xFF26334A);
   static const onErrorLight = Color(0xFFFFFFFF),
       onErrorDark = Color(0xFF2B0707);
 
@@ -89,6 +89,16 @@ final class VtransColors extends ThemeExtension<VtransColors> {
     required this.selectedTint,
     required this.vadSpeech,
     required this.vadNoise,
+    required this.ambientTop,
+    required this.ambientMid,
+    required this.ambientBottom,
+    required this.ambientGlowPrimary,
+    required this.ambientGlowAccent,
+    required this.glassSurface,
+    required this.glassSurfaceStrong,
+    required this.glassBorder,
+    required this.glassStroke,
+    required this.glassShadow,
   });
 
   final Color rail;
@@ -132,6 +142,16 @@ final class VtransColors extends ThemeExtension<VtransColors> {
   final Color selectedTint;
   final Color vadSpeech;
   final Color vadNoise;
+  final Color ambientTop;
+  final Color ambientMid;
+  final Color ambientBottom;
+  final Color ambientGlowPrimary;
+  final Color ambientGlowAccent;
+  final Color glassSurface;
+  final Color glassSurfaceStrong;
+  final Color glassBorder;
+  final Color glassStroke;
+  final Color glassShadow;
 
   /// Picks a lively deterministic WCAG-AA avatar fill color for a name or title.
   Color avatarColorFor(String seed, Brightness brightness) {
@@ -150,10 +170,10 @@ final class VtransColors extends ThemeExtension<VtransColors> {
 
   static const light = VtransColors(
     rail: Color(0xFFF5F7FB),
-    spine: Color(0xFF005CE6),
-    onSpine: Color(0xFFE8F1FF),
-    spineIndicator: Color(0xFFE5F1FF),
-    onSpineIndicator: Color(0xFF0047B3),
+    spine: Color(0xFF0F3596),
+    onSpine: Color(0xFFEFF6FF),
+    spineIndicator: Color(0xF2FFFFFF),
+    onSpineIndicator: Color(0xFF0F3596),
     navBarBg: Color(0xFFFFFFFF),
     navBarFg: Color(0xFF4E5968),
     navBarIndicator: Color(0xFFE5F1FF),
@@ -166,7 +186,7 @@ final class VtransColors extends ThemeExtension<VtransColors> {
     voiceChipIncoming: Color(0xFFF0F3F8),
     voiceChipOutgoing: Color(0xFFD2E6FF),
     inputFill: Color(0xFFF0F3F8),
-    brandGradientStart: Color(0xFF0062FF),
+    brandGradientStart: Color(0xFF1D4ED8),
     brandGradientEnd: Color(0xFF4F46E5),
     accentVioletBg: Color(0xFFEFEAFF),
     accentVioletFg: Color(0xFF5230C8),
@@ -190,26 +210,36 @@ final class VtransColors extends ThemeExtension<VtransColors> {
     selectedTint: Color(0xFFE5F1FF),
     vadSpeech: Color(0xFF005CE6),
     vadNoise: Color(0xFFD97706),
+    ambientTop: Color(0xFFE7EFFC),
+    ambientMid: Color(0xFFF3F6FC),
+    ambientBottom: Color(0xFFECEBFF),
+    ambientGlowPrimary: Color(0x2B2563EB),
+    ambientGlowAccent: Color(0x246366F1),
+    glassSurface: Color(0xDBFFFFFF),
+    glassSurfaceStrong: Color(0xEEFFFFFF),
+    glassBorder: Color(0xE6FFFFFF),
+    glassStroke: Color(0xFFC5D5EE),
+    glassShadow: Color(0x140F172A),
   );
 
   static const dark = VtransColors(
-    rail: Color(0xFF1F2124),
-    spine: Color(0xFF181C24),
+    rail: Color(0xFF1A2538),
+    spine: Color(0xFF0F172A),
     onSpine: Color(0xFFC7D0DC),
     spineIndicator: Color(0xFF1D3B68),
     onSpineIndicator: Color(0xFFD6E7FF),
-    navBarBg: Color(0xFF242526),
+    navBarBg: Color(0xFF121B2D),
     navBarFg: Color(0xFFB5BDC9),
     navBarIndicator: Color(0xFF1A3866),
     navBarIndicatorFg: Color(0xFFCFE3FF),
-    chatCanvas: Color(0xFF18191A),
-    bubbleIncoming: Color(0xFF242526),
-    bubbleIncomingBorder: Color(0xFF36393F),
-    bubbleOutgoing: Color(0xFF152E52),
-    bubbleOutgoingBorder: Color(0xFF284D85),
-    voiceChipIncoming: Color(0xFF303338),
+    chatCanvas: Color(0xFF0B1120),
+    bubbleIncoming: Color(0xFF172234),
+    bubbleIncomingBorder: Color(0xFF2B3B56),
+    bubbleOutgoing: Color(0xFF16325C),
+    bubbleOutgoingBorder: Color(0xFF2F5B9E),
+    voiceChipIncoming: Color(0xFF223047),
     voiceChipOutgoing: Color(0xFF1E4073),
-    inputFill: Color(0xFF303338),
+    inputFill: Color(0xFF1B263B),
     brandGradientStart: Color(0xFF2563EB),
     brandGradientEnd: Color(0xFF4F46E5),
     accentVioletBg: Color(0xFF2A2152),
@@ -234,6 +264,16 @@ final class VtransColors extends ThemeExtension<VtransColors> {
     selectedTint: Color(0xFF1A3154),
     vadSpeech: Color(0xFF60A5FA),
     vadNoise: Color(0xFFF59E0B),
+    ambientTop: Color(0xFF0B1120),
+    ambientMid: Color(0xFF0F172A),
+    ambientBottom: Color(0xFF131B2E),
+    ambientGlowPrimary: Color(0x363B82F6),
+    ambientGlowAccent: Color(0x2E8B5CF6),
+    glassSurface: Color(0xCC162033),
+    glassSurfaceStrong: Color(0xE01B263B),
+    glassBorder: Color(0x3394A3B8),
+    glassStroke: Color(0xFF2B3B56),
+    glassShadow: Color(0x47020617),
   );
 
   @override
@@ -279,6 +319,16 @@ final class VtransColors extends ThemeExtension<VtransColors> {
     Color? selectedTint,
     Color? vadSpeech,
     Color? vadNoise,
+    Color? ambientTop,
+    Color? ambientMid,
+    Color? ambientBottom,
+    Color? ambientGlowPrimary,
+    Color? ambientGlowAccent,
+    Color? glassSurface,
+    Color? glassSurfaceStrong,
+    Color? glassBorder,
+    Color? glassStroke,
+    Color? glassShadow,
   }) => VtransColors(
     rail: rail ?? this.rail,
     spine: spine ?? this.spine,
@@ -321,6 +371,16 @@ final class VtransColors extends ThemeExtension<VtransColors> {
     selectedTint: selectedTint ?? this.selectedTint,
     vadSpeech: vadSpeech ?? this.vadSpeech,
     vadNoise: vadNoise ?? this.vadNoise,
+    ambientTop: ambientTop ?? this.ambientTop,
+    ambientMid: ambientMid ?? this.ambientMid,
+    ambientBottom: ambientBottom ?? this.ambientBottom,
+    ambientGlowPrimary: ambientGlowPrimary ?? this.ambientGlowPrimary,
+    ambientGlowAccent: ambientGlowAccent ?? this.ambientGlowAccent,
+    glassSurface: glassSurface ?? this.glassSurface,
+    glassSurfaceStrong: glassSurfaceStrong ?? this.glassSurfaceStrong,
+    glassBorder: glassBorder ?? this.glassBorder,
+    glassStroke: glassStroke ?? this.glassStroke,
+    glassShadow: glassShadow ?? this.glassShadow,
   );
 
   @override
@@ -420,6 +480,28 @@ final class VtransColors extends ThemeExtension<VtransColors> {
           selectedTint: Color.lerp(selectedTint, other.selectedTint, t)!,
           vadSpeech: Color.lerp(vadSpeech, other.vadSpeech, t)!,
           vadNoise: Color.lerp(vadNoise, other.vadNoise, t)!,
+          ambientTop: Color.lerp(ambientTop, other.ambientTop, t)!,
+          ambientMid: Color.lerp(ambientMid, other.ambientMid, t)!,
+          ambientBottom: Color.lerp(ambientBottom, other.ambientBottom, t)!,
+          ambientGlowPrimary: Color.lerp(
+            ambientGlowPrimary,
+            other.ambientGlowPrimary,
+            t,
+          )!,
+          ambientGlowAccent: Color.lerp(
+            ambientGlowAccent,
+            other.ambientGlowAccent,
+            t,
+          )!,
+          glassSurface: Color.lerp(glassSurface, other.glassSurface, t)!,
+          glassSurfaceStrong: Color.lerp(
+            glassSurfaceStrong,
+            other.glassSurfaceStrong,
+            t,
+          )!,
+          glassBorder: Color.lerp(glassBorder, other.glassBorder, t)!,
+          glassStroke: Color.lerp(glassStroke, other.glassStroke, t)!,
+          glassShadow: Color.lerp(glassShadow, other.glassShadow, t)!,
         );
 }
 

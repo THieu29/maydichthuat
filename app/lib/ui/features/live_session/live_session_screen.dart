@@ -8,6 +8,7 @@ import '../../../domain/models/models.dart';
 import '../../core/l10n.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/adaptive_scaffold.dart';
+import '../../core/widgets/glass_surface.dart';
 import '../../core/widgets/meeting_minutes_dialog.dart';
 import '../../core/widgets/morph_icon.dart';
 import '../../core/widgets/state_view.dart';
@@ -555,8 +556,10 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
     final theme = Theme.of(context);
     return SizedBox(
       width: 240,
-      child: Material(
-        color: theme.colorScheme.surface,
+      child: GlassSurface(
+        borderRadius: BorderRadius.zero,
+        elevated: false,
+        border: Border(right: BorderSide(color: context.colors.glassStroke)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -765,8 +768,11 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Material(
-          color: theme.colorScheme.surface,
+        GlassSurface(
+          strong: true,
+          borderRadius: BorderRadius.zero,
+          elevated: false,
+          border: Border(bottom: BorderSide(color: context.colors.glassStroke)),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 920),
@@ -969,7 +975,6 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
               ),
             ),
           ),
-        const Divider(),
       ],
     );
   }
@@ -984,13 +989,21 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
         vertical: 6,
       ),
       decoration: BoxDecoration(
-        color: context.colors.rail,
+        color: context.colors.glassSurface,
         border: Border.all(
           color: _recording
               ? theme.colorScheme.error
-              : theme.colorScheme.outlineVariant,
+              : context.colors.glassStroke,
         ),
         borderRadius: BorderRadius.circular(AppRadii.lg),
+        boxShadow: [
+          BoxShadow(
+            color: context.colors.glassShadow,
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+            spreadRadius: -4,
+          ),
+        ],
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -1122,35 +1135,30 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
     WorkspaceViewModel vm, {
     required bool showRecorder,
   }) {
-    final theme = Theme.of(context);
     final showReply = _replyingTo != null;
     if (!showReply && !showRecorder) return const SizedBox.shrink();
-    return Material(
-      color: theme.colorScheme.surface,
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: theme.colorScheme.outlineVariant),
-          ),
-        ),
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.sm,
-          AppSpacing.lg,
-          AppSpacing.sm,
-        ),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 920),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (showReply) _buildReplyComposerFields(context, vm, _replyingTo!),
-                if (showReply && showRecorder) const SizedBox(height: AppSpacing.sm),
-                if (showRecorder) _buildRecorderPanel(context, vm),
-              ],
-            ),
+    return GlassSurface(
+      strong: true,
+      borderRadius: BorderRadius.zero,
+      elevated: false,
+      border: Border(top: BorderSide(color: context.colors.glassStroke)),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.sm,
+        AppSpacing.lg,
+        AppSpacing.sm,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 920),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (showReply) _buildReplyComposerFields(context, vm, _replyingTo!),
+              if (showReply && showRecorder) const SizedBox(height: AppSpacing.sm),
+              if (showRecorder) _buildRecorderPanel(context, vm),
+            ],
           ),
         ),
       ),
@@ -1275,26 +1283,21 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
     WorkspaceViewModel vm,
     Turn target,
   ) {
-    final theme = Theme.of(context);
-    return Material(
-      color: theme.colorScheme.surface,
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: theme.colorScheme.outlineVariant),
-          ),
-        ),
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.sm,
-          AppSpacing.lg,
-          AppSpacing.md,
-        ),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 920),
-            child: _buildReplyComposerFields(context, vm, target),
-          ),
+    return GlassSurface(
+      strong: true,
+      borderRadius: BorderRadius.zero,
+      elevated: false,
+      border: Border(top: BorderSide(color: context.colors.glassStroke)),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.sm,
+        AppSpacing.lg,
+        AppSpacing.md,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 920),
+          child: _buildReplyComposerFields(context, vm, target),
         ),
       ),
     );
@@ -1312,10 +1315,7 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
         MediaQuery.sizeOf(context).width >= 1120;
     return Row(
       children: [
-        if (showInternalSidebar) ...[
-          _buildConversationSidebar(context, vm),
-          const VerticalDivider(width: 1),
-        ],
+        if (showInternalSidebar) _buildConversationSidebar(context, vm),
         Expanded(
           child: FocusTraversalGroup(
             child: LayoutBuilder(
@@ -1492,13 +1492,10 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
                         includeRecorderInHeader: false,
                       ),
                     Expanded(
-                      child: ColoredBox(
-                        color: context.colors.chatCanvas,
-                        child: CustomScrollView(
-                          key: const Key('turn-feed'),
-                          controller: _scroll,
-                          slivers: slivers,
-                        ),
+                      child: CustomScrollView(
+                        key: const Key('turn-feed'),
+                        controller: _scroll,
+                        slivers: slivers,
                       ),
                     ),
                     if (pinChrome)
@@ -1515,36 +1512,41 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
             ),
           ),
         ),
-        if (wide) ...[
-          const VerticalDivider(width: 1),
+        if (wide)
           FocusTraversalGroup(
             child: SizedBox(
               width: widget.embeddedInHome ? 276 : 308,
-              child: TurnInspector(
-                key: const Key('turn-inspector'),
-                turn: vm.selectedTurn,
-                waveform: vm.selectedTurn == null
-                    ? null
-                    : vm.waveformForTurn(vm.selectedTurn!),
-                playbackProgress:
-                    vm.selectedTurn != null &&
-                        vm.playingTurnId == vm.selectedTurn!.id
-                    ? vm.playbackProgress
-                    : 0.0,
-                playing: vm.playingTurnId == vm.selectedTurn?.id,
-                onAudio: _inspectorAudioAction(vm.selectedTurn),
-                onSeek:
-                    vm.selectedTurn != null &&
-                        vm.hasPlayableAudio(vm.selectedTurn!)
-                    ? (f) => _seekTurnAudio(vm.selectedTurn!, f)
-                    : null,
-                onDelete: vm.selectedTurn == null
-                    ? null
-                    : () => _confirmAndDeleteTurn(context, vm.selectedTurn!),
+              child: GlassSurface(
+                borderRadius: BorderRadius.zero,
+                elevated: false,
+                border: Border(
+                  left: BorderSide(color: context.colors.glassStroke),
+                ),
+                child: TurnInspector(
+                  key: const Key('turn-inspector'),
+                  turn: vm.selectedTurn,
+                  waveform: vm.selectedTurn == null
+                      ? null
+                      : vm.waveformForTurn(vm.selectedTurn!),
+                  playbackProgress:
+                      vm.selectedTurn != null &&
+                          vm.playingTurnId == vm.selectedTurn!.id
+                      ? vm.playbackProgress
+                      : 0.0,
+                  playing: vm.playingTurnId == vm.selectedTurn?.id,
+                  onAudio: _inspectorAudioAction(vm.selectedTurn),
+                  onSeek:
+                      vm.selectedTurn != null &&
+                          vm.hasPlayableAudio(vm.selectedTurn!)
+                      ? (f) => _seekTurnAudio(vm.selectedTurn!, f)
+                      : null,
+                  onDelete: vm.selectedTurn == null
+                      ? null
+                      : () => _confirmAndDeleteTurn(context, vm.selectedTurn!),
+                ),
               ),
             ),
           ),
-        ],
       ],
     );
   }

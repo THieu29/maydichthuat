@@ -46,11 +46,11 @@ ThemeData appTheme(Brightness brightness) {
       : AppPalette.onPrimaryLight;
   return base.copyWith(
     dialogTheme: DialogThemeData(
-      backgroundColor: scheme.surface,
+      backgroundColor: tokens.glassSurfaceStrong,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadii.lg),
-        side: BorderSide(color: scheme.outlineVariant),
+        side: BorderSide(color: tokens.glassStroke),
       ),
     ),
     textSelectionTheme: TextSelectionThemeData(

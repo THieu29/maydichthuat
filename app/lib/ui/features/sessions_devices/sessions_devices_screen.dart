@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../domain/models/models.dart';
 import '../../core/l10n.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../core/widgets/glass_surface.dart';
 import '../../core/widgets/morph_icon.dart';
 import '../../core/widgets/turn_row.dart';
 import '../live_session/workspace_view_model.dart';
@@ -48,117 +49,102 @@ class DevicesSpeakersScreen extends StatelessWidget {
       listenable: model,
       builder: (context, _) {
         final connected = model.isDeviceConnected();
-        return ColoredBox(
-          color: context.colors.chatCanvas,
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 920),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(AppSpacing.xl),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            context.colors.selectedTint,
-                            theme.colorScheme.surface,
+        return Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 920),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  GlassSurface(
+                    strong: true,
+                    borderColor: context.colors.bubbleOutgoingBorder,
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            ExcludeSemantics(
+                              child: Container(
+                                width: 38,
+                                height: 38,
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [
+                                      context.colors.brandGradientStart,
+                                      context.colors.brandGradientEnd,
+                                    ],
+                                  ),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadii.md,
+                                  ),
+                                ),
+                                child: const Center(
+                                  child: MorphIcon(
+                                    icon: MorphIcons.sensorsOn,
+                                    size: 18,
+                                    color: AppPalette.onPrimaryLight,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.md),
+                            Expanded(
+                              child: Semantics(
+                                header: true,
+                                child: Text(
+                                  context.l.devicesSpeakersTab,
+                                  style: theme.textTheme.headlineSmall
+                                      ?.copyWith(fontWeight: FontWeight.w700),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
-                        border: Border.all(
-                          color: context.colors.bubbleOutgoingBorder,
+                        const SizedBox(height: AppSpacing.sm),
+                        Wrap(
+                          spacing: AppSpacing.xs,
+                          runSpacing: AppSpacing.xs,
+                          children: [
+                            _statPill(
+                              context,
+                              label:
+                                  '${context.l.devices}: ${model.devices.length}',
+                              bg: context.colors.accentVioletBg,
+                              fg: context.colors.accentVioletFg,
+                            ),
+                            _statPill(
+                              context,
+                              label:
+                                  '${context.l.speakers}: ${model.speakers.length}',
+                              bg: context.colors.badgeBg,
+                              fg: context.colors.badgeFg,
+                            ),
+                            _statPill(
+                              context,
+                              label: connected
+                                  ? context.l.deviceConnected
+                                  : context.l.deviceDisconnected,
+                              bg: connected
+                                  ? context.colors.accentEmeraldBg
+                                  : context.colors.accentAmberBg,
+                              fg: connected
+                                  ? context.colors.accentEmeraldFg
+                                  : context.colors.accentAmberFg,
+                            ),
+                          ],
                         ),
-                        borderRadius: BorderRadius.circular(AppRadii.lg),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              ExcludeSemantics(
-                                child: Container(
-                                  width: 38,
-                                  height: 38,
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                      colors: [
-                                        context.colors.brandGradientStart,
-                                        context.colors.brandGradientEnd,
-                                      ],
-                                    ),
-                                    borderRadius: BorderRadius.circular(
-                                      AppRadii.md,
-                                    ),
-                                  ),
-                                  child: const Center(
-                                    child: MorphIcon(
-                                      icon: MorphIcons.sensorsOn,
-                                      size: 18,
-                                      color: AppPalette.onPrimaryLight,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: AppSpacing.md),
-                              Expanded(
-                                child: Semantics(
-                                  header: true,
-                                  child: Text(
-                                    context.l.devicesSpeakersTab,
-                                    style: theme.textTheme.headlineSmall
-                                        ?.copyWith(fontWeight: FontWeight.w700),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
-                          Wrap(
-                            spacing: AppSpacing.xs,
-                            runSpacing: AppSpacing.xs,
-                            children: [
-                              _statPill(
-                                context,
-                                label:
-                                    '${context.l.devices}: ${model.devices.length}',
-                                bg: context.colors.accentVioletBg,
-                                fg: context.colors.accentVioletFg,
-                              ),
-                              _statPill(
-                                context,
-                                label:
-                                    '${context.l.speakers}: ${model.speakers.length}',
-                                bg: context.colors.badgeBg,
-                                fg: context.colors.badgeFg,
-                              ),
-                              _statPill(
-                                context,
-                                label: connected
-                                    ? context.l.deviceConnected
-                                    : context.l.deviceDisconnected,
-                                bg: connected
-                                    ? context.colors.accentEmeraldBg
-                                    : context.colors.accentAmberBg,
-                                fg: connected
-                                    ? context.colors.accentEmeraldFg
-                                    : context.colors.accentAmberFg,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                      ],
                     ),
-                    const SizedBox(height: AppSpacing.xl),
-                    DevicesSpeakersPanel(model: model, pickWav: pickWav),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
+                  DevicesSpeakersPanel(model: model, pickWav: pickWav),
+                ],
               ),
             ),
           ),
@@ -724,27 +710,23 @@ class DevicesSpeakersPanel extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (model.devices.isEmpty)
-          Container(
+          GlassSurface(
+            enableBlur: false,
+            strong: true,
+            borderRadius: BorderRadius.circular(AppRadii.md),
             padding: const EdgeInsets.all(AppSpacing.lg),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surface,
-              border: Border.all(color: theme.colorScheme.outlineVariant),
-              borderRadius: BorderRadius.circular(AppRadii.md),
-            ),
             child: Text(context.l.emptyDevices),
           ),
         for (final device in model.devices)
-          Container(
-            margin: const EdgeInsets.only(bottom: AppSpacing.md),
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surface,
-              border: Border.all(color: theme.colorScheme.outlineVariant),
-              borderRadius: BorderRadius.circular(AppRadii.lg),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: GlassSurface(
+              enableBlur: false,
+              strong: true,
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                 MergeSemantics(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -820,6 +802,7 @@ class DevicesSpeakersPanel extends StatelessWidget {
                 ),
               ],
             ),
+            ),
           ),
         const SizedBox(height: AppSpacing.sm),
         const Divider(),
@@ -849,27 +832,23 @@ class DevicesSpeakersPanel extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         if (model.speakers.isEmpty)
-          Container(
+          GlassSurface(
+            enableBlur: false,
+            strong: true,
+            borderRadius: BorderRadius.circular(AppRadii.md),
             padding: const EdgeInsets.all(AppSpacing.lg),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surface,
-              border: Border.all(color: theme.colorScheme.outlineVariant),
-              borderRadius: BorderRadius.circular(AppRadii.md),
-            ),
             child: Text(context.l.emptySpeakers),
           ),
         for (final speaker in model.speakers)
-          Container(
-            margin: const EdgeInsets.only(bottom: AppSpacing.md),
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surface,
-              border: Border.all(color: theme.colorScheme.outlineVariant),
-              borderRadius: BorderRadius.circular(AppRadii.lg),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: GlassSurface(
+              enableBlur: false,
+              strong: true,
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                 MergeSemantics(
                   child: Row(
                     children: [
@@ -989,6 +968,7 @@ class DevicesSpeakersPanel extends StatelessWidget {
                   ],
                 ),
               ],
+            ),
             ),
           ),
       ],

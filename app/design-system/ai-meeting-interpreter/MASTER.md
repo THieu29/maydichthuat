@@ -1,6 +1,6 @@
-# AI Meeting Interpreter (`VTrans`) — Master Design System
+# AI Meeting Interpreter (`Vi - En Translate`) — Master Design System
 
-> **Global Source of Truth** (`MASTER.md`), governed by `.agents/rules/master-skills-policy.md`, `ui-ux-pro-max`, `frontend-ui-engineering`, `design-system`, and `impeccable` (`Operate` mode — *Zalo / Messenger Clean Blue Chat*).
+> **Global Source of Truth** (`MASTER.md`), governed by `.agents/rules/master-skills-policy.md`, `ui-ux-pro-max`, `frontend-ui-engineering`, `design-system`, and `impeccable` (`Operate` mode — *Modern SaaS Glassmorphism + Clean Blue Chat*).
 
 ---
 
@@ -31,6 +31,9 @@ Built for Electronics & Telecommunications Engineering (`ĐT-VT`) thesis-supervi
 | `rail` | `#F5F7FA` | `#1F2124` | Soft inner info cards & recorder bar |
 | `teacher` / `student` | `#0052CC` / `#0E6B4E` | `#8AC0FF` / `#6EE7B7` | Role attribution text |
 | `ok` / `processing` / `error` | `#0E6B4E` / `#A14B00` / `#C62828` | `#4ADE80` / `#FBBF24` / `#FCA5A5` | Turn processing states & destructive actions |
+| `ambientTop` / `ambientMid` / `ambientBottom` | `#E7EFFC` / `#F3F6FC` / `#ECEBFF` | `#0B1120` / `#0F172A` / `#131B2E` | Ambient SaaS backdrop gradient with subtle primary/accent glow orbs |
+| `glassSurface` / `glassSurfaceStrong` | `#DBFFFFFF` / `#EEFFFFFF` | `#CC162033` / `#E01B263B` | Frosted Glassmorphism panels, headers, cards & tables (`GlassSurface`) |
+| `glassStroke` / `glassShadow` | `#C5D5EE` / `#140F172A` | `#2B3B56` / `#47020617` | Crisp 1px glass borders and soft multi-layer SaaS elevation |
 
 ---
 

@@ -5,6 +5,7 @@ import '../../../data/services/app_audio_recorder.dart';
 import '../../../domain/models/models.dart';
 import '../../core/l10n.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../core/widgets/glass_surface.dart';
 import '../../core/widgets/morph_icon.dart';
 import '../../core/widgets/turn_row.dart';
 import '../live_session/live_session_screen.dart';
@@ -139,127 +140,115 @@ class _HomeWorkspaceScreenState extends State<HomeWorkspaceScreen> {
         model.sessions.isNotEmpty &&
         _selectedSessionIds.length == model.sessions.length;
 
-    return ColoredBox(
-      color: isSplitDesktop
-          ? theme.colorScheme.surface
-          : context.colors.chatCanvas,
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: isSplitDesktop ? double.infinity : 880,
+    final content = Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: isSplitDesktop ? double.infinity : 880,
+        ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(
+            isSplitDesktop ? AppSpacing.md : AppSpacing.lg,
           ),
-          child: SingleChildScrollView(
-            padding: EdgeInsets.all(
-              isSplitDesktop ? AppSpacing.md : AppSpacing.lg,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    FilledButton.icon(
-                      key: const Key('create-session'),
-                      onPressed: () => _createOrEditSession(context),
-                      icon: const MorphIcon(icon: MorphIcons.plus, size: 18),
-                      label: Text(context.l.newSession),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  FilledButton.icon(
+                    key: const Key('create-session'),
+                    onPressed: () => _createOrEditSession(context),
+                    icon: const MorphIcon(icon: MorphIcons.plus, size: 18),
+                    label: Text(context.l.newSession),
+                  ),
+                  if (model.sessions.isNotEmpty) ...[
+                    OutlinedButton.icon(
+                      key: const Key('select-all-sessions'),
+                      onPressed: () => setState(() {
+                        if (allSelected) {
+                          _selectedSessionIds.clear();
+                        } else {
+                          _selectedSessionIds
+                            ..clear()
+                            ..addAll(existingIds);
+                        }
+                      }),
+                      icon: MorphIcon(
+                        icon: allSelected
+                            ? MorphIcons.deselect
+                            : MorphIcons.selectAll,
+                        size: 18,
+                      ),
+                      label: Text(
+                        allSelected
+                            ? context.l.clearSelection
+                            : context.l.selectAll,
+                      ),
                     ),
-                    if (model.sessions.isNotEmpty) ...[
+                    if (_selectedSessionIds.isNotEmpty)
                       OutlinedButton.icon(
-                        key: const Key('select-all-sessions'),
-                        onPressed: () => setState(() {
-                          if (allSelected) {
-                            _selectedSessionIds.clear();
-                          } else {
+                        key: const Key('delete-selected-sessions'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: theme.colorScheme.error,
+                          side: BorderSide(color: theme.colorScheme.error),
+                        ),
+                        onPressed: () => _confirmAndDelete(
+                          context,
+                          _selectedSessionIds.toList(),
+                        ),
+                        icon: const MorphIcon(icon: MorphIcons.trash, size: 18),
+                        label: Text(
+                          context.l.deleteSelected(_selectedSessionIds.length),
+                        ),
+                      )
+                    else
+                      OutlinedButton.icon(
+                        key: const Key('delete-all-sessions'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: theme.colorScheme.error,
+                          side: BorderSide(color: theme.colorScheme.error),
+                        ),
+                        onPressed: () {
+                          setState(() {
                             _selectedSessionIds
                               ..clear()
                               ..addAll(existingIds);
-                          }
-                        }),
-                        icon: MorphIcon(
-                          icon: allSelected
-                              ? MorphIcons.deselect
-                              : MorphIcons.selectAll,
-                          size: 18,
-                        ),
-                          label: Text(
-                            allSelected
-                                ? context.l.clearSelection
-                                : context.l.selectAll,
-                          ),
-                        ),
-                      if (_selectedSessionIds.isNotEmpty)
-                        OutlinedButton.icon(
-                          key: const Key('delete-selected-sessions'),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: theme.colorScheme.error,
-                            side: BorderSide(color: theme.colorScheme.error),
-                          ),
-                          onPressed: () => _confirmAndDelete(
-                            context,
-                            _selectedSessionIds.toList(),
-                          ),
-                          icon: const MorphIcon(
-                            icon: MorphIcons.trash,
-                            size: 18,
-                          ),
-                          label: Text(
-                            context.l.deleteSelected(
-                              _selectedSessionIds.length,
-                            ),
-                          ),
-                        )
-                      else
-                        OutlinedButton.icon(
-                          key: const Key('delete-all-sessions'),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: theme.colorScheme.error,
-                            side: BorderSide(color: theme.colorScheme.error),
-                          ),
-                          onPressed: () {
-                            setState(() {
-                              _selectedSessionIds
-                                ..clear()
-                                ..addAll(existingIds);
-                            });
-                            _confirmAndDelete(context, existingIds.toList());
-                          },
-                          icon: const MorphIcon(
-                            icon: MorphIcons.trash,
-                            size: 18,
-                          ),
-                          label: Text(context.l.deleteAllSessions),
-                        ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                if (model.sessions.isEmpty)
-                  Container(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surface,
-                      border: Border.all(
-                        color: theme.colorScheme.outlineVariant,
+                          });
+                          _confirmAndDelete(context, existingIds.toList());
+                        },
+                        icon: const MorphIcon(icon: MorphIcons.trash, size: 18),
+                        label: Text(context.l.deleteAllSessions),
                       ),
-                      borderRadius: BorderRadius.circular(AppRadii.lg),
-                    ),
-                    child: Text(context.l.noSession),
-                  ),
-                for (final session in model.sessions)
-                  _buildConversationCard(
-                    context,
-                    session,
-                    isSplitDesktop: isSplitDesktop,
-                  ),
-              ],
-            ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              if (model.sessions.isEmpty)
+                GlassSurface(
+                  strong: true,
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Text(context.l.noSession),
+                ),
+              for (final session in model.sessions)
+                _buildConversationCard(
+                  context,
+                  session,
+                  isSplitDesktop: isSplitDesktop,
+                ),
+            ],
           ),
         ),
       ),
+    );
+    if (!isSplitDesktop) return content;
+    return GlassSurface(
+      borderRadius: BorderRadius.zero,
+      elevated: false,
+      border: Border(right: BorderSide(color: context.colors.glassStroke)),
+      child: content,
     );
   }
 
@@ -287,21 +276,33 @@ class _HomeWorkspaceScreenState extends State<HomeWorkspaceScreen> {
     return Padding(
       key: Key('session-card-${session.id}'),
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Material(
-        color: highlighted
-            ? context.colors.selectedTint
-            : theme.colorScheme.surface,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(
-            color: highlighted
-                ? theme.colorScheme.primary
-                : theme.colorScheme.outlineVariant,
-            width: isActive ? 1.5 : 1,
-          ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadii.lg),
+          boxShadow: [
+            BoxShadow(
+              color: context.colors.glassShadow,
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+              spreadRadius: -4,
+            ),
+          ],
         ),
-        clipBehavior: Clip.antiAlias,
-        child: Row(
+        child: Material(
+          color: highlighted
+              ? context.colors.selectedTint
+              : context.colors.glassSurfaceStrong,
+          shape: RoundedRectangleBorder(
+            side: BorderSide(
+              color: highlighted
+                  ? theme.colorScheme.primary
+                  : context.colors.glassStroke,
+              width: isActive ? 1.5 : 1,
+            ),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Semantics(
@@ -439,6 +440,7 @@ class _HomeWorkspaceScreenState extends State<HomeWorkspaceScreen> {
           ],
         ),
       ),
+      ),
     );
   }
 
@@ -463,7 +465,6 @@ class _HomeWorkspaceScreenState extends State<HomeWorkspaceScreen> {
                       isSplitDesktop: true,
                     ),
                   ),
-                  const VerticalDivider(width: 1),
                   Expanded(
                     child: LiveSessionScreen(
                       model: model,
