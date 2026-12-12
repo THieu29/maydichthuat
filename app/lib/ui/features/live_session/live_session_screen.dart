@@ -1172,8 +1172,7 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
   ) {
     final theme = Theme.of(context);
     final speaker = vm.speaker(target.speakerId);
-    final speakerName = speaker?.name ??
-        (isSelfForTurn(target, null) ? context.l.meLabel : context.l.other);
+    final speakerName = speakerShortLabel(context, target, speaker);
     return KeyedSubtree(
       key: const Key('turn-reply-composer'),
       child: Column(

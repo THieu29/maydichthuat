@@ -1520,6 +1520,84 @@ void main() {
       expect(find.text('Đã xóa người tham gia PGS. Hà'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'self turns align right with Tôi label and preserve attribution after all speakers are deleted',
+    (tester) async {
+      final (vm, _) = await mount(
+        tester,
+        translator: FakeAppTranslator(
+          translations: const {
+            'Em sẽ kiểm tra lại suy hao chèn.': 'I will re-check the insertion loss.',
+          },
+        ),
+      );
+      final feedScrollable = find.descendant(
+        of: find.byKey(const Key('turn-feed')),
+        matching: find.byType(Scrollable),
+      );
+      Alignment alignmentOf(String turnId) {
+        final row = find.byKey(ValueKey(turnId));
+        final align = tester.widget<Align>(
+          find.descendant(of: row, matching: find.byType(Align)).first,
+        );
+        return align.alignment as Alignment;
+      }
+
+      // Before deleting speakers: self turns use "Tôi" (not "Minh · Tôi") on right,
+      // and other speakers show name + role on left.
+      expect(find.text('Minh · Tôi'), findsNothing);
+      expect(find.text('Tôi'), findsWidgets);
+      expect(find.text('Prof. Smith · Giảng viên'), findsWidgets);
+      expect(alignmentOf(vm.turns[0].id), Alignment.centerLeft);
+      expect(alignmentOf(vm.turns[1].id), Alignment.centerRight);
+
+      // Delete both Prof. Smith and Minh.
+      await tester.runAsync(() async {
+        for (final sp in List<Speaker>.from(vm.speakers)) {
+          await vm.deleteSpeaker(sp.id);
+        }
+      });
+      await settle(tester);
+      expect(vm.speakers, isEmpty);
+
+      await tester.scrollUntilVisible(
+        find.byKey(ValueKey(vm.turns[0].id)),
+        -240,
+        scrollable: feedScrollable,
+      );
+      await settle(tester);
+
+      // Deleted speakers' historical turns must keep side, name, role, avatar, and never show duplicate fallback.
+      expect(find.text('Người nói · Người nói'), findsNothing);
+      expect(find.text('Minh · Tôi'), findsNothing);
+      expect(find.text('Prof. Smith · Giảng viên'), findsWidgets);
+      expect(find.text('Tôi'), findsWidgets);
+      expect(find.text('P'), findsWidgets);
+      expect(alignmentOf(vm.turns[0].id), Alignment.centerLeft);
+      expect(alignmentOf(vm.turns[1].id), Alignment.centerRight);
+
+      // Replying to Prof. Smith after all speakers were deleted aligns right as "Tôi".
+      await tester.tap(find.byKey(Key('reply-turn-${vm.turns[0].id}')));
+      await settle(tester);
+      expect(find.text('Trả lời #1 · Prof. Smith'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('reply-input')),
+        'Em sẽ kiểm tra lại suy hao chèn.',
+      );
+      await tester.tap(find.byKey(const Key('send-reply')));
+      await settle(tester);
+      final replyTurn = vm.turns.last;
+      await tester.scrollUntilVisible(
+        find.byKey(ValueKey(replyTurn.id)),
+        240,
+        scrollable: feedScrollable,
+      );
+      await settle(tester);
+      expect(alignmentOf(replyTurn.id), Alignment.centerRight);
+      expect(find.text('Trả lời #1 · Prof. Smith · Giảng viên'), findsOneWidget);
+    },
+  );
 }
 
 final class _FakeAppAudioRecorder implements AppAudioRecorder {

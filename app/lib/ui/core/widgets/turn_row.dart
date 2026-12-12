@@ -12,10 +12,28 @@ import 'morph_icon.dart';
 
 bool isSelfSpeaker(Speaker? speaker) => Speaker.isSelfRole(speaker?.role);
 
+String? effectiveSpeakerName(Turn turn, Speaker? speaker) {
+  final name = (speaker?.name ?? turn.speakerName)?.trim();
+  if (name == null || name.isEmpty) return null;
+  return name;
+}
+
+String? effectiveSpeakerRole(Turn turn, Speaker? speaker) {
+  final role = (speaker?.role ?? turn.speakerRole)?.trim();
+  if (role == null || role.isEmpty) return null;
+  return role;
+}
+
 bool isSelfForTurn(Turn turn, Speaker? speaker) =>
     isSelfSpeaker(speaker) ||
-    (speaker == null &&
-        (turn.deviceId == 'app-mic' || turn.deviceId == 'app-reply'));
+    Speaker.isSelfRole(turn.speakerRole) ||
+    turn.deviceId == 'app-mic' ||
+    turn.deviceId == 'app-reply';
+
+String speakerShortLabel(BuildContext context, Turn turn, Speaker? speaker) {
+  if (isSelfForTurn(turn, speaker)) return context.l.meLabel;
+  return effectiveSpeakerName(turn, speaker) ?? context.l.other;
+}
 
 String roleLabel(BuildContext c, String? role) {
   final trimmed = role?.trim() ?? '';
@@ -77,18 +95,22 @@ class _TurnRowState extends State<TurnRow> {
     Turn turn,
     Speaker? speaker,
   ) {
-    if (speaker == null) {
-      if (isSelfForTurn(turn, null)) return context.l.meLabel;
-      return '${context.l.other} · ${roleLabel(context, null)}';
+    if (isSelfForTurn(turn, speaker)) {
+      return context.l.meLabel;
     }
-    if (isSelfSpeaker(speaker)) {
-      return '${speaker.name} · ${context.l.meLabel}';
+    final name = effectiveSpeakerName(turn, speaker);
+    final role = effectiveSpeakerRole(turn, speaker);
+    if (name != null) {
+      return role != null ? '$name · ${roleLabel(context, role)}' : name;
     }
-    return '${speaker.name} · ${roleLabel(context, speaker.role)}';
+    if (role != null && role.toLowerCase() != 'other') {
+      return roleLabel(context, role);
+    }
+    return context.l.other;
   }
 
-  String _speakerInitial(Speaker? speaker) {
-    final trimmed = speaker?.name.trim() ?? '';
+  String _speakerInitial(String? name) {
+    final trimmed = name?.trim() ?? '';
     if (trimmed.isEmpty) return '?';
     return String.fromCharCode(trimmed.runes.first).toUpperCase();
   }
@@ -99,11 +121,13 @@ class _TurnRowState extends State<TurnRow> {
     final speaker = widget.speaker;
     final selected = widget.selected;
     final isSelf = isSelfForTurn(turn, speaker);
+    final resolvedName = effectiveSpeakerName(turn, speaker);
+    final resolvedRole = effectiveSpeakerRole(turn, speaker);
     final theme = Theme.of(context);
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
     final roleColor = isSelf
         ? theme.colorScheme.primary
-        : Speaker.isTeacherRole(speaker?.role)
+        : Speaker.isTeacherRole(resolvedRole)
         ? context.colors.teacher
         : context.colors.student;
     final statusColor = switch (turn.status) {
@@ -525,13 +549,13 @@ class _TurnRowState extends State<TurnRow> {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: context.colors.avatarColorFor(
-                              speaker?.name ?? '?',
+                              resolvedName ?? '?',
                               theme.brightness,
                             ),
                             shape: BoxShape.circle,
                           ),
                           child: Text(
-                            _speakerInitial(speaker),
+                            _speakerInitial(resolvedName),
                             style: theme.textTheme.labelMedium?.copyWith(
                               color: context.colors.avatarForeground(
                                 theme.brightness,

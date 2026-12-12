@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:vtrans_app/bootstrap.dart';
 import 'package:vtrans_app/data/repositories/demo_repository.dart';
+import 'package:vtrans_app/domain/meeting_minutes.dart';
 import 'package:vtrans_app/domain/models/app_config.dart';
 import 'package:vtrans_app/ui/features/live_session/workspace_view_model.dart';
 import 'package:vtrans_app/ui/features/settings/settings_view_model.dart';
@@ -239,6 +240,106 @@ void main() {
         expect(await repo.sessions(), isNotEmpty);
         expect(await repo.glossary(), isNotEmpty);
         await repo.dispose();
+      },
+    );
+
+    test(
+      'deleting all speakers preserves historical turn attribution across reload and subsequent self turns stay student/me',
+      () async {
+        final store = _MemoryDemoStateStore();
+        final repo1 = await DemoRepository.load(
+          translator: FakeAppTranslator(),
+          store: store,
+        );
+        final session = (await repo1.sessions()).first;
+        final initialSpeakers = await repo1.speakers();
+        for (final sp in initialSpeakers) {
+          await repo1.deleteSpeaker(sp.id);
+        }
+        expect(await repo1.speakers(), isEmpty);
+
+        // Historical turns keep snapshotted speakerName and speakerRole immediately.
+        final afterDeleteTurns = await repo1.turns(session.id);
+        expect(afterDeleteTurns[0].speakerId, isNull);
+        expect(afterDeleteTurns[0].speakerName, 'Prof. Smith');
+        expect(afterDeleteTurns[0].speakerRole, 'teacher');
+        expect(afterDeleteTurns[1].speakerId, isNull);
+        expect(afterDeleteTurns[1].speakerName, 'Minh');
+        expect(afterDeleteTurns[1].speakerRole, 'student');
+
+        // Creating a reply after all speakers were deleted keeps self role ('student'), never Prof. Smith.
+        final reply = await repo1.createReplyTurn(
+          sessionId: session.id,
+          text: 'Em xác nhận đã sửa mạch.',
+          replyToTurnId: afterDeleteTurns[0].id,
+          sourceLang: 'vi',
+        );
+        expect(reply.speakerId, isNull);
+        expect(reply.speakerRole, 'student');
+        await repo1.dispose();
+
+        // Reload from store: speakers remain deleted and attribution + minutes survive.
+        final repo2 = await DemoRepository.load(
+          translator: FakeAppTranslator(),
+          store: store,
+        );
+        expect(await repo2.speakers(), isEmpty);
+        final reloadedTurns = await repo2.turns(session.id);
+        expect(reloadedTurns[0].speakerName, 'Prof. Smith');
+        expect(reloadedTurns[0].speakerRole, 'teacher');
+        expect(reloadedTurns[1].speakerName, 'Minh');
+        expect(reloadedTurns[1].speakerRole, 'student');
+        expect(reloadedTurns.last.speakerRole, 'student');
+
+        final minutes = MeetingMinutesGenerator.generate(
+          session: session,
+          turns: reloadedTurns,
+          speakers: await repo2.speakers(),
+          locale: 'vi',
+        );
+        expect(minutes.summary, contains('Prof. Smith (Giảng viên)'));
+        expect(minutes.summary, contains('Minh (Sinh viên)'));
+        expect(minutes.summary, contains('Tôi'));
+        await repo2.dispose();
+      },
+    );
+
+    test(
+      'auto-heals legacy persisted Demo state whose demo turns had speaker_id nulled on delete',
+      () async {
+        final store = _MemoryDemoStateStore();
+        final seedRepo = demoRepository();
+        final session = (await seedRepo.sessions()).first;
+        final seedTurns = await seedRepo.turns(session.id);
+        final snapshot = seedRepo.toSnapshotJson();
+        await seedRepo.dispose();
+
+        // Simulate legacy state saved before speaker preservation existed:
+        // speakers deleted + turns with speaker_id: null and no speaker_name/role.
+        snapshot['speakers'] = const <Object?>[];
+        snapshot['turns'] = [
+          for (final t in seedTurns)
+            {...t.toJson(), 'speaker_id': null},
+        ];
+        store.raw = jsonEncode(snapshot);
+
+        final healedRepo = await DemoRepository.load(
+          translator: FakeAppTranslator(),
+          store: store,
+        );
+        expect(await healedRepo.speakers(), isEmpty);
+        final healedTurns = await healedRepo.turns(session.id);
+        expect(healedTurns[0].speakerName, 'Prof. Smith');
+        expect(healedTurns[0].speakerRole, 'teacher');
+        expect(healedTurns[1].speakerName, 'Minh');
+        expect(healedTurns[1].speakerRole, 'student');
+        await healedRepo.dispose();
+
+        // Verify healed snapshot was written back to store.
+        final decoded = jsonDecode(store.raw!) as Map<String, dynamic>;
+        final persistedTurns = decoded['turns'] as List<dynamic>;
+        expect(persistedTurns[0]['speaker_name'], 'Prof. Smith');
+        expect(persistedTurns[1]['speaker_role'], 'student');
       },
     );
   });

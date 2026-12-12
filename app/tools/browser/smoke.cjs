@@ -14,6 +14,19 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
   throw new Error(`Timed out waiting for ARIA pattern ${pattern}\nLast:\n${last.slice(0, 1200)}`);
 }
 
+async function fillTextBox(page, locator, value) {
+  await locator.waitFor();
+  await locator.click();
+  await page.waitForTimeout(120);
+  await locator.fill(value);
+  if ((await locator.inputValue()).trim() !== value.trim()) {
+    await locator.click();
+    await page.keyboard.press('Control+A');
+    await page.keyboard.type(value);
+  }
+  await page.waitForTimeout(80);
+}
+
 (async () => {
   const options = process.argv.slice(2);
   const stage = options.find(option => !option.startsWith('--')) || 'final';
@@ -60,8 +73,10 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
     assert.equal(await page.getByRole('button', { name: 'Đăng nhập', exact: true }).count(), 0);
     assert.doesNotMatch(
       tree,
-      /Thêm phiên nhỏ|Desk Demo|\d+ lượt nói|Hoàn tất|Chọn cuộc hội thoại để theo dõi|Làm mới|Thêm lượt mẫu|Thầy giáo & người tham gia khác|Phía tôi|1 hội thoại|Thiết bị ngắt kết nối|#01|#02|Âm thanh gốc|Dữ liệu mẫu ngoại tuyến|VTrans|\bDemo\b/,
+      /Thêm phiên nhỏ|Desk Demo|\d+ lượt nói|Hoàn tất|Chọn cuộc hội thoại để theo dõi|Làm mới|Thêm lượt mẫu|Thầy giáo & người tham gia khác|Phía tôi|1 hội thoại|Thiết bị ngắt kết nối|#01|#02|Âm thanh gốc|Dữ liệu mẫu ngoại tuyến|VTrans|\bDemo\b|Minh · Tôi|Người nói · Người nói/,
     );
+    assert.match(tree, /Prof\. Smith · Giảng viên/);
+    assert.match(tree, /\bTôi\b/);
     assert.match(tree, /Thu âm trên ứng dụng/);
     assert.match(tree, /Xem bản dịch/);
     await page.getByRole('button', { name: /Prof\. Smith · Giảng viên/ }).first().click();
@@ -94,9 +109,7 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
     // Test per-turn Reply and Delete via TurnInspector bottom Delete button
     await page.getByRole('button', { name: 'Trả lời', exact: true }).first().click();
     const replyBox = page.getByRole('textbox', { name: /Nhập câu trả lời/ });
-    await replyBox.waitFor();
-    await replyBox.click();
-    await replyBox.fill('band-pass filter');
+    await fillTextBox(page, replyBox, 'band-pass filter');
     await page.getByRole('button', { name: 'Gửi trả lời', exact: true }).click();
     await waitForAria(page, /band-pass filter/);
     await waitForAria(page, /Trả lời #1 · Prof\. Smith/);
@@ -196,8 +209,11 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
       0,
       'Expected Số lượt lịch sử field to be removed from SessionEditor',
     );
-    await page.getByRole('textbox', { name: /Tên hội thoại/ }).click();
-    await page.getByRole('textbox', { name: /Tên hội thoại/ }).fill('Hội thoại đồ án mới');
+    await fillTextBox(
+      page,
+      page.getByRole('textbox', { name: /Tên hội thoại/ }),
+      'Hội thoại đồ án mới',
+    );
     await page.getByRole('button', { name: 'Lưu', exact: true }).click();
     await waitForAria(page, /Hội thoại đồ án mới/);
     checks.push('Create conversation saves cleanly without sub-sessions');
@@ -206,10 +222,16 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
     await page.getByRole('button', { name: /Thiết bị/ }).click();
     await page.getByRole('heading', { name: 'Thiết bị & Người nói', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Thêm người nói', exact: true }).click();
-    await page.getByRole('textbox', { name: /Tên người nói/ }).click();
-    await page.getByRole('textbox', { name: /Tên người nói/ }).fill('PGS. Hà');
-    await page.getByRole('textbox', { name: /Vai trò/ }).click();
-    await page.getByRole('textbox', { name: /Vai trò/ }).fill('Phản biện');
+    await fillTextBox(
+      page,
+      page.getByRole('textbox', { name: /Tên người nói/ }),
+      'PGS. Hà',
+    );
+    await fillTextBox(
+      page,
+      page.getByRole('textbox', { name: /Vai trò/ }),
+      'Phản biện',
+    );
     await page.getByRole('button', { name: 'Lưu', exact: true }).click();
     await waitForAria(page, /PGS\. Hà/);
     await waitForAria(page, /Đã thêm người tham gia PGS\. Hà/);
@@ -232,24 +254,42 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
     await page.getByText('Từ viết tắt', { exact: true }).waitFor();
     await waitForAria(page, /LPF\s+Low-Pass Filter/);
     await page.getByRole('button', { name: 'Thêm từ ngữ', exact: true }).click();
-    await page.getByRole('textbox', { name: /Từ viết tắt/ }).click();
-    await page.getByRole('textbox', { name: /Từ viết tắt/ }).fill('AGC');
-    await page.getByRole('textbox', { name: /Tiếng Anh/ }).click();
-    await page.getByRole('textbox', { name: /Tiếng Anh/ }).fill('automatic gain control');
-    await page.getByRole('textbox', { name: /Tiếng Việt/ }).click();
-    await page.getByRole('textbox', { name: /Tiếng Việt/ }).fill('điều khiển độ lợi tự động');
+    await fillTextBox(
+      page,
+      page.getByRole('textbox', { name: /Từ viết tắt/ }),
+      'AGC',
+    );
+    await fillTextBox(
+      page,
+      page.getByRole('textbox', { name: /Tiếng Anh/ }),
+      'automatic gain control',
+    );
+    await fillTextBox(
+      page,
+      page.getByRole('textbox', { name: /Tiếng Việt/ }),
+      'điều khiển độ lợi tự động',
+    );
     await page.getByRole('button', { name: 'Lưu', exact: true }).click();
     await waitForAria(page, /AGC\s+Automatic Gain Control\s+Điều khiển độ lợi tự động/);
     await page.screenshot({ path: path.join(images, `${stage}-glossary-desktop.png`) });
 
     await page.getByRole('button', { name: 'Chỉnh sửa thuật ngữ' }).first().click();
     const editDialog = page.getByRole('alertdialog');
-    await editDialog.getByRole('textbox', { name: /Từ viết tắt/ }).click();
-    await editDialog.getByRole('textbox', { name: /Từ viết tắt/ }).fill('VGA');
-    await editDialog.getByRole('textbox', { name: /Tiếng Anh/ }).click();
-    await editDialog.getByRole('textbox', { name: /Tiếng Anh/ }).fill('variable gain amplifier');
-    await editDialog.getByRole('textbox', { name: /Tiếng Việt/ }).click();
-    await editDialog.getByRole('textbox', { name: /Tiếng Việt/ }).fill('bộ khuếch đại điều khiển');
+    await fillTextBox(
+      page,
+      editDialog.getByRole('textbox', { name: /Từ viết tắt/ }),
+      'VGA',
+    );
+    await fillTextBox(
+      page,
+      editDialog.getByRole('textbox', { name: /Tiếng Anh/ }),
+      'variable gain amplifier',
+    );
+    await fillTextBox(
+      page,
+      editDialog.getByRole('textbox', { name: /Tiếng Việt/ }),
+      'bộ khuếch đại điều khiển',
+    );
     await editDialog.getByRole('button', { name: 'Lưu', exact: true }).click();
     await waitForAria(page, /VGA\s+Variable Gain Amplifier\s+Bộ khuếch đại điều khiển/);
     await page.getByRole('button', { name: 'Xóa thuật ngữ' }).first().click();
@@ -267,8 +307,39 @@ async function waitForAria(page, pattern, timeoutMs = 10000) {
     await page.screenshot({ path: path.join(images, `${stage}-settings-desktop.png`) });
     checks.push('Settings screen omits Connection section cleanly');
 
-    // Back to Trang chủ & bulk delete
+    // Delete remaining speakers and verify historical turns keep names/alignment across reload
+    await page.getByRole('button', { name: /Thiết bị/ }).click();
+    await page.getByRole('heading', { name: 'Thiết bị & Người nói', exact: true }).waitFor();
+    for (let i = 0; i < 6; i++) {
+      const delButtons = page.getByRole('button', { name: 'Xóa người tham gia', exact: true });
+      if ((await delButtons.count()) === 0) break;
+      await delButtons.first().click();
+      await page.getByText('Xóa người tham gia?', { exact: true }).waitFor();
+      await page.getByRole('alertdialog').getByRole('button', { name: 'Xóa', exact: true }).click();
+      await waitForAria(page, /Đã xóa người tham gia/);
+    }
     await page.getByRole('button', { name: /Trang chủ/ }).click();
+    await page.getByRole('button', { name: /Tiến độ đồ án/ }).first().click();
+    await page.getByRole('button', { name: /Prof\. Smith · Giảng viên/ }).first().waitFor();
+    const afterSpeakerDelTree = await page.locator('body').ariaSnapshot();
+    assert.match(afterSpeakerDelTree, /Prof\. Smith · Giảng viên/);
+    assert.match(afterSpeakerDelTree, /\bTôi\b/);
+    assert.doesNotMatch(afterSpeakerDelTree, /Người nói · Người nói|Minh · Tôi/);
+
+    // Reload page and confirm persistence keeps preserved speaker names & right-side Tôi
+    await page.reload();
+    await page.waitForSelector('flutter-view');
+    await page.getByRole('button', { name: 'Enable accessibility' }).focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: 'Tạo hội thoại', exact: true }).waitFor();
+    await page.getByRole('button', { name: /Tiến độ đồ án/ }).first().click();
+    const afterReloadTree = await waitForAria(page, /Prof\. Smith · Giảng viên/);
+    assert.match(afterReloadTree, /\bTôi\b/);
+    assert.doesNotMatch(afterReloadTree, /Người nói · Người nói|Minh · Tôi/);
+    await page.screenshot({ path: path.join(images, `${stage}-after-speaker-delete.png`) });
+    checks.push('Deleting speakers preserves historical speaker labels and right-side Tôi across web reload');
+
+    // Bulk delete
     await page.getByRole('button', { name: 'Chọn tất cả', exact: true }).click();
     await page.getByRole('button', { name: /Xóa đã chọn \(2\)/ }).click();
     await page.getByText('Xác nhận xóa cuộc hội thoại', { exact: true }).waitFor();

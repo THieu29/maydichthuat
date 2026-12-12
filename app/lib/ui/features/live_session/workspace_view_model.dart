@@ -23,6 +23,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
   List<Turn> turns = [];
   final Map<String, ({String sessionId, Uint8List bytes})> _localTurnAudio = {};
   final Map<String, WaveformData> _waveformCache = {};
+  final Map<String, ({String name, String role})> _preservedTurnSpeakers = {};
   String? sessionId;
   String? selectedTurnId;
   String? playingTurnId;
@@ -71,6 +72,22 @@ final class WorkspaceViewModel extends ChangeNotifier {
   Turn? turnById(String? id) =>
       id == null ? null : turns.where((t) => t.id == id).firstOrNull;
   Speaker? speaker(String? id) => speakers.where((s) => s.id == id).firstOrNull;
+
+  Turn _withPreservedSpeaker(Turn turn) {
+    if (turn.speakerId == null &&
+        turn.speakerName == null &&
+        turn.speakerRole == null) {
+      final snap = _preservedTurnSpeakers[turn.id];
+      if (snap != null) {
+        return Turn.fromJson({
+          ...turn.toJson(),
+          'speaker_name': snap.name,
+          'speaker_role': snap.role,
+        });
+      }
+    }
+    return turn;
+  }
   void selectTurn(String? id) {
     selectedTurnId = id;
     notifyListeners();
@@ -83,6 +100,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
     _repository = next;
     _localTurnAudio.clear();
     _waveformCache.clear();
+    _preservedTurnSpeakers.clear();
     sessionId = null;
     selectedTurnId = null;
     playingTurnId = null;
@@ -145,7 +163,10 @@ final class WorkspaceViewModel extends ChangeNotifier {
                   buffered.add(turn);
                   return;
                 }
-                turns = TurnFeedMerger.upsert(turns, turn);
+                turns = TurnFeedMerger.upsert(
+                  turns,
+                  _withPreservedSpeaker(turn),
+                );
                 notifyListeners();
               },
               onError: (Object error) {
@@ -158,7 +179,10 @@ final class WorkspaceViewModel extends ChangeNotifier {
             );
         final rows = await repository.turns(id);
         if (_disposed || generation != _generation) return;
-        turns = TurnFeedMerger.merge(rows, buffered);
+        turns = TurnFeedMerger.merge(
+          rows.map(_withPreservedSpeaker),
+          buffered.map(_withPreservedSpeaker),
+        );
         hasOlder = rows.length == 50;
       } else {
         attachedSpeakerIds = const {};
@@ -190,7 +214,10 @@ final class WorkspaceViewModel extends ChangeNotifier {
         beforeIndex: turns.first.idx,
       );
       if (!_disposed && generation == _generation) {
-        turns = TurnFeedMerger.merge(older, turns);
+        turns = TurnFeedMerger.merge(
+          older.map(_withPreservedSpeaker),
+          turns,
+        );
         hasOlder = older.length == 50;
       }
     } on Object catch (error) {
@@ -274,6 +301,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
     await repository.deleteTurn(turnId);
     _localTurnAudio.remove(turnId);
     _waveformCache.remove(turnId);
+    _preservedTurnSpeakers.remove(turnId);
     if (selectedTurnId == turnId) {
       selectedTurnId = null;
     }
@@ -308,6 +336,17 @@ final class WorkspaceViewModel extends ChangeNotifier {
   }
 
   Future<void> deleteSpeaker(String speakerId) async {
+    final deleted = speaker(speakerId);
+    if (deleted != null) {
+      for (final t in turns) {
+        if (t.speakerId == speakerId) {
+          _preservedTurnSpeakers[t.id] = (
+            name: deleted.name,
+            role: deleted.role,
+          );
+        }
+      }
+    }
     await repository.deleteSpeaker(speakerId);
     await refresh();
   }
@@ -407,7 +446,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
           limit: 500,
         );
         if (page.isEmpty) break;
-        sessionTurns.addAll(page);
+        sessionTurns.addAll(page.map(_withPreservedSpeaker));
         // Both repositories return each page in ascending turn order.
         beforeIndex = page.first.idx;
       }

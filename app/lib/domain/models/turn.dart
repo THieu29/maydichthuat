@@ -29,6 +29,8 @@ final class Turn {
     required this.error,
     required this.createdAt,
     this.replyToTurnId,
+    this.speakerName,
+    this.speakerRole,
   }) : glossaryHits = List<List<String>>.unmodifiable(
          glossaryHits.map((pair) => List<String>.unmodifiable(pair)),
        );
@@ -59,6 +61,8 @@ final class Turn {
   final String? error;
   final DateTime createdAt;
   final String? replyToTurnId;
+  final String? speakerName;
+  final String? speakerRole;
   factory Turn.fromJson(Map<String, dynamic> json) {
     final j = JsonFields(json);
     return Turn(
@@ -95,6 +99,8 @@ final class Turn {
       error: j.optionalString('error'),
       createdAt: j.date('created_at'),
       replyToTurnId: j.optionalString('reply_to_turn_id'),
+      speakerName: j.optionalString('speaker_name'),
+      speakerRole: j.optionalString('speaker_role'),
     );
   }
   Map<String, dynamic> toJson() => {
@@ -125,5 +131,7 @@ final class Turn {
     'error': error,
     'created_at': createdAt.toIso8601String(),
     'reply_to_turn_id': replyToTurnId,
+    if (speakerName != null) 'speaker_name': speakerName,
+    if (speakerRole != null) 'speaker_role': speakerRole,
   };
 }

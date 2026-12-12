@@ -18,7 +18,17 @@ void main() {
       for (final raw in seed['turns'] as List<dynamic>) {
         final turn = Turn.fromJson(raw as Map<String, dynamic>);
         expect(Turn.fromJson(turn.toJson()).toJson(), turn.toJson());
+        expect(turn.toJson().containsKey('speaker_name'), isFalse);
+        expect(turn.toJson().containsKey('speaker_role'), isFalse);
       }
+      final snapTurn = Turn.fromJson({
+        ...row('turns'),
+        'speaker_name': 'Prof. Smith',
+        'speaker_role': 'teacher',
+      });
+      expect(snapTurn.speakerName, 'Prof. Smith');
+      expect(snapTurn.speakerRole, 'teacher');
+      expect(Turn.fromJson(snapTurn.toJson()).toJson(), snapTurn.toJson());
       expect(seed['turns'], hasLength(12));
       expect(seed['glossary'], hasLength(200));
       for (final raw in seed['glossary'] as List<dynamic>) {

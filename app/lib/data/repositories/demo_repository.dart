@@ -105,22 +105,50 @@ final class DemoRepository extends WorkspaceRepository {
     final seedJson =
         jsonDecode(await rootBundle.loadString('assets/demo.json'))
             as Map<String, dynamic>;
+    final seedSpeakersById = <String, Map<String, dynamic>>{
+      for (final raw in seedJson['speakers'] as List<dynamic>? ?? const [])
+        if (raw is Map && raw['id'] is String)
+          raw['id'] as String: Map<String, dynamic>.from(raw),
+    };
     final seedTurnsRaw = seedJson['turns'] as List<dynamic>? ?? const [];
-    final seedTemplateTurn = seedTurnsRaw.isNotEmpty
-        ? Turn.fromJson(seedTurnsRaw.first as Map<String, dynamic>)
-        : null;
+    final seedTurnsById = <String, Map<String, dynamic>>{
+      for (final raw in seedTurnsRaw)
+        if (raw is Map && raw['id'] is String)
+          raw['id'] as String: Map<String, dynamic>.from(raw),
+    };
+    final Turn? seedTemplateTurn;
+    if (seedTurnsRaw.isNotEmpty) {
+      final firstRaw = Map<String, dynamic>.from(seedTurnsRaw.first as Map);
+      final firstSpeaker = seedSpeakersById[firstRaw['speaker_id']];
+      if (firstSpeaker != null) {
+        firstRaw['speaker_name'] ??= firstSpeaker['name'];
+        firstRaw['speaker_role'] ??= firstSpeaker['role'];
+      }
+      seedTemplateTurn = Turn.fromJson(firstRaw);
+    } else {
+      seedTemplateTurn = null;
+    }
     final stateStore = store ?? SharedPrefsDemoStateStore();
     try {
       final raw = await stateStore.read();
       if (raw != null && raw.trim().isNotEmpty) {
         final decoded = jsonDecode(raw);
         if (decoded is Map<String, dynamic>) {
-          return DemoRepository.fromJson(
+          final healed = _healDeletedSeedTurnSpeakers(
+            decoded,
+            seedSpeakersById: seedSpeakersById,
+            seedTurnsById: seedTurnsById,
+          );
+          final repo = DemoRepository.fromJson(
             decoded,
             translator: translator,
             store: stateStore,
             fallbackTemplateTurn: seedTemplateTurn,
           );
+          if (healed) {
+            await repo._persist();
+          }
+          return repo;
         }
         await stateStore.clear();
       }
@@ -137,6 +165,53 @@ final class DemoRepository extends WorkspaceRepository {
       store: stateStore,
       fallbackTemplateTurn: seedTemplateTurn,
     );
+  }
+
+  static bool _healDeletedSeedTurnSpeakers(
+    Map<String, dynamic> decoded, {
+    required Map<String, Map<String, dynamic>> seedSpeakersById,
+    required Map<String, Map<String, dynamic>> seedTurnsById,
+  }) {
+    final turnsRaw = decoded['turns'];
+    if (turnsRaw is! List) return false;
+    final speakersRaw = decoded['speakers'];
+    final activeSpeakerIds = <String>{
+      if (speakersRaw is List)
+        for (final sp in speakersRaw)
+          if (sp is Map && sp['id'] is String) sp['id'] as String,
+    };
+    var healed = false;
+    for (final item in turnsRaw) {
+      if (item is! Map) continue;
+      final speakerId = item['speaker_id'] as String?;
+      final hasName =
+          item['speaker_name'] is String &&
+          (item['speaker_name'] as String).trim().isNotEmpty;
+      final hasRole =
+          item['speaker_role'] is String &&
+          (item['speaker_role'] as String).trim().isNotEmpty;
+      final missingSpeaker =
+          speakerId == null ||
+          speakerId.trim().isEmpty ||
+          !activeSpeakerIds.contains(speakerId);
+      if (!missingSpeaker || hasName || hasRole) continue;
+
+      final seedTurn = seedTurnsById[item['id']];
+      final seedSpeakerId = seedTurn?['speaker_id'] as String?;
+      final seedSpeaker = seedSpeakerId == null
+          ? null
+          : seedSpeakersById[seedSpeakerId];
+      if (seedSpeaker != null) {
+        item['speaker_name'] = seedSpeaker['name'];
+        item['speaker_role'] = seedSpeaker['role'];
+        healed = true;
+      } else if (item['device_id'] == 'app-mic' ||
+          item['device_id'] == 'app-reply') {
+        item['speaker_role'] = 'student';
+        healed = true;
+      }
+    }
+    return healed;
   }
 
   factory DemoRepository.fromJson(
@@ -513,7 +588,7 @@ final class DemoRepository extends WorkspaceRepository {
         statusCode: 404,
       );
     }
-    _speakers.removeAt(index);
+    final deleted = _speakers.removeAt(index);
     for (final set in _sessionSpeakers.values) {
       set.remove(speakerId);
     }
@@ -530,6 +605,8 @@ final class DemoRepository extends WorkspaceRepository {
         _turns[i] = Turn.fromJson({
           ..._turns[i].toJson(),
           'speaker_id': null,
+          'speaker_name': _turns[i].speakerName ?? deleted.name,
+          'speaker_role': _turns[i].speakerRole ?? deleted.role,
         });
       }
     }
@@ -639,7 +716,9 @@ final class DemoRepository extends WorkspaceRepository {
         'session_id': sessionId,
         'idx': idx,
         'device_id': 'app-mic',
-        'speaker_id': me?.id ?? _templateTurn.speakerId,
+        'speaker_id': me?.id,
+        if (me != null) 'speaker_name': me.name,
+        'speaker_role': me?.role ?? 'student',
         'src_lang': preferred,
         'tgt_lang': preferred == 'en' ? 'vi' : 'en',
         'audio_path': 'local/demo-turn-$seq.wav',
@@ -680,7 +759,9 @@ final class DemoRepository extends WorkspaceRepository {
         'session_id': sessionId,
         'idx': idx,
         'device_id': 'app-mic',
-        'speaker_id': me?.id ?? _templateTurn.speakerId,
+        'speaker_id': me?.id,
+        if (me != null) 'speaker_name': me.name,
+        'speaker_role': me?.role ?? 'student',
         'src_lang': srcLang,
         'tgt_lang': tgtLang,
         'audio_path': 'local/demo-turn-$seq.wav',
@@ -746,7 +827,9 @@ final class DemoRepository extends WorkspaceRepository {
       'session_id': sessionId,
       'idx': idx,
       'device_id': 'app-reply',
-      'speaker_id': me?.id ?? _templateTurn.speakerId,
+      'speaker_id': me?.id,
+      if (me != null) 'speaker_name': me.name,
+      'speaker_role': me?.role ?? 'student',
       'src_lang': srcLang,
       'tgt_lang': tgtLang,
       'asr_text': cleaned,

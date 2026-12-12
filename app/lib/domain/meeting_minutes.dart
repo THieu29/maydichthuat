@@ -92,7 +92,7 @@ abstract final class MeetingMinutesGenerator {
     final participantLabels = <String>[];
     final seenParticipants = <String>{};
     for (final t in validTurns) {
-      final label = _speakerLabel(speakerById[t.speakerId], isVi: isVi);
+      final label = _speakerLabel(t, speakerById, isVi: isVi);
       if (seenParticipants.add(label)) {
         participantLabels.add(label);
       }
@@ -119,6 +119,7 @@ abstract final class MeetingMinutesGenerator {
     final actionIds = {for (final t in actionTurns) t.id};
     final keyPointTurns = _selectKeyPointTurns(
       validTurns,
+      speakerById: speakerById,
       actionIds: actionIds,
       isVi: isVi,
     );
@@ -274,7 +275,11 @@ abstract final class MeetingMinutesGenerator {
             : 'No discussion recorded.',
       );
     } else {
-      final blocks = _groupIntoThematicBlocks(validTurns, isVi: isVi);
+      final blocks = _groupIntoThematicBlocks(
+        validTurns,
+        speakerById: speakerById,
+        isVi: isVi,
+      );
       for (var i = 0; i < blocks.length; i++) {
         final block = blocks[i];
         final heading = _blockHeading(block, index: i, isVi: isVi);
@@ -305,7 +310,7 @@ abstract final class MeetingMinutesGenerator {
     } else {
       final groupedActions = <String, List<String>>{};
       for (final t in actionTurns) {
-        final sp = _speakerShort(speakerById[t.speakerId], isVi: isVi);
+        final sp = _speakerShort(t, speakerById, isVi: isVi);
         final clause = _toNarrativeClause(
           _preferredText(t, isVi: isVi),
           isVi: isVi,
@@ -359,6 +364,7 @@ abstract final class MeetingMinutesGenerator {
   /// Groups deduplicated substantive turns into up to 4 coherent thematic blocks.
   static List<List<Turn>> _groupIntoThematicBlocks(
     List<Turn> validTurns, {
+    required Map<String, Speaker> speakerById,
     required bool isVi,
   }) {
     final substantive = <Turn>[];
@@ -370,7 +376,8 @@ abstract final class MeetingMinutesGenerator {
       final isQuestion = preferred.trimRight().endsWith('?');
       final nextIsAnswer =
           i + 1 < validTurns.length &&
-          validTurns[i + 1].speakerId != t.speakerId &&
+          _speakerIdentityKey(validTurns[i + 1], speakerById) !=
+              _speakerIdentityKey(t, speakerById) &&
           !_preferredText(validTurns[i + 1], isVi: isVi)
               .trimRight()
               .endsWith('?');
@@ -441,7 +448,7 @@ abstract final class MeetingMinutesGenerator {
   }) {
     final parts = <String>[];
     for (final t in block.take(3)) {
-      final who = _speakerShort(speakerById[t.speakerId], isVi: isVi);
+      final who = _speakerShort(t, speakerById, isVi: isVi);
       final clause = _toNarrativeClause(
         _preferredText(t, isVi: isVi),
         isVi: isVi,
@@ -518,13 +525,62 @@ abstract final class MeetingMinutesGenerator {
     };
   }
 
-  static String _speakerLabel(Speaker? sp, {required bool isVi}) {
-    if (sp == null) return isVi ? 'Người nói' : 'Speaker';
-    return '${sp.name} (${_roleName(sp.role, isVi)})';
+  static ({String? name, String? role, bool isSelf}) _resolveSpeakerMeta(
+    Turn t,
+    Map<String, Speaker> speakerById,
+  ) {
+    final sp = t.speakerId == null ? null : speakerById[t.speakerId!];
+    final rawName = (sp?.name ?? t.speakerName)?.trim();
+    final rawRole = (sp?.role ?? t.speakerRole)?.trim();
+    final name = (rawName != null && rawName.isNotEmpty) ? rawName : null;
+    final role = (rawRole != null && rawRole.isNotEmpty) ? rawRole : null;
+    final isSelf =
+        Speaker.isSelfRole(role) ||
+        t.deviceId == 'app-mic' ||
+        t.deviceId == 'app-reply';
+    return (name: name, role: role, isSelf: isSelf);
   }
 
-  static String _speakerShort(Speaker? sp, {required bool isVi}) =>
-      sp?.name ?? (isVi ? 'Người nói' : 'Speaker');
+  static String _speakerIdentityKey(
+    Turn t,
+    Map<String, Speaker> speakerById,
+  ) {
+    final id = t.speakerId?.trim();
+    if (id != null && id.isNotEmpty) return 'id:$id';
+    final meta = _resolveSpeakerMeta(t, speakerById);
+    if (meta.isSelf) return 'self:${meta.name ?? ''}';
+    if (meta.name != null || meta.role != null) {
+      return 'meta:${meta.name ?? ''}:${meta.role ?? ''}';
+    }
+    return 'turn:${t.id}';
+  }
+
+  static String _speakerLabel(
+    Turn t,
+    Map<String, Speaker> speakerById, {
+    required bool isVi,
+  }) {
+    final meta = _resolveSpeakerMeta(t, speakerById);
+    if (meta.name != null) {
+      return meta.role != null
+          ? '${meta.name} (${_roleName(meta.role!, isVi)})'
+          : meta.name!;
+    }
+    if (meta.isSelf) return isVi ? 'Tôi' : 'Me';
+    if (meta.role != null) return _roleName(meta.role!, isVi);
+    return isVi ? 'Người nói' : 'Speaker';
+  }
+
+  static String _speakerShort(
+    Turn t,
+    Map<String, Speaker> speakerById, {
+    required bool isVi,
+  }) {
+    final meta = _resolveSpeakerMeta(t, speakerById);
+    if (meta.name != null) return meta.name!;
+    if (meta.isSelf) return isVi ? 'Tôi' : 'Me';
+    return isVi ? 'Người nói' : 'Speaker';
+  }
 
   static String _preferredText(Turn t, {required bool isVi}) {
     final targetLang = isVi ? 'vi' : 'en';
@@ -666,6 +722,7 @@ abstract final class MeetingMinutesGenerator {
 
   static List<Turn> _selectKeyPointTurns(
     List<Turn> validTurns, {
+    required Map<String, Speaker> speakerById,
     required Set<String> actionIds,
     required bool isVi,
   }) {
@@ -680,7 +737,8 @@ abstract final class MeetingMinutesGenerator {
       final isQuestion = preferred.trimRight().endsWith('?');
       final nextIsAnswer =
           i + 1 < validTurns.length &&
-          validTurns[i + 1].speakerId != t.speakerId &&
+          _speakerIdentityKey(validTurns[i + 1], speakerById) !=
+              _speakerIdentityKey(t, speakerById) &&
           !_preferredText(validTurns[i + 1], isVi: isVi).trimRight().endsWith('?');
 
       // Skip prompt-only questions immediately answered in the next turn.
