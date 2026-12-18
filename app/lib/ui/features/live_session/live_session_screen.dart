@@ -119,6 +119,13 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
       final offset = _scroll.position.maxScrollExtent;
       if (MediaQuery.disableAnimationsOf(context)) {
         _scroll.jumpTo(offset);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted &&
+              _scroll.hasClients &&
+              _scroll.position.extentAfter > 1) {
+            _scroll.jumpTo(_scroll.position.maxScrollExtent);
+          }
+        });
       } else {
         unawaited(
           _scroll
@@ -128,11 +135,17 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
                 curve: Curves.easeOut,
               )
               .then((_) {
-                if (mounted &&
-                    _scroll.hasClients &&
-                    _scroll.position.extentAfter > 1) {
+                if (!mounted || !_scroll.hasClients) return;
+                if (_scroll.position.extentAfter > 1) {
                   _scroll.jumpTo(_scroll.position.maxScrollExtent);
                 }
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted &&
+                      _scroll.hasClients &&
+                      _scroll.position.extentAfter > 1) {
+                    _scroll.jumpTo(_scroll.position.maxScrollExtent);
+                  }
+                });
               }),
         );
       }
@@ -1511,7 +1524,7 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
             ),
           ),
         ),
-        if (wide)
+        if (wide && vm.selectedTurn != null)
           FocusTraversalGroup(
             child: SizedBox(
               width: widget.embeddedInHome ? 276 : 308,
@@ -1542,6 +1555,7 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
                   onDelete: vm.selectedTurn == null
                       ? null
                       : () => _confirmAndDeleteTurn(context, vm.selectedTurn!),
+                  onClose: () => vm.selectTurn(null),
                 ),
               ),
             ),

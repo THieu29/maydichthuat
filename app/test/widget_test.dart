@@ -99,7 +99,7 @@ void main() {
           );
           expect(
             find.byKey(const Key('turn-inspector')),
-            size.width >= 960 ? findsOneWidget : findsNothing,
+            findsNothing,
           );
           expect(tester.takeException(), isNull);
           for (var i = 1; i <= 3; i++) {
