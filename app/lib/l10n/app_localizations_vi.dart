@@ -824,5 +824,5 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get deleteTurnAction => 'Xóa lượt nói';
+  String get deleteTurnAction => 'Xóa';
 }

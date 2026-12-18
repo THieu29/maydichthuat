@@ -1577,7 +1577,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteTurnAction.
   ///
   /// In vi, this message translates to:
-  /// **'Xóa lượt nói'**
+  /// **'Xóa'**
   String get deleteTurnAction;
 }
 
