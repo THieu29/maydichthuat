@@ -204,19 +204,7 @@ class _TurnRowState extends State<TurnRow> {
     final card = Semantics(
       container: true,
       explicitChildNodes: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: bubbleRadius,
-          boxShadow: [
-            BoxShadow(
-              color: context.colors.glassShadow,
-              blurRadius: 16,
-              offset: const Offset(0, 6),
-              spreadRadius: -4,
-            ),
-          ],
-        ),
-        child: Material(
+      child: Material(
           color: fillColor,
           shape: bubbleShape,
           clipBehavior: Clip.antiAlias,
@@ -518,7 +506,6 @@ class _TurnRowState extends State<TurnRow> {
           ],
         ),
       ),
-      ),
     );
 
     if (!widget.useChatAlignment) return card;
@@ -763,14 +750,6 @@ class TurnInspector extends StatelessWidget {
                     color: context.colors.glassSurface,
                     border: Border.all(color: context.colors.glassStroke),
                     borderRadius: BorderRadius.circular(AppRadii.md),
-                    boxShadow: [
-                      BoxShadow(
-                        color: context.colors.glassShadow,
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                        spreadRadius: -4,
-                      ),
-                    ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -819,14 +798,6 @@ class TurnInspector extends StatelessWidget {
                   color: context.colors.glassSurface,
                   border: Border.all(color: context.colors.glassStroke),
                   borderRadius: BorderRadius.circular(AppRadii.md),
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.colors.glassShadow,
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                      spreadRadius: -4,
-                    ),
-                  ],
                 ),
                 child: Column(
                   children: [
@@ -882,14 +853,6 @@ class TurnInspector extends StatelessWidget {
                   color: context.colors.glassSurface,
                   border: Border.all(color: context.colors.glassStroke),
                   borderRadius: BorderRadius.circular(AppRadii.md),
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.colors.glassShadow,
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                      spreadRadius: -4,
-                    ),
-                  ],
                 ),
                 child: Row(
                   children: [

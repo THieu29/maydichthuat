@@ -1009,14 +1009,6 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
               : context.colors.glassStroke,
         ),
         borderRadius: BorderRadius.circular(AppRadii.lg),
-        boxShadow: [
-          BoxShadow(
-            color: context.colors.glassShadow,
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-            spreadRadius: -4,
-          ),
-        ],
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {

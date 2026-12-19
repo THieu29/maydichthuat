@@ -276,19 +276,7 @@ class _HomeWorkspaceScreenState extends State<HomeWorkspaceScreen> {
     return Padding(
       key: Key('session-card-${session.id}'),
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadii.lg),
-          boxShadow: [
-            BoxShadow(
-              color: context.colors.glassShadow,
-              blurRadius: 16,
-              offset: const Offset(0, 6),
-              spreadRadius: -4,
-            ),
-          ],
-        ),
-        child: Material(
+      child: Material(
           color: highlighted
               ? context.colors.selectedTint
               : context.colors.glassSurfaceStrong,
@@ -439,7 +427,6 @@ class _HomeWorkspaceScreenState extends State<HomeWorkspaceScreen> {
             const SizedBox(width: AppSpacing.xs),
           ],
         ),
-      ),
       ),
     );
   }

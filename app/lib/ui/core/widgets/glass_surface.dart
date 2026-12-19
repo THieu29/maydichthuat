@@ -1,10 +1,8 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
 
-/// Soft SaaS gradient backdrop with subtle non-interactive glow accents.
+/// Soft SaaS gradient backdrop without expensive radial glow compositing.
 class AmbientWorkspaceBackground extends StatelessWidget {
   const AmbientWorkspaceBackground({super.key, required this.child});
 
@@ -18,76 +16,27 @@ class AmbientWorkspaceBackground extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [colors.ambientTop, colors.ambientMid, colors.ambientBottom],
+          colors: [colors.ambientTop, colors.ambientBottom],
         ),
       ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Positioned(
-            top: -120,
-            right: -90,
-            child: IgnorePointer(
-              child: ExcludeSemantics(
-                child: SizedBox(
-                  width: 360,
-                  height: 360,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          colors.ambientGlowPrimary,
-                          colors.ambientGlowPrimary.withValues(alpha: 0),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: -140,
-            left: -80,
-            child: IgnorePointer(
-              child: ExcludeSemantics(
-                child: SizedBox(
-                  width: 320,
-                  height: 320,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          colors.ambientGlowAccent,
-                          colors.ambientGlowAccent.withValues(alpha: 0),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Positioned.fill(child: child),
-        ],
-      ),
+      child: child,
     );
   }
 }
 
-/// Frosted SaaS card/panel container with semantic fill, border, and optional blur.
+/// Lightweight SaaS card/panel container with semantic fill and border.
+/// Heavy `BackdropFilter` blurs and large drop shadows are intentionally
+/// omitted to keep CanvasKit web and mobile scrolling smooth.
 class GlassSurface extends StatelessWidget {
   const GlassSurface({
     super.key,
     required this.child,
     this.borderRadius = const BorderRadius.all(Radius.circular(AppRadii.lg)),
     this.padding,
-    this.enableBlur = true,
+    this.enableBlur = false,
     this.strong = false,
-    this.elevated = true,
-    this.blurSigma = 14.0,
+    this.elevated = false,
+    this.blurSigma = 0.0,
     this.fillColor,
     this.borderColor,
     this.borderWidth = 1.0,
@@ -117,7 +66,7 @@ class GlassSurface extends StatelessWidget {
           color: borderColor ?? colors.glassStroke,
           width: borderWidth,
         );
-    final inner = Container(
+    final surface = Container(
       padding: padding,
       decoration: BoxDecoration(
         color: resolvedFill,
@@ -127,35 +76,12 @@ class GlassSurface extends StatelessWidget {
       child: Material(type: MaterialType.transparency, child: child),
     );
 
-    final clipped = borderRadius == BorderRadius.zero && !enableBlur
-        ? inner
-        : ClipRRect(
-            borderRadius: borderRadius,
-            child: enableBlur
-                ? BackdropFilter(
-                    filter: ImageFilter.blur(
-                      sigmaX: blurSigma,
-                      sigmaY: blurSigma,
-                    ),
-                    child: inner,
-                  )
-                : inner,
-          );
-
-    if (!elevated) return clipped;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: borderRadius,
-        boxShadow: [
-          BoxShadow(
-            color: colors.glassShadow,
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-            spreadRadius: -4,
-          ),
-        ],
-      ),
-      child: clipped,
+    if (borderRadius == BorderRadius.zero) {
+      return surface;
+    }
+    return ClipRRect(
+      borderRadius: borderRadius,
+      child: surface,
     );
   }
 }
