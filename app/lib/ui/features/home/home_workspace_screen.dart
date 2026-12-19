@@ -5,6 +5,7 @@ import '../../../data/services/app_audio_recorder.dart';
 import '../../../domain/models/models.dart';
 import '../../core/l10n.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../core/widgets/edge_swipe_back.dart';
 import '../../core/widgets/glass_surface.dart';
 import '../../core/widgets/morph_icon.dart';
 import '../../core/widgets/turn_row.dart';
@@ -467,14 +468,18 @@ class _HomeWorkspaceScreenState extends State<HomeWorkspaceScreen> {
             }
 
             if (_mobileShowingSession && model.session != null) {
-              return LiveSessionScreen(
-                model: model,
-                pickWav: widget.pickWav,
-                onPlayAudio: widget.onPlayAudio,
-                recorder: widget.recorder,
-                audioPlayer: widget.audioPlayer,
-                embeddedInHome: true,
+              return EdgeSwipeBack(
+                key: const Key('edge-swipe-back'),
                 onBack: () => setState(() => _mobileShowingSession = false),
+                child: LiveSessionScreen(
+                  model: model,
+                  pickWav: widget.pickWav,
+                  onPlayAudio: widget.onPlayAudio,
+                  recorder: widget.recorder,
+                  audioPlayer: widget.audioPlayer,
+                  embeddedInHome: true,
+                  onBack: () => setState(() => _mobileShowingSession = false),
+                ),
               );
             }
 

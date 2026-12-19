@@ -1701,6 +1701,27 @@ void main() {
     expect(find.byKey(const Key('navigation-bar')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+  testWidgets(
+    'mobile left-edge swipe goes back to conversation list; mid-screen swipe does not',
+    (tester) async {
+      await mount(tester, size: const Size(390, 844));
+      await tester.tap(find.text('Tiến độ đồ án · Tầng thu RF'));
+      await settle(tester);
+
+      final swipeFinder = find.byKey(const Key('edge-swipe-back'));
+      expect(swipeFinder, findsOneWidget);
+
+      await tester.dragFrom(const Offset(180, 400), const Offset(150, 0));
+      await settle(tester);
+      expect(swipeFinder, findsOneWidget);
+
+      await tester.dragFrom(const Offset(12, 400), const Offset(150, 0));
+      await settle(tester);
+      expect(swipeFinder, findsNothing);
+      expect(find.text('Tạo hội thoại'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 final class _FakeAppAudioRecorder implements AppAudioRecorder {
