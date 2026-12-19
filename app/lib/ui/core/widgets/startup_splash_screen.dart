@@ -62,7 +62,7 @@ class StartupSplashScreen extends StatelessWidget {
                       child: Text(
                         context.l.appTitle,
                         textAlign: TextAlign.center,
-                        style: theme.textTheme.headlineSmall?.copyWith(
+                        style: theme.textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.3,
                         ),
