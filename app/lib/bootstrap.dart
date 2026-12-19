@@ -258,6 +258,7 @@ Future<void> launchApp() async {
         auth: coordinator,
         recorder: createAppAudioRecorder(),
         audioPlayer: createAppAudioPlayer(),
+        splashDuration: const Duration(milliseconds: 650),
       ),
     );
   } on Object {

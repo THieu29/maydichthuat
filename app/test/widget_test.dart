@@ -16,6 +16,7 @@ import 'package:vtrans_app/domain/formal_translation_formatter.dart';
 import 'package:vtrans_app/domain/models/app_config.dart';
 import 'package:vtrans_app/domain/models/models.dart';
 import 'package:vtrans_app/domain/wav_codec.dart';
+import 'package:vtrans_app/ui/core/widgets/morph_icon.dart';
 import 'package:vtrans_app/ui/core/widgets/turn_row.dart';
 import 'package:vtrans_app/ui/features/live_session/workspace_view_model.dart';
 import 'package:vtrans_app/ui/features/settings/settings_view_model.dart';
@@ -1598,6 +1599,108 @@ void main() {
       expect(find.text('Trả lời #1 · Prof. Smith · Giảng viên'), findsOneWidget);
     },
   );
+  testWidgets(
+    'startup splash shows translation icon then fades to main workspace',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final repository = demoRepository();
+      final settings = SettingsViewModel(
+        MemoryConfigStore()..value = const AppConfig(),
+      );
+      await settings.load();
+      final workspace = WorkspaceViewModel(repository);
+      await workspace.refresh();
+      addTearDown(() async {
+        workspace.dispose();
+        settings.dispose();
+        await repository.dispose();
+      });
+
+      await tester.pumpWidget(
+        VtransApp(
+          settings: settings,
+          workspace: workspace,
+          splashDuration: const Duration(milliseconds: 650),
+        ),
+      );
+      await tester.pump();
+
+      final splashFinder = find.byKey(const Key('startup-splash'));
+      expect(splashFinder, findsOneWidget);
+      expect(
+        find.descendant(
+          of: splashFinder,
+          matching: find.byWidgetPredicate(
+            (w) => w is MorphIcon && w.icon == MorphIcons.languages,
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: splashFinder,
+          matching: find.text('Vi - En Translate'),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.pump(const Duration(milliseconds: 220));
+      await settle(tester);
+
+      expect(splashFinder, findsNothing);
+      expect(find.byKey(const Key('navigation-rail')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('startup splash fits mobile 390px at 2.0x text scale', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(() {
+      tester.view.reset();
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+
+    final repository = demoRepository();
+    final settings = SettingsViewModel(
+      MemoryConfigStore()..value = const AppConfig(),
+    );
+    await settings.load();
+    final workspace = WorkspaceViewModel(repository);
+    await workspace.refresh();
+    addTearDown(() async {
+      workspace.dispose();
+      settings.dispose();
+      await repository.dispose();
+    });
+
+    await tester.pumpWidget(
+      VtransApp(
+        settings: settings,
+        workspace: workspace,
+        splashDuration: const Duration(milliseconds: 650),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byKey(const Key('startup-splash')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 220));
+    await settle(tester);
+
+    expect(find.byKey(const Key('startup-splash')), findsNothing);
+    expect(find.byKey(const Key('navigation-bar')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 final class _FakeAppAudioRecorder implements AppAudioRecorder {

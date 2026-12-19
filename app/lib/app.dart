@@ -9,6 +9,7 @@ import 'data/services/app_audio_recorder.dart';
 import 'l10n/app_localizations.dart';
 import 'ui/core/theme/app_theme.dart';
 import 'ui/core/widgets/adaptive_scaffold.dart';
+import 'ui/core/widgets/startup_splash_screen.dart';
 import 'ui/features/auth/sign_in_screen.dart';
 import 'ui/features/home/home_workspace_screen.dart';
 import 'ui/features/live_session/workspace_view_model.dart';
@@ -28,6 +29,7 @@ class VtransApp extends StatefulWidget {
     this.onPlayAudio,
     this.recorder,
     this.audioPlayer,
+    this.splashDuration = Duration.zero,
   });
   final SettingsViewModel settings;
   final WorkspaceViewModel workspace;
@@ -37,6 +39,7 @@ class VtransApp extends StatefulWidget {
   final Future<void> Function(Uri uri)? onPlayAudio;
   final AppAudioRecorder? recorder;
   final AppAudioPlayer? audioPlayer;
+  final Duration splashDuration;
   @override
   State<VtransApp> createState() => _VtransAppState();
 }
@@ -44,6 +47,10 @@ class VtransApp extends StatefulWidget {
 class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
   StreamSubscription<String?>? _authSub;
   bool _disableAnimations = false;
+  bool _showSplash = false;
+  bool _fadingSplash = false;
+  Timer? _splashTimer;
+  Timer? _fadeTimer;
   late final GoRouter _router = GoRouter(
     initialLocation: '/live',
     refreshListenable: widget.settings,
@@ -100,6 +107,20 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _disableAnimations =
         WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
+    if (widget.splashDuration > Duration.zero) {
+      _showSplash = true;
+      _splashTimer = Timer(widget.splashDuration, () {
+        if (!mounted) return;
+        if (_disableAnimations) {
+          setState(() => _showSplash = false);
+        } else {
+          setState(() => _fadingSplash = true);
+          _fadeTimer = Timer(const Duration(milliseconds: 180), () {
+            if (mounted) setState(() => _showSplash = false);
+          });
+        }
+      });
+    }
     _authSub = widget.auth?.userChanges.listen((_) {
       if (mounted) _router.refresh();
     });
@@ -126,6 +147,8 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
       );
   @override
   void dispose() {
+    _splashTimer?.cancel();
+    _fadeTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_authSub?.cancel());
     _router.dispose();
@@ -152,6 +175,27 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
       themeAnimationDuration: _disableAnimations
           ? Duration.zero
           : const Duration(milliseconds: 180),
+      builder: (context, child) {
+        final content = child ?? const SizedBox.shrink();
+        if (!_showSplash) return content;
+        return Stack(
+          children: [
+            content,
+            Positioned.fill(
+              child: IgnorePointer(
+                ignoring: _fadingSplash,
+                child: AnimatedOpacity(
+                  opacity: _fadingSplash ? 0.0 : 1.0,
+                  duration: _disableAnimations
+                      ? Duration.zero
+                      : const Duration(milliseconds: 180),
+                  child: const StartupSplashScreen(key: Key('startup-splash')),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     ),
   );
 }
