@@ -42,12 +42,6 @@ class _SignInScreenState extends State<SignInScreen> {
     super.dispose();
   }
 
-  String _projectHost() {
-    final raw = widget.settings.config.supabaseUrl.trim();
-    final host = Uri.tryParse(raw)?.host ?? '';
-    return host.isEmpty ? 'rahgtyduxampufklgbbf.supabase.co' : host;
-  }
-
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
     final auth = widget.auth;
@@ -108,7 +102,6 @@ class _SignInScreenState extends State<SignInScreen> {
   Widget build(BuildContext context) {
     final signedInUser = widget.auth?.userId;
     final theme = Theme.of(context);
-    final host = _projectHost();
     return Scaffold(
       appBar: AppBar(
         title: Text(_signUpMode ? context.l.createAccount : context.l.signIn),
@@ -168,40 +161,6 @@ class _SignInScreenState extends State<SignInScreen> {
                           context.l.signInNote,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                        Container(
-                          key: const Key('supabase-project-pill'),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.md,
-                            vertical: AppSpacing.xs,
-                          ),
-                          decoration: BoxDecoration(
-                            color: context.colors.chipBg,
-                            border: Border.all(color: context.colors.chipBorder),
-                            borderRadius: BorderRadius.circular(AppRadii.sm),
-                          ),
-                          child: Row(
-                            children: [
-                              ExcludeSemantics(
-                                child: MorphIcon(
-                                  icon: MorphIcons.cloud,
-                                  size: 16,
-                                  color: context.colors.chipFg,
-                                ),
-                              ),
-                              const SizedBox(width: AppSpacing.sm),
-                              Expanded(
-                                child: Text(
-                                  context.l.supabaseProjectLabel(host),
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: context.colors.chipFg,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
                           ),
                         ),
                         const SizedBox(height: AppSpacing.xl),

@@ -89,7 +89,7 @@
   "email": "Email",
   "password": "Mật khẩu",
   "continueDemo": "Tiếp tục Demo",
-  "signInNote": "Đăng nhập vào không gian làm việc Supabase của bạn.",
+  "signInNote": "Đăng nhập vào không gian làm việc của bạn.",
   "slice2Notice": "Kết nối tài khoản thật sẽ được bật ở Slice 2. Bạn có thể khám phá bản Demo ngay.",
   "signOut": "Đăng xuất",
   "invalidEmail": "Nhập địa chỉ email hợp lệ.",

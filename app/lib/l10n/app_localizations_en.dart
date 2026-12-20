@@ -287,7 +287,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueDemo => 'Continue Demo';
 
   @override
-  String get signInNote => 'Sign in to your Supabase workspace.';
+  String get signInNote => 'Sign in to your workspace.';
 
   @override
   String get slice2Notice =>

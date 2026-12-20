@@ -89,7 +89,7 @@
   "email": "Email",
   "password": "Password",
   "continueDemo": "Continue Demo",
-  "signInNote": "Sign in to your Supabase workspace.",
+  "signInNote": "Sign in to your workspace.",
   "slice2Notice": "Live account connections arrive in Slice 2. You can explore Demo now.",
   "signOut": "Sign out",
   "invalidEmail": "Enter a valid email address.",

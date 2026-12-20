@@ -286,8 +286,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get continueDemo => 'Tiếp tục Demo';
 
   @override
-  String get signInNote =>
-      'Đăng nhập vào không gian làm việc Supabase của bạn.';
+  String get signInNote => 'Đăng nhập vào không gian làm việc của bạn.';
 
   @override
   String get slice2Notice =>

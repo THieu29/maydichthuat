@@ -635,7 +635,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInNote.
   ///
   /// In vi, this message translates to:
-  /// **'Đăng nhập vào không gian làm việc Supabase của bạn.'**
+  /// **'Đăng nhập vào không gian làm việc của bạn.'**
   String get signInNote;
 
   /// No description provided for @slice2Notice.
