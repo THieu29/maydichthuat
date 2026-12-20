@@ -175,7 +175,7 @@
           window.sessionStorage.setItem('vtrans.oauth_callback.v1', isHashOAuth ? hash : search);
         } catch (e) {}
         if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', window.location.pathname + '#/signin');
+          window.history.replaceState(null, '', window.location.pathname + '#/live');
         }
       }
     })();

@@ -57,9 +57,9 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
     redirect: (context, state) {
       final live = !widget.settings.config.demo;
       final signedIn = widget.auth?.userId != null;
-      return live && !signedIn && state.uri.path != '/signin'
-          ? '/signin'
-          : null;
+      if (live && !signedIn && state.uri.path != '/signin') return '/signin';
+      if (live && signedIn && state.uri.path == '/signin') return '/live';
+      return null;
     },
     routes: [
       GoRoute(
