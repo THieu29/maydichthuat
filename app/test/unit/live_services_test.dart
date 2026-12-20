@@ -7,7 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:vtrans_app/bootstrap.dart';
+import 'package:vtrans_app/data/repositories/auth_repository.dart';
 import 'package:vtrans_app/data/repositories/live_workspace_repository.dart';
+import 'package:vtrans_app/data/services/oauth_launcher.dart';
 import 'package:vtrans_app/data/services/realtime_socket.dart';
 import 'package:vtrans_app/data/services/supabase_gateway.dart';
 import 'package:vtrans_app/data/services/vtrans_api_client.dart';
@@ -852,5 +854,173 @@ void main() {
         await socket.close();
       },
     );
+    test(
+      'OAuthCallbackPayload parses tokens and errors and ignores normal routes',
+      () {
+        final ok = OAuthCallbackPayload.tryParse(
+          '#access_token=abc123&refresh_token=ref456&token_type=bearer',
+        );
+        expect(ok, isNotNull);
+        expect(ok!.hasSession, isTrue);
+        expect(ok.hasError, isFalse);
+        expect(ok.accessToken, 'abc123');
+        expect(ok.refreshToken, 'ref456');
+
+        final err = OAuthCallbackPayload.tryParse(
+          '?error=access_denied&error_description=User+canceled',
+        );
+        expect(err, isNotNull);
+        expect(err!.hasError, isTrue);
+        expect(err.error, 'access_denied');
+        expect(err.errorDescription, 'User canceled');
+
+        expect(OAuthCallbackPayload.tryParse('#/live'), isNull);
+        expect(OAuthCallbackPayload.tryParse('#/signin'), isNull);
+        expect(OAuthCallbackPayload.tryParse(''), isNull);
+      },
+    );
+    test(
+      'SupabaseGateway builds OAuth URLs, checks provider status, and completes session',
+      () async {
+        final client = MockClient((request) async {
+          if (request.url.path == '/auth/v1/settings') {
+            return jsonResponse({
+              'external': {'google': false, 'github': true},
+            });
+          }
+          if (request.url.path == '/auth/v1/user') {
+            expect(request.headers['Authorization'], 'Bearer oauth-access-jwt');
+            return jsonResponse({
+              'id': 'oauth-user-1',
+              'email': 'oauth@example.com',
+            });
+          }
+          return jsonResponse(const []);
+        });
+        final gateway = SupabaseGateway(
+          supabaseUrl: 'https://rahgtyduxampufklgbbf.supabase.co',
+          publishableKey: 'sb_publishable_cs7bbYW097bhMusdEP3Kyw_3R4tY584',
+          client: client,
+        );
+        addTearDown(gateway.dispose);
+
+        final googleUri = gateway.buildOAuthAuthorizeUri(
+          OAuthProvider.google,
+          redirectTo: Uri.parse('https://vetrans.vercel.app/'),
+        );
+        expect(googleUri.path, '/auth/v1/authorize');
+        expect(googleUri.queryParameters['provider'], 'google');
+        expect(
+          googleUri.queryParameters['redirect_to'],
+          'https://vetrans.vercel.app/',
+        );
+
+        final githubUri = gateway.buildOAuthAuthorizeUri(
+          OAuthProvider.github,
+          redirectTo: Uri.parse('http://127.0.0.1:4321/callback'),
+        );
+        expect(githubUri.queryParameters['provider'], 'github');
+
+        expect(
+          await gateway.isOAuthProviderEnabled(OAuthProvider.google),
+          isFalse,
+        );
+        expect(
+          await gateway.isOAuthProviderEnabled(OAuthProvider.github),
+          isTrue,
+        );
+
+        final ok = await gateway.completeOAuthSession(
+          accessToken: 'oauth-access-jwt',
+          refreshToken: 'oauth-refresh-tok',
+        );
+        expect(ok, isTrue);
+        expect(gateway.userId, 'oauth-user-1');
+        expect(gateway.accessToken, 'oauth-access-jwt');
+        expect(gateway.refreshToken, 'oauth-refresh-tok');
+      },
+    );
+    test(
+      'AppSessionCoordinator blocks disabled OAuth provider and activates enabled provider',
+      () async {
+        final client = MockClient((request) async {
+          if (request.url.path == '/auth/v1/settings') {
+            return jsonResponse({
+              'external': {'google': false, 'github': true},
+            });
+          }
+          if (request.url.path == '/auth/v1/user') {
+            return jsonResponse({'id': 'gh-user-1'});
+          }
+          return jsonResponse(const []);
+        });
+        final settings = SettingsViewModel(
+          MemoryConfigStore()..value = AppConfig.environment(),
+        );
+        await settings.load();
+        final demo = demoRepository();
+        final workspace = WorkspaceViewModel(demo);
+        final authStore = _MemoryAuthSessionStore();
+        var launcherCalled = false;
+        final coordinator = AppSessionCoordinator(
+          settings: settings,
+          workspace: workspace,
+          demoRepository: demo,
+          authStore: authStore,
+          httpClient: client,
+          oauthLauncher: (buildUri) async {
+            launcherCalled = true;
+            final uri = buildUri(Uri.parse('https://vetrans.vercel.app/'));
+            expect(uri.queryParameters['provider'], 'github');
+            return const OAuthCallbackPayload(
+              accessToken: 'gh-access',
+              refreshToken: 'gh-refresh',
+            );
+          },
+        );
+        addTearDown(() async {
+          await coordinator.dispose();
+          workspace.dispose();
+          settings.dispose();
+          await demo.dispose();
+        });
+
+        await expectLater(
+          coordinator.signInWithOAuth(OAuthProvider.google),
+          throwsA(
+            isA<VtransApiException>().having(
+              (e) => e.detail,
+              'detail',
+              'provider_disabled',
+            ),
+          ),
+        );
+        expect(launcherCalled, isFalse);
+
+        await coordinator.signInWithOAuth(OAuthProvider.github);
+        expect(launcherCalled, isTrue);
+        expect(coordinator.userId, 'gh-user-1');
+        expect(await authStore.loadRefreshToken(), 'gh-refresh');
+        expect(settings.config.demo, isFalse);
+        expect(workspace.repository.isDemo, isFalse);
+      },
+    );
   });
+}
+
+final class _MemoryAuthSessionStore implements AuthSessionStore {
+  String? _token;
+
+  @override
+  Future<void> clear() async {
+    _token = null;
+  }
+
+  @override
+  Future<String?> loadRefreshToken() async => _token;
+
+  @override
+  Future<void> saveRefreshToken(String token) async {
+    _token = token;
+  }
 }

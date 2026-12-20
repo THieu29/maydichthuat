@@ -425,5 +425,16 @@
       }
     }
   },
-  "deleteTurnAction": "Delete turn"
+  "deleteTurnAction": "Delete turn",
+  "orContinueWith": "Or continue with",
+  "continueWithGoogle": "Continue with Google",
+  "continueWithGithub": "Continue with GitHub",
+  "oauthProviderDisabled": "{provider} sign-in is not enabled on the authentication server yet.",
+  "@oauthProviderDisabled": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  }
 }

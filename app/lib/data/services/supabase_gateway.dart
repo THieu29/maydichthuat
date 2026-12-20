@@ -211,6 +211,84 @@ final class SupabaseGateway implements AuthRepository {
   }
 
   @override
+  Future<void> signInWithOAuth(OAuthProvider provider) =>
+      throw UnsupportedError('Use AppSessionCoordinator for OAuth redirects');
+
+  Uri buildOAuthAuthorizeUri(
+    OAuthProvider provider, {
+    required Uri redirectTo,
+  }) {
+    final target = redirectTo.toString().trim();
+    if (AppConfig.validateEndpointUrl(target) != null) {
+      throw const FormatException('Unsafe OAuth redirect URL');
+    }
+    return _uri('/auth/v1/authorize', {
+      'provider': provider.name,
+      'redirect_to': target,
+    });
+  }
+
+  Future<bool?> isOAuthProviderEnabled(OAuthProvider provider) async {
+    try {
+      final response = await _send(
+        () => _client.get(
+          _uri('/auth/v1/settings'),
+          headers: _headers(requireAuth: false),
+        ),
+      );
+      final map = _decodeObject(response);
+      final external = map['external'];
+      if (external is Map<String, dynamic>) {
+        final flag = external[provider.name];
+        if (flag is bool) return flag;
+      }
+      return null;
+    } on Object {
+      return null;
+    }
+  }
+
+  Future<bool> completeOAuthSession({
+    required String accessToken,
+    String? refreshToken,
+  }) async {
+    final cleanAccess = accessToken.trim();
+    final cleanRefresh = refreshToken?.trim();
+    if (cleanAccess.isNotEmpty) {
+      try {
+        final response = await _send(
+          () => _client.get(
+            _uri('/auth/v1/user'),
+            headers: {
+              'apikey': _publishableKey,
+              'Authorization': 'Bearer $cleanAccess',
+              'Accept': 'application/json',
+            },
+          ),
+        );
+        final map = _decodeObject(response);
+        final uid = map['id'];
+        if (uid is String && uid.trim().isNotEmpty) {
+          _accessToken = cleanAccess;
+          _refreshToken =
+              (cleanRefresh != null && cleanRefresh.isNotEmpty)
+                  ? cleanRefresh
+                  : null;
+          _userId = uid.trim();
+          _userController.add(_userId);
+          return true;
+        }
+      } on Object {
+        // Fall through to refresh-token recovery if available.
+      }
+    }
+    if (cleanRefresh != null && cleanRefresh.isNotEmpty) {
+      return restoreSession(refreshToken: cleanRefresh);
+    }
+    return false;
+  }
+
+  @override
   Future<void> signOut() async {
     final hadToken = _accessToken != null;
     final headers = hadToken

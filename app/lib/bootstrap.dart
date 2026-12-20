@@ -12,6 +12,7 @@ import 'data/repositories/live_workspace_repository.dart';
 import 'data/services/app_audio_player.dart';
 import 'data/services/app_audio_recorder.dart';
 import 'data/services/config_service.dart';
+import 'data/services/oauth_launcher.dart';
 import 'data/services/realtime_socket.dart';
 import 'data/services/supabase_gateway.dart';
 import 'data/services/vtrans_api_client.dart';
@@ -54,6 +55,8 @@ final class AppSessionCoordinator implements AuthRepository {
     this.authStore,
     this.httpClient,
     this.realtimeConnector,
+    this.oauthLauncher,
+    this.pendingOAuthConsumer,
   }) {
     settings.addListener(_onSettingsChanged);
   }
@@ -64,7 +67,13 @@ final class AppSessionCoordinator implements AuthRepository {
   final AuthSessionStore? authStore;
   final http.Client? httpClient;
   final RealtimeSocketConnector? realtimeConnector;
+  final Future<OAuthCallbackPayload?> Function(
+    Uri Function(Uri redirectTo) buildAuthorizeUri,
+  )?
+  oauthLauncher;
+  final OAuthCallbackPayload? Function()? pendingOAuthConsumer;
   final _userChanges = StreamController<String?>.broadcast();
+  String? lastOAuthError;
 
   SupabaseGateway? _gateway;
   LiveWorkspaceRepository? _liveRepository;
@@ -141,6 +150,92 @@ final class AppSessionCoordinator implements AuthRepository {
     }
     if (!signedIn) {
       await nextGateway.dispose();
+      return false;
+    }
+    await _activateGateway(nextGateway, cfg);
+    return true;
+  }
+
+  @override
+  Future<void> signInWithOAuth(OAuthProvider provider) async {
+    lastOAuthError = null;
+    final cfg = _resolvedSupabaseConfig();
+    final nextGateway = SupabaseGateway(
+      supabaseUrl: cfg.supabaseUrl,
+      publishableKey: cfg.publishableKey,
+      client: httpClient,
+      realtimeConnector: realtimeConnector,
+    );
+    final enabled = await nextGateway.isOAuthProviderEnabled(provider);
+    if (enabled == false) {
+      await nextGateway.dispose();
+      throw const VtransApiException(
+        VtransErrorCode.requestFailed,
+        statusCode: 400,
+        detail: 'provider_disabled',
+      );
+    }
+    final OAuthCallbackPayload? payload;
+    try {
+      final launcher = oauthLauncher ?? launchOAuthFlow;
+      payload = await launcher(
+        (redirectTo) => nextGateway.buildOAuthAuthorizeUri(
+          provider,
+          redirectTo: redirectTo,
+        ),
+      );
+    } on Object {
+      await nextGateway.dispose();
+      rethrow;
+    }
+    if (payload == null) {
+      await nextGateway.dispose();
+      return;
+    }
+    if (payload.hasError) {
+      await nextGateway.dispose();
+      throw VtransApiException(
+        VtransErrorCode.sessionExpired,
+        statusCode: 400,
+        detail: payload.errorDescription ?? payload.error,
+      );
+    }
+    final ok = await nextGateway.completeOAuthSession(
+      accessToken: payload.accessToken ?? '',
+      refreshToken: payload.refreshToken,
+    );
+    if (!ok) {
+      await nextGateway.dispose();
+      throw const VtransApiException(
+        VtransErrorCode.sessionExpired,
+        statusCode: 401,
+      );
+    }
+    await _activateGateway(nextGateway, cfg);
+  }
+
+  Future<bool> completePendingOAuthIfAvailable() async {
+    final payload = pendingOAuthConsumer?.call();
+    if (payload == null) return false;
+    if (payload.hasError) {
+      lastOAuthError = payload.errorDescription ?? payload.error;
+      return false;
+    }
+    if (!payload.hasSession) return false;
+    final cfg = _resolvedSupabaseConfig();
+    final nextGateway = SupabaseGateway(
+      supabaseUrl: cfg.supabaseUrl,
+      publishableKey: cfg.publishableKey,
+      client: httpClient,
+      realtimeConnector: realtimeConnector,
+    );
+    final ok = await nextGateway.completeOAuthSession(
+      accessToken: payload.accessToken ?? '',
+      refreshToken: payload.refreshToken,
+    );
+    if (!ok) {
+      await nextGateway.dispose();
+      lastOAuthError = 'oauth_session_invalid';
       return false;
     }
     await _activateGateway(nextGateway, cfg);
@@ -258,8 +353,12 @@ Future<void> launchApp() async {
       demoRepository: repository,
       authStore: SharedPrefsAuthSessionStore(),
       realtimeConnector: connectRealtimeSocket,
+      oauthLauncher: launchOAuthFlow,
+      pendingOAuthConsumer: consumePendingOAuthCallback,
     );
-    final restoredLive = await coordinator.restoreSessionIfAvailable();
+    final completedOAuth = await coordinator.completePendingOAuthIfAvailable();
+    final restoredLive =
+        completedOAuth || await coordinator.restoreSessionIfAvailable();
     if (!restoredLive) {
       await workspace.refresh();
     }

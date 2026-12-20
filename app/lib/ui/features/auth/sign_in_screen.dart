@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../data/repositories/auth_repository.dart';
+import '../../../data/services/vtrans_api_client.dart';
 import '../../core/l10n.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/morph_icon.dart';
@@ -32,6 +33,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final _password = TextEditingController();
   bool _busy = false;
   bool _failed = false;
+  String? _errorMessage;
   bool _signUpMode = false;
   String? _infoMessage;
 
@@ -52,6 +54,7 @@ class _SignInScreenState extends State<SignInScreen> {
     setState(() {
       _busy = true;
       _failed = false;
+      _errorMessage = null;
       _infoMessage = null;
     });
     try {
@@ -78,7 +81,57 @@ class _SignInScreenState extends State<SignInScreen> {
       if (mounted) context.go('/live');
     } on Object {
       if (mounted) {
-        setState(() => _failed = true);
+        setState(() {
+          _failed = true;
+          _errorMessage = null;
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
+  }
+
+  Future<void> _submitOAuth(OAuthProvider provider) async {
+    final auth = widget.auth;
+    if (auth == null) {
+      setState(() {
+        _failed = true;
+        _errorMessage = null;
+      });
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _failed = false;
+      _errorMessage = null;
+      _infoMessage = null;
+    });
+    try {
+      await auth.signInWithOAuth(provider);
+      if (auth.userId != null) {
+        if (widget.onSignedIn != null) {
+          await widget.onSignedIn!();
+        }
+        if (mounted) context.go('/live');
+      }
+    } on VtransApiException catch (error) {
+      if (mounted) {
+        final name = provider == OAuthProvider.google ? 'Google' : 'GitHub';
+        setState(() {
+          _failed = true;
+          _errorMessage = error.detail == 'provider_disabled'
+              ? context.l.oauthProviderDisabled(name)
+              : context.l.authError;
+        });
+      }
+    } on Object {
+      if (mounted) {
+        setState(() {
+          _failed = true;
+          _errorMessage = null;
+        });
       }
     } finally {
       if (mounted) {
@@ -244,7 +297,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                   const SizedBox(width: AppSpacing.sm),
                                   Expanded(
                                     child: Text(
-                                      context.l.authError,
+                                      _errorMessage ?? context.l.authError,
                                       key: const Key('auth-error'),
                                       style: TextStyle(
                                         color: theme.colorScheme.error,
@@ -267,6 +320,52 @@ class _SignInScreenState extends State<SignInScreen> {
                                 : context.l.signIn,
                           ),
                         ),
+                        const SizedBox(height: AppSpacing.lg),
+                        Row(
+                          children: [
+                            const Expanded(child: Divider()),
+                            Flexible(
+                              flex: 2,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.md,
+                                ),
+                                child: Text(
+                                  context.l.orContinueWith,
+                                  textAlign: TextAlign.center,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const Expanded(child: Divider()),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        OutlinedButton.icon(
+                          key: const Key('sign-in-google'),
+                          onPressed: _busy
+                              ? null
+                              : () => _submitOAuth(OAuthProvider.google),
+                          icon: const MorphIcon(
+                            icon: MorphIcons.google,
+                            size: 18,
+                          ),
+                          label: Text(context.l.continueWithGoogle),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        OutlinedButton.icon(
+                          key: const Key('sign-in-github'),
+                          onPressed: _busy
+                              ? null
+                              : () => _submitOAuth(OAuthProvider.github),
+                          icon: const MorphIcon(
+                            icon: MorphIcons.github,
+                            size: 18,
+                          ),
+                          label: Text(context.l.continueWithGithub),
+                        ),
                         const SizedBox(height: AppSpacing.sm),
                         TextButton(
                           key: const Key('toggle-auth-mode'),
@@ -275,6 +374,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               : () => setState(() {
                                   _signUpMode = !_signUpMode;
                                   _failed = false;
+                                  _errorMessage = null;
                                   _infoMessage = null;
                                 }),
                           child: Text(

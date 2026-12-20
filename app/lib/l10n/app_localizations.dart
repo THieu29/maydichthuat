@@ -1579,6 +1579,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xóa'**
   String get deleteTurnAction;
+
+  /// No description provided for @orContinueWith.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoặc tiếp tục với'**
+  String get orContinueWith;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục với Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @continueWithGithub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục với GitHub'**
+  String get continueWithGithub;
+
+  /// No description provided for @oauthProviderDisabled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập bằng {provider} chưa được bật trên máy chủ xác thực.'**
+  String oauthProviderDisabled(String provider);
 }
 
 class _AppLocalizationsDelegate

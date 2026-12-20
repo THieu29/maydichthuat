@@ -425,5 +425,16 @@
       }
     }
   },
-  "deleteTurnAction": "Xóa"
+  "deleteTurnAction": "Xóa",
+  "orContinueWith": "Hoặc tiếp tục với",
+  "continueWithGoogle": "Tiếp tục với Google",
+  "continueWithGithub": "Tiếp tục với GitHub",
+  "oauthProviderDisabled": "Đăng nhập bằng {provider} chưa được bật trên máy chủ xác thực.",
+  "@oauthProviderDisabled": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -164,6 +164,22 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    (function () {
+      var hash = window.location.hash || '';
+      var search = window.location.search || '';
+      var isHashOAuth = hash.indexOf('#/') !== 0 && (hash.indexOf('access_token=') !== -1 || hash.indexOf('error=') !== -1);
+      var isQueryOAuth = search.indexOf('access_token=') !== -1 || search.indexOf('error=') !== -1;
+      if (isHashOAuth || isQueryOAuth) {
+        try {
+          window.sessionStorage.setItem('vtrans.oauth_callback.v1', isHashOAuth ? hash : search);
+        } catch (e) {}
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + '#/signin');
+        }
+      }
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

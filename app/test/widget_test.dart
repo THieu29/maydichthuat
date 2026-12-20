@@ -15,6 +15,7 @@ import 'package:vtrans_app/data/services/app_audio_player.dart';
 import 'package:vtrans_app/data/services/app_audio_recorder.dart';
 import 'package:vtrans_app/data/services/app_translator.dart';
 import 'package:vtrans_app/data/services/supabase_gateway.dart';
+import 'package:vtrans_app/data/services/vtrans_api_client.dart';
 import 'package:vtrans_app/domain/formal_translation_formatter.dart';
 import 'package:vtrans_app/domain/models/app_config.dart';
 import 'package:vtrans_app/domain/models/models.dart';
@@ -23,6 +24,7 @@ import 'package:vtrans_app/l10n/app_localizations.dart';
 import 'package:vtrans_app/ui/core/theme/app_theme.dart';
 import 'package:vtrans_app/ui/core/widgets/morph_icon.dart';
 import 'package:vtrans_app/ui/core/widgets/turn_row.dart';
+import 'package:vtrans_app/ui/features/auth/sign_in_screen.dart';
 import 'package:vtrans_app/ui/features/live_session/workspace_view_model.dart';
 import 'package:vtrans_app/ui/features/settings/settings_screen.dart';
 import 'package:vtrans_app/ui/features/settings/settings_view_model.dart';
@@ -1856,6 +1858,63 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets(
+    'sign-in screen shows Google and GitHub OAuth buttons, handles disabled provider, and fits mobile 2.0x',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(() {
+        tester.view.reset();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+
+      final settings = SettingsViewModel(
+        MemoryConfigStore()..value = AppConfig.environment(),
+      );
+      await settings.load();
+      addTearDown(settings.dispose);
+
+      final auth = _RecordingOAuthStub(
+        disabledProviders: const {OAuthProvider.google},
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('vi'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: appTheme(Brightness.light),
+          home: SignInScreen(settings: settings, auth: auth),
+        ),
+      );
+      await settle(tester);
+
+      expect(find.byKey(const Key('sign-in-google')), findsOneWidget);
+      expect(find.byKey(const Key('sign-in-github')), findsOneWidget);
+      expect(find.text('Tiếp tục với Google'), findsOneWidget);
+      expect(find.text('Tiếp tục với GitHub'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.ensureVisible(find.byKey(const Key('sign-in-google')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('sign-in-google')));
+      await settle(tester);
+
+      expect(auth.calledProviders, [OAuthProvider.google]);
+      expect(
+        find.text('Đăng nhập bằng Google chưa được bật trên máy chủ xác thực.'),
+        findsOneWidget,
+      );
+
+      await tester.ensureVisible(find.byKey(const Key('sign-in-github')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('sign-in-github')));
+      await settle(tester);
+
+      expect(auth.calledProviders, [OAuthProvider.google, OAuthProvider.github]);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 final class _SignedInAuthStub implements AuthRepository {
@@ -1872,6 +1931,43 @@ final class _SignedInAuthStub implements AuthRepository {
 
   @override
   Future<bool> signUp(String email, String password) async => true;
+
+  @override
+  Future<void> signInWithOAuth(OAuthProvider provider) async {}
+
+  @override
+  Future<void> signOut() async {}
+}
+
+final class _RecordingOAuthStub implements AuthRepository {
+  _RecordingOAuthStub({this.disabledProviders = const {}});
+
+  final Set<OAuthProvider> disabledProviders;
+  final List<OAuthProvider> calledProviders = [];
+
+  @override
+  String? get userId => null;
+
+  @override
+  Stream<String?> get userChanges => const Stream<String?>.empty();
+
+  @override
+  Future<void> signIn(String email, String password) async {}
+
+  @override
+  Future<bool> signUp(String email, String password) async => true;
+
+  @override
+  Future<void> signInWithOAuth(OAuthProvider provider) async {
+    calledProviders.add(provider);
+    if (disabledProviders.contains(provider)) {
+      throw const VtransApiException(
+        VtransErrorCode.requestFailed,
+        statusCode: 400,
+        detail: 'provider_disabled',
+      );
+    }
+  }
 
   @override
   Future<void> signOut() async {}

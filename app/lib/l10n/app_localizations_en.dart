@@ -827,4 +827,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteTurnAction => 'Delete turn';
+
+  @override
+  String get orContinueWith => 'Or continue with';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get continueWithGithub => 'Continue with GitHub';
+
+  @override
+  String oauthProviderDisabled(String provider) {
+    return '$provider sign-in is not enabled on the authentication server yet.';
+  }
 }

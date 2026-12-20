@@ -824,4 +824,18 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get deleteTurnAction => 'Xóa';
+
+  @override
+  String get orContinueWith => 'Hoặc tiếp tục với';
+
+  @override
+  String get continueWithGoogle => 'Tiếp tục với Google';
+
+  @override
+  String get continueWithGithub => 'Tiếp tục với GitHub';
+
+  @override
+  String oauthProviderDisabled(String provider) {
+    return 'Đăng nhập bằng $provider chưa được bật trên máy chủ xác thực.';
+  }
 }
