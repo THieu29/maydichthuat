@@ -138,6 +138,16 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
     }
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        !widget.settings.config.demo &&
+        widget.auth?.userId != null &&
+        !widget.workspace.loading) {
+      unawaited(widget.workspace.refresh());
+    }
+  }
+
   StatefulShellBranch _branch(String path, Widget screen) =>
       StatefulShellBranch(
         routes: [

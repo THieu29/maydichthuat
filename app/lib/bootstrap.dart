@@ -12,6 +12,7 @@ import 'data/repositories/live_workspace_repository.dart';
 import 'data/services/app_audio_player.dart';
 import 'data/services/app_audio_recorder.dart';
 import 'data/services/config_service.dart';
+import 'data/services/realtime_socket.dart';
 import 'data/services/supabase_gateway.dart';
 import 'data/services/vtrans_api_client.dart';
 import 'domain/models/app_config.dart';
@@ -256,6 +257,7 @@ Future<void> launchApp() async {
       workspace: workspace,
       demoRepository: repository,
       authStore: SharedPrefsAuthSessionStore(),
+      realtimeConnector: connectRealtimeSocket,
     );
     final restoredLive = await coordinator.restoreSessionIfAvailable();
     if (!restoredLive) {

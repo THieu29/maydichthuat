@@ -769,6 +769,13 @@ final class SupabaseGateway implements AuthRepository {
     'ref': ref,
   });
 
+  static String buildRealtimeHeartbeatPayload({String ref = 'hb'}) => jsonEncode({
+    'topic': 'phoenix',
+    'event': 'heartbeat',
+    'payload': const <String, Object?>{},
+    'ref': ref,
+  });
+
   static Turn? tryParseRealtimeTurn(String rawMessage) {
     final decoded = jsonDecode(rawMessage);
     if (decoded is! Map<String, dynamic>) return null;
@@ -792,6 +799,8 @@ final class SupabaseGateway implements AuthRepository {
     late final StreamController<Turn> controller;
     RealtimeSocket? socket;
     StreamSubscription<String>? sub;
+    Timer? heartbeat;
+    var heartbeatSeq = 0;
     controller = StreamController<Turn>(
       onListen: () async {
         try {
@@ -802,6 +811,11 @@ final class SupabaseGateway implements AuthRepository {
               accessToken: token,
             ),
           );
+          heartbeat = Timer.periodic(const Duration(seconds: 25), (_) {
+            socket?.send(
+              buildRealtimeHeartbeatPayload(ref: 'hb-${++heartbeatSeq}'),
+            );
+          });
           sub = socket!.messages.listen(
             (frame) {
               try {
@@ -830,6 +844,8 @@ final class SupabaseGateway implements AuthRepository {
         }
       },
       onCancel: () async {
+        heartbeat?.cancel();
+        heartbeat = null;
         await sub?.cancel();
         await socket?.close();
       },

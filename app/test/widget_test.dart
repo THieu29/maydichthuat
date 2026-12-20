@@ -8,10 +8,13 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:vtrans_app/app.dart';
 import 'package:vtrans_app/bootstrap.dart';
+import 'package:vtrans_app/data/repositories/auth_repository.dart';
 import 'package:vtrans_app/data/repositories/demo_repository.dart';
+import 'package:vtrans_app/data/repositories/live_workspace_repository.dart';
 import 'package:vtrans_app/data/services/app_audio_player.dart';
 import 'package:vtrans_app/data/services/app_audio_recorder.dart';
 import 'package:vtrans_app/data/services/app_translator.dart';
+import 'package:vtrans_app/data/services/supabase_gateway.dart';
 import 'package:vtrans_app/domain/formal_translation_formatter.dart';
 import 'package:vtrans_app/domain/models/app_config.dart';
 import 'package:vtrans_app/domain/models/models.dart';
@@ -1788,6 +1791,90 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets(
+    'app lifecycle resumed refreshes signed-in live workspace automatically',
+    (tester) async {
+      var sessionsCalls = 0;
+      final client = MockClient((request) async {
+        final path = request.url.path;
+        if (path == '/auth/v1/token') {
+          return jsonResponse({
+            'access_token': 'sb-jwt',
+            'user': {'id': 'user-1'},
+          });
+        }
+        if (path == '/rest/v1/sessions') {
+          sessionsCalls++;
+          return jsonResponse(const []);
+        }
+        return jsonResponse(const []);
+      });
+      final gateway = SupabaseGateway(
+        supabaseUrl: AppConfig.defaultSupabaseUrl,
+        publishableKey: AppConfig.defaultPublishableKey,
+        client: client,
+      );
+      await gateway.signIn('user@example.com', 'password123');
+
+      final store = MemoryConfigStore()
+        ..value = AppConfig.environment().copyWith(demo: false);
+      final settings = SettingsViewModel(store);
+      await settings.load();
+      final repo = demoRepository();
+      final coordinator = AppSessionCoordinator(
+        settings: settings,
+        workspace: WorkspaceViewModel(repo),
+        demoRepository: repo,
+        httpClient: client,
+      );
+      final liveRepo = LiveWorkspaceRepository(gateway: gateway);
+      await coordinator.workspace.useRepository(liveRepo);
+      addTearDown(() async {
+        await coordinator.dispose();
+        await liveRepo.dispose();
+        await gateway.dispose();
+        await repo.dispose();
+        coordinator.workspace.dispose();
+        settings.dispose();
+      });
+
+      final fakeAuth = _SignedInAuthStub('user-1');
+      await tester.pumpWidget(
+        VtransApp(
+          settings: settings,
+          workspace: coordinator.workspace,
+          auth: fakeAuth,
+        ),
+      );
+      await settle(tester);
+
+      final beforeResume = sessionsCalls;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await settle(tester);
+
+      expect(sessionsCalls, greaterThan(beforeResume));
+      expect(tester.takeException(), isNull);
+    },
+  );
+}
+
+final class _SignedInAuthStub implements AuthRepository {
+  _SignedInAuthStub(this.userId);
+
+  @override
+  final String? userId;
+
+  @override
+  Stream<String?> get userChanges => const Stream<String?>.empty();
+
+  @override
+  Future<void> signIn(String email, String password) async {}
+
+  @override
+  Future<bool> signUp(String email, String password) async => true;
+
+  @override
+  Future<void> signOut() async {}
 }
 
 final class _FakeAppAudioRecorder implements AppAudioRecorder {

@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:vtrans_app/bootstrap.dart';
 import 'package:vtrans_app/data/repositories/live_workspace_repository.dart';
+import 'package:vtrans_app/data/services/realtime_socket.dart';
 import 'package:vtrans_app/data/services/supabase_gateway.dart';
 import 'package:vtrans_app/data/services/vtrans_api_client.dart';
 import 'package:vtrans_app/domain/models/app_config.dart';
@@ -805,6 +806,50 @@ void main() {
 
         await liveRepo.deleteTurn(reply.id);
         await gateway.dispose();
+      },
+    );
+    test(
+      'connectRealtimeSocket exchanges Phoenix frames and heartbeat payload',
+      () async {
+        final hb = jsonDecode(
+          SupabaseGateway.buildRealtimeHeartbeatPayload(ref: 'hb-1'),
+        ) as Map<String, dynamic>;
+        expect(hb['topic'], 'phoenix');
+        expect(hb['event'], 'heartbeat');
+        expect(hb['ref'], 'hb-1');
+
+        final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+        addTearDown(server.close);
+        final received = <String>[];
+        final serverDone = Completer<void>();
+        server.listen((req) async {
+          final ws = await WebSocketTransformer.upgrade(req);
+          ws.listen((data) {
+            if (data is String) {
+              received.add(data);
+              if (!serverDone.isCompleted) serverDone.complete();
+              ws.add('{"event":"phx_reply","status":"ok"}');
+            }
+          });
+        });
+
+        final socket = await connectRealtimeSocket(
+          Uri.parse('ws://127.0.0.1:${server.port}/realtime/v1/websocket'),
+        );
+        final replyCompleter = Completer<String>();
+        final sub = socket.messages.listen((msg) {
+          if (!replyCompleter.isCompleted) replyCompleter.complete(msg);
+        });
+        socket.send('{"topic":"phoenix","event":"heartbeat"}');
+        await serverDone.future.timeout(const Duration(seconds: 5));
+        final reply = await replyCompleter.future.timeout(
+          const Duration(seconds: 5),
+        );
+        expect(received.single, contains('heartbeat'));
+        expect(reply, contains('phx_reply'));
+
+        await sub.cancel();
+        await socket.close();
       },
     );
   });
