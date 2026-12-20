@@ -334,3 +334,38 @@ def test_evaluation_metrics():
 
     eer, _ = compute_eer([0.8, 0.9, 0.85], [0.1, 0.2, 0.15])
     assert eer == 0.0
+
+
+def test_cors_allows_vercel_and_localhost_origins():
+    s = Settings()
+    repo = MemoryRepo()
+    vad = Vad(s.models_dir / s.vad_model)
+    pipe = Pipeline(
+        s,
+        repo,
+        vad,
+        SttRouter([_OkStt()]),
+        Translator(LlmRouter([_OkLlm()]), GlossaryIndex([])),
+        None,
+    )
+    app = create_app(Services(s, repo, pipe, lambda _: None))
+    with TestClient(app) as c:
+        for origin in ("https://vetrans.vercel.app", "http://127.0.0.1:8765"):
+            pre = c.options(
+                "/v1/sessions/s1/turns",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "POST",
+                    "Access-Control-Request-Headers": "Authorization,Content-Type",
+                },
+            )
+            assert pre.status_code == 200
+            assert pre.headers.get("access-control-allow-origin") == origin
+
+            r = c.get("/healthz", headers={"Origin": origin})
+            assert r.status_code == 200
+            assert r.headers.get("access-control-allow-origin") == origin
+
+        blocked = c.get("/healthz", headers={"Origin": "https://evil.example"})
+        assert blocked.status_code == 200
+        assert blocked.headers.get("access-control-allow-origin") is None

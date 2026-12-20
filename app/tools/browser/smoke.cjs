@@ -303,9 +303,10 @@ async function fillTextBox(page, locator, value) {
     await page.getByRole('button', { name: /Cài đặt/ }).click();
     const settingsTree = await waitForAria(page, /Ngôn ngữ/);
     assert.match(settingsTree, /Giao diện/);
-    assert.doesNotMatch(settingsTree, /Kết nối|Supabase URL|Connection/);
+    assert.match(settingsTree, /Kết nối/);
+    assert.match(settingsTree, /URL máy chủ VTrans/);
     await page.screenshot({ path: path.join(images, `${stage}-settings-desktop.png`) });
-    checks.push('Settings screen omits Connection section cleanly');
+    checks.push('Settings screen displays Appearance, Language, and Server Connection settings');
 
     // Delete remaining speakers and verify historical turns keep names/alignment across reload
     await page.getByRole('button', { name: /Thiết bị/ }).click();

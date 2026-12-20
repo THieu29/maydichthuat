@@ -16,9 +16,12 @@ import 'package:vtrans_app/domain/formal_translation_formatter.dart';
 import 'package:vtrans_app/domain/models/app_config.dart';
 import 'package:vtrans_app/domain/models/models.dart';
 import 'package:vtrans_app/domain/wav_codec.dart';
+import 'package:vtrans_app/l10n/app_localizations.dart';
+import 'package:vtrans_app/ui/core/theme/app_theme.dart';
 import 'package:vtrans_app/ui/core/widgets/morph_icon.dart';
 import 'package:vtrans_app/ui/core/widgets/turn_row.dart';
 import 'package:vtrans_app/ui/features/live_session/workspace_view_model.dart';
+import 'package:vtrans_app/ui/features/settings/settings_screen.dart';
 import 'package:vtrans_app/ui/features/settings/settings_view_model.dart';
 
 import 'support.dart';
@@ -123,10 +126,10 @@ void main() {
     await settle(tester);
     expect(settings.config.locale, 'en');
     expect(find.text('Language'), findsOneWidget);
-    expect(find.text('Connection'), findsNothing);
-    expect(find.text('Kết nối'), findsNothing);
-    expect(find.byKey(const Key('supabase-url')), findsNothing);
-    expect(find.byKey(const Key('save-config')), findsNothing);
+    expect(find.text('Connection'), findsOneWidget);
+    expect(find.byKey(const Key('api-url')), findsOneWidget);
+    expect(find.byKey(const Key('supabase-url')), findsOneWidget);
+    expect(find.byKey(const Key('save-config')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('theme-light')));
     await settle(tester);
     await tester.tap(find.text('Dark').last);
@@ -915,7 +918,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('nav-3')));
       await settle(tester);
-      expect(find.text('Kết nối'), findsNothing);
+      expect(find.text('Kết nối'), findsOneWidget);
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
@@ -1719,6 +1722,69 @@ void main() {
       await settle(tester);
       expect(swipeFinder, findsNothing);
       expect(find.text('Tạo hội thoại'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'settings connection card checks FastAPI /healthz and saves VTrans server URL',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final client = MockClient((request) async {
+        expect(request.url.toString(), 'http://127.0.0.1:8000/healthz');
+        return http.Response(
+          jsonEncode({
+            'ok': true,
+            'vad': 'silero',
+            'speaker_model': 'eres2net',
+            'stt': ['whisper-large-v3', 'gemini-2.5-flash'],
+            'llm': ['llama-3.3-70b-versatile', 'gemini-2.5-flash'],
+            'eval_mode': false,
+          }),
+          200,
+        );
+      });
+      final store = MemoryConfigStore()..value = AppConfig.environment();
+      final settings = SettingsViewModel(store);
+      await settings.load();
+      addTearDown(settings.dispose);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('vi'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: appTheme(Brightness.light),
+          home: Scaffold(
+            body: SettingsScreen(model: settings, httpClient: client),
+          ),
+        ),
+      );
+      await settle(tester);
+
+      await tester.ensureVisible(find.byKey(const Key('api-url')));
+      await settle(tester);
+      await tester.enterText(
+        find.byKey(const Key('api-url')),
+        'http://127.0.0.1:8000/',
+      );
+      await tester.ensureVisible(find.byKey(const Key('settings-check-health')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('settings-check-health')));
+      await settle(tester);
+
+      expect(find.byKey(const Key('health-status-text')), findsOneWidget);
+      expect(find.textContaining('Máy chủ phản hồi'), findsOneWidget);
+      expect(find.textContaining('whisper-large-v3'), findsOneWidget);
+
+      await tester.ensureVisible(find.byKey(const Key('save-config')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('save-config')));
+      await settle(tester);
+
+      expect(settings.config.apiUrl, 'http://127.0.0.1:8000');
       expect(tester.takeException(), isNull);
     },
   );

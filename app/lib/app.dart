@@ -96,7 +96,10 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
             ),
           ),
           _branch('/search', SearchScreen(model: widget.workspace)),
-          _branch('/settings', SettingsScreen(model: widget.settings)),
+          _branch(
+            '/settings',
+            SettingsScreen(model: widget.settings, auth: widget.auth),
+          ),
         ],
       ),
     ],

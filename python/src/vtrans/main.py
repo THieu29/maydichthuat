@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile, status
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from .audio.wav import AudioError
@@ -54,6 +55,16 @@ def create_app(services: Services | None = None) -> FastAPI:
         await app.state.services.pipeline.drain()
 
     app = FastAPI(title="vtrans", version="0.1.0", lifespan=lifespan)
+    cors_cfg = services.settings if services is not None else get_settings()
+    allow_origins = [o.strip() for o in cors_cfg.cors_origins.split(",") if o.strip()]
+    allow_origin_regex = cors_cfg.cors_origin_regex.strip() or None
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=allow_origins,
+        allow_origin_regex=allow_origin_regex,
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "Accept", "X-Device-Token"],
+    )
 
     def svc(request: Request) -> Services:
         return request.app.state.services

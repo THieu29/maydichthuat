@@ -67,6 +67,7 @@ final class AppSessionCoordinator implements AuthRepository {
 
   SupabaseGateway? _gateway;
   LiveWorkspaceRepository? _liveRepository;
+  String _activeApiUrl = '';
 
   @override
   String? get userId => _gateway?.userId;
@@ -77,6 +78,12 @@ final class AppSessionCoordinator implements AuthRepository {
   void _onSettingsChanged() {
     if (settings.config.demo && workspace.repository != demoRepository) {
       unawaited(_switchToDemo());
+    } else if (!settings.config.demo) {
+      if (_gateway != null && settings.config.apiUrl != _activeApiUrl) {
+        unawaited(_activateGateway(_gateway!, settings.config));
+      } else if (_gateway == null) {
+        unawaited(restoreSessionIfAvailable());
+      }
     }
   }
 
@@ -85,6 +92,7 @@ final class AppSessionCoordinator implements AuthRepository {
     final oldGateway = _gateway;
     _liveRepository = null;
     _gateway = null;
+    _activeApiUrl = '';
     try {
       await authStore?.clear();
     } on Object {
@@ -168,6 +176,7 @@ final class AppSessionCoordinator implements AuthRepository {
     final prevGateway = _gateway;
     _gateway = nextGateway;
     _liveRepository = nextLive;
+    _activeApiUrl = cfg.apiUrl;
     if (cfg.demo) {
       await settings.save(cfg.copyWith(demo: false));
     }

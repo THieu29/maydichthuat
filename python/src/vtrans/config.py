@@ -55,6 +55,14 @@ class Settings(BaseSettings):
     # Cache (eval)
     cache_dir: Path = ROOT / ".cache"
 
+    # CORS (browser clients such as Vercel / localhost)
+    cors_origins: str = ""
+    cors_origin_regex: str = (
+        r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"
+        r"|^https://[a-z0-9-]+\.vercel\.app$"
+        r"|^https://[a-z0-9-]+\.workers\.dev$"
+    )
+
 
 @lru_cache
 def get_settings() -> Settings:
