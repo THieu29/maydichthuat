@@ -1,0 +1,89 @@
+(footprint "USB_C_Breakout_4P"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "4-pin USB-C Breakout Module (VBUS, D-, D+, GND)")
+  (tags "USB-C breakout 4-pin module")
+
+  (property "Reference" "REF**" (at 5 -6.8 0)
+    (layer "F.SilkS")
+    (uuid "9cd115ef-dd8a-471a-bba9-c1b3b2106927")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "USB_C_Breakout_4P" (at 5 6.8 0)
+    (layer "F.Fab")
+    (uuid "69635925-7df4-4910-95d4-8c6199eb4e2e")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "bce5b620-88c6-4185-b485-0f23bbea1fbb")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.8 -5.8)
+    (end 12.8 5.8)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "6f474b60-4e87-4015-8431-c482f1a5b4a9")
+  )
+
+  (fp_rect
+    (start -1.5 -5.5)
+    (end 11.5 5.5)
+    (stroke (width 0.12) (type default))
+    (fill none)
+    (layer "F.SilkS")
+    (uuid "29443b8c-cc84-4746-8c2d-eba6d9d225cd")
+  )
+
+  (fp_rect
+    (start -1.5 -5.5)
+    (end 11.5 5.5)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "05295549-b8d6-49bc-9a05-90d08a0a98f7")
+  )
+
+  (pad "1" thru_hole rect
+    (at 0 -3.81)
+    (size 1.7 1.7)
+    (drill 0.95)
+    (layers "*.Cu" "*.Mask")
+    (uuid "19ea8818-25de-41fd-9200-6e7ca99cae0f")
+  )
+
+  (pad "2" thru_hole circle
+    (at 0 -1.27)
+    (size 1.7 1.7)
+    (drill 0.95)
+    (layers "*.Cu" "*.Mask")
+    (uuid "ad3072e2-2eee-4eb5-be7c-ffa3b94a3799")
+  )
+
+  (pad "3" thru_hole circle
+    (at 0 1.27)
+    (size 1.7 1.7)
+    (drill 0.95)
+    (layers "*.Cu" "*.Mask")
+    (uuid "cb6e4ba8-1f9e-491a-93ae-1cec6f594560")
+  )
+
+  (pad "4" thru_hole circle
+    (at 0 3.81)
+    (size 1.7 1.7)
+    (drill 0.95)
+    (layers "*.Cu" "*.Mask")
+    (uuid "ca8a4b79-b227-4655-90e8-ecfb2f372d10")
+  )
+
+	(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/usbc_breakout_4p.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)

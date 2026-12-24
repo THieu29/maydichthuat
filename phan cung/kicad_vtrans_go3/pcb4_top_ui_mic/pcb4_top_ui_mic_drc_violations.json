@@ -1,0 +1,164 @@
+{
+  "board": "D:\\hieu\\phan cung\\kicad_vtrans_go3\\pcb4_top_ui_mic\\pcb4_top_ui_mic.kicad_pcb",
+  "timestamp": "2026-12-22T22:29:40",
+  "total_violations": 5,
+  "violation_counts": {
+    "pth_inside_courtyard": 2,
+    "silk_over_copper": 3
+  },
+  "severity_counts": {
+    "error": 2,
+    "warning": 3,
+    "info": 0
+  },
+  "category_counts": {
+    "violations": 5
+  },
+  "violations": [
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 55.92,
+        "y": 72.46,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/I2S_MIC_BCLK] of MOD_MIC",
+          "uuid": "628e9fef-4be0-4ab1-adb6-45949bae9c18",
+          "pos": {
+            "x": 55.92,
+            "y": 72.46
+          }
+        },
+        {
+          "description": "Footprint J_T1",
+          "uuid": "0e8bbf9b-766d-4f54-8f62-0ee7283a3666",
+          "pos": {
+            "x": 69.75,
+            "y": 63.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 66.08,
+        "y": 72.46,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 6 [/I2S_MIC_DIN] of MOD_MIC",
+          "uuid": "1dbe17fa-39cc-4539-9305-9a8af50d7ac5",
+          "pos": {
+            "x": 66.08,
+            "y": 72.46
+          }
+        },
+        {
+          "description": "Footprint J_T1",
+          "uuid": "0e8bbf9b-766d-4f54-8f62-0ee7283a3666",
+          "pos": {
+            "x": 69.75,
+            "y": 63.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 61.0,
+        "y": 59.45,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of J_T1",
+          "uuid": "2d7083a8-597e-4bd9-8e74-3d8cfdb2fe4c",
+          "pos": {
+            "x": 61.0,
+            "y": 59.45
+          }
+        },
+        {
+          "description": "PTH pad 2 [/RGB_DIN] of MOD_RGB",
+          "uuid": "7f8e1c70-122c-4e3f-a011-e81294317687",
+          "pos": {
+            "x": 61.0,
+            "y": 59.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 61.0,
+        "y": 72.31,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_T1 on B.Silkscreen",
+          "uuid": "d455f34c-256a-4ed2-9f25-bc9c5ccfbaeb",
+          "pos": {
+            "x": 61.0,
+            "y": 72.31
+          }
+        },
+        {
+          "description": "PTH pad 1 [/I2S_MIC_BCLK] of MOD_MIC",
+          "uuid": "628e9fef-4be0-4ab1-adb6-45949bae9c18",
+          "pos": {
+            "x": 55.92,
+            "y": 72.46
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 61.0,
+        "y": 72.31,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_T1 on B.Silkscreen",
+          "uuid": "da2bcb04-9a1a-4bb1-a94c-7e46fcca0bdc",
+          "pos": {
+            "x": 61.0,
+            "y": 72.31
+          }
+        },
+        {
+          "description": "PTH pad 6 [/I2S_MIC_DIN] of MOD_MIC",
+          "uuid": "1dbe17fa-39cc-4539-9305-9a8af50d7ac5",
+          "pos": {
+            "x": 66.08,
+            "y": 72.46
+          }
+        }
+      ]
+    }
+  ]
+}

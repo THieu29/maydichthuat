@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "VTrans_Modules")(type "KiCad")(uri "D:/hieu/phan cung/kicad_vtrans_go3/lib/footprints/VTrans_Modules.pretty")(options "")(descr ""))
+)

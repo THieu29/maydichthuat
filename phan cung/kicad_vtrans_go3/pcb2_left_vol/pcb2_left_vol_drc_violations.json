@@ -1,0 +1,398 @@
+{
+  "board": "D:\\hieu\\phan cung\\kicad_vtrans_go3\\pcb2_left_vol\\pcb2_left_vol.kicad_pcb",
+  "timestamp": "2026-12-22T22:48:23",
+  "total_violations": 13,
+  "violation_counts": {
+    "pth_inside_courtyard": 2,
+    "starved_thermal": 1,
+    "silk_edge_clearance": 4,
+    "silk_over_copper": 6
+  },
+  "severity_counts": {
+    "error": 3,
+    "warning": 10,
+    "info": 0
+  },
+  "category_counts": {
+    "violations": 13
+  },
+  "violations": [
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 52.75,
+        "y": 51.75,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/BTN_VOL_UP] of SW_VOL_UP",
+          "uuid": "55d35b84-a9ca-4baf-8e02-19cfec3ac640",
+          "pos": {
+            "x": 52.75,
+            "y": 51.75
+          }
+        },
+        {
+          "description": "Footprint J_L1",
+          "uuid": "d11417b3-ee67-429c-8c94-2d0ec472dd67",
+          "pos": {
+            "x": 55.0,
+            "y": 49.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 59.25,
+        "y": 51.75,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/BTN_VOL_UP] of SW_VOL_UP",
+          "uuid": "344762fd-1590-4feb-a40e-0a753e980929",
+          "pos": {
+            "x": 59.25,
+            "y": 51.75
+          }
+        },
+        {
+          "description": "Footprint J_L1",
+          "uuid": "d11417b3-ee67-429c-8c94-2d0ec472dd67",
+          "pos": {
+            "x": 55.0,
+            "y": 49.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "starved_thermal",
+      "severity": "error",
+      "category": "violations",
+      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+      "location": {
+        "x": 49.95,
+        "y": 49.95,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Zone [/GND] on B.Cu, priority 0",
+          "uuid": "dea41cb5-b57d-453e-aa6a-35cfd43f1301",
+          "pos": {
+            "x": 49.95,
+            "y": 49.95
+          }
+        },
+        {
+          "description": "PTH pad 3 [/GND] of J_L1",
+          "uuid": "dcc55934-1c46-4ae5-89fc-1194ce6b52b2",
+          "pos": {
+            "x": 60.0,
+            "y": 49.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 50.0,
+        "y": 47.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "9e583541-c1c8-44db-a9ae-3934d26b1f4c",
+          "pos": {
+            "x": 50.0,
+            "y": 47.5
+          }
+        },
+        {
+          "description": "Segment of J_L1 on B.Silkscreen",
+          "uuid": "7a633ff7-b1a6-4122-9657-ee29ec56e1e0",
+          "pos": {
+            "x": 52.44,
+            "y": 39.69
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 50.0,
+        "y": 47.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "9e583541-c1c8-44db-a9ae-3934d26b1f4c",
+          "pos": {
+            "x": 50.0,
+            "y": 47.5
+          }
+        },
+        {
+          "description": "Segment of J_L1 on B.Silkscreen",
+          "uuid": "d4307917-5369-4a06-a768-87baa21293f1",
+          "pos": {
+            "x": 53.86,
+            "y": 51.41
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 50.0,
+        "y": 47.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "9e583541-c1c8-44db-a9ae-3934d26b1f4c",
+          "pos": {
+            "x": 50.0,
+            "y": 47.5
+          }
+        },
+        {
+          "description": "Segment of J_L1 on B.Silkscreen",
+          "uuid": "e5bb57cb-5e7a-458f-b478-898043b8f3ca",
+          "pos": {
+            "x": 61.14,
+            "y": 51.41
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 50.0,
+        "y": 47.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "9e583541-c1c8-44db-a9ae-3934d26b1f4c",
+          "pos": {
+            "x": 50.0,
+            "y": 47.5
+          }
+        },
+        {
+          "description": "Segment of J_L1 on B.Silkscreen",
+          "uuid": "17b2ea4f-4f21-46df-9467-3b9b532462fd",
+          "pos": {
+            "x": 62.56,
+            "y": 39.69
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 56.0,
+        "y": 49.75,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of SW_VOL_UP",
+          "uuid": "20c566c7-c984-429e-9c0a-e1549a85c9a4",
+          "pos": {
+            "x": 56.0,
+            "y": 49.75
+          }
+        },
+        {
+          "description": "PTH pad 1 [/BTN_VOL_UP] of J_L1",
+          "uuid": "104969d1-a487-4541-bbcc-ece89f4bfd74",
+          "pos": {
+            "x": 55.0,
+            "y": 49.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 56.0,
+        "y": 49.75,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of SW_VOL_UP",
+          "uuid": "20c566c7-c984-429e-9c0a-e1549a85c9a4",
+          "pos": {
+            "x": 56.0,
+            "y": 49.75
+          }
+        },
+        {
+          "description": "PTH pad 2 [/BTN_VOL_DN] of J_L1",
+          "uuid": "88f2d94f-0b30-41d8-99ce-6eafb385d06c",
+          "pos": {
+            "x": 57.5,
+            "y": 49.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 56.0,
+        "y": 49.75,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of SW_VOL_UP",
+          "uuid": "20c566c7-c984-429e-9c0a-e1549a85c9a4",
+          "pos": {
+            "x": 56.0,
+            "y": 49.75
+          }
+        },
+        {
+          "description": "PTH pad 3 [/GND] of J_L1",
+          "uuid": "dcc55934-1c46-4ae5-89fc-1194ce6b52b2",
+          "pos": {
+            "x": 60.0,
+            "y": 49.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 57.5,
+        "y": 52.55,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of J_L1",
+          "uuid": "88f19871-b2bc-4ab0-974b-d2cc4df39a51",
+          "pos": {
+            "x": 57.5,
+            "y": 52.55
+          }
+        },
+        {
+          "description": "PTH pad 1 [/BTN_VOL_UP] of SW_VOL_UP",
+          "uuid": "344762fd-1590-4feb-a40e-0a753e980929",
+          "pos": {
+            "x": 59.25,
+            "y": 51.75
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 52.44,
+        "y": 51.41,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_L1 on B.Silkscreen",
+          "uuid": "3baf3ea5-f976-483b-b81c-e3cab0459161",
+          "pos": {
+            "x": 52.44,
+            "y": 51.41
+          }
+        },
+        {
+          "description": "PTH pad 1 [/BTN_VOL_UP] of SW_VOL_UP",
+          "uuid": "55d35b84-a9ca-4baf-8e02-19cfec3ac640",
+          "pos": {
+            "x": 52.75,
+            "y": 51.75
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 52.44,
+        "y": 39.69,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_L1 on B.Silkscreen",
+          "uuid": "7a633ff7-b1a6-4122-9657-ee29ec56e1e0",
+          "pos": {
+            "x": 52.44,
+            "y": 39.69
+          }
+        },
+        {
+          "description": "PTH pad 1 [/BTN_VOL_UP] of SW_VOL_UP",
+          "uuid": "55d35b84-a9ca-4baf-8e02-19cfec3ac640",
+          "pos": {
+            "x": 52.75,
+            "y": 51.75
+          }
+        }
+      ]
+    }
+  ]
+}

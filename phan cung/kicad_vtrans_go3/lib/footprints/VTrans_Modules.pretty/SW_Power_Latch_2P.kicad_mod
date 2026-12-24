@@ -1,0 +1,73 @@
+(footprint "SW_Power_Latch_2P"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "2-pin Self-Locking Latching Power Push Switch (7x7mm)")
+  (tags "latching power switch 2-pin")
+
+  (property "Reference" "REF**" (at 0 -4.8 0)
+    (layer "F.SilkS")
+    (uuid "c482d4c1-9c28-4f7e-a2ca-01f14040a9bc")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "SW_Power_Latch_2P" (at 0 4.8 0)
+    (layer "F.Fab")
+    (uuid "4ad36a1e-4aa7-436c-9d25-3186a0119876")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "2adec554-86f8-4263-a58e-09dd7a0c165f")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -3.8 -3.8)
+    (end 3.8 3.8)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "9130c176-e1c8-44bf-9313-589cc094fc10")
+  )
+
+  (fp_rect
+    (start -3.5 -3.5)
+    (end 3.5 3.5)
+    (stroke (width 0.12) (type default))
+    (fill none)
+    (layer "F.SilkS")
+    (uuid "d123a84d-00d0-4280-a70e-6aba43300f92")
+  )
+
+  (fp_rect
+    (start -3.5 -3.5)
+    (end 3.5 3.5)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "5fffd9bf-2f19-4c3a-ae96-e958374f8d3c")
+  )
+
+  (pad "1" thru_hole rect
+    (at -2.5 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "d4a3ff69-c591-42f4-8d88-3d691c1bbb95")
+  )
+
+  (pad "2" thru_hole circle
+    (at 2.5 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "00b06863-b14b-4009-bf71-35cf16b056b2")
+  )
+
+	(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/sw_latch_2p.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)

@@ -45,3 +45,13 @@ python/wheels/
 Thumbs.db
 *.log
 *.swp
+
+# Firmware & Hardware (phan cung/)
+phan cung/**/secrets.h
+phan cung/**/build/
+phan cung/**/.history/
+phan cung/**/.mcp-backups/
+phan cung/**/*.lck
+phan cung/**/~$*
+# >50 MB exported STEP derivative; regenerate from vtrans_go3_testfit.SLDASM
+phan cung/cad_vtrans_go3/vtrans_go3_testfit.STEP

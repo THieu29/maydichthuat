@@ -1,0 +1,716 @@
+{
+  "board": "D:\\hieu\\phan cung\\kicad_vtrans_go3\\pcb3_right_pwr_usb\\pcb3_right_pwr_usb.kicad_pcb",
+  "timestamp": "2026-12-22T22:29:12",
+  "total_violations": 24,
+  "violation_counts": {
+    "pth_inside_courtyard": 6,
+    "silk_edge_clearance": 9,
+    "silk_over_copper": 9
+  },
+  "severity_counts": {
+    "error": 6,
+    "warning": 18,
+    "info": 0
+  },
+  "category_counts": {
+    "violations": 24
+  },
+  "violations": [
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 58.0,
+        "y": 54.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 4 [/GND] of J_R1",
+          "uuid": "003495dc-b2c1-436a-ac6b-c196bad73542",
+          "pos": {
+            "x": 58.0,
+            "y": 54.0
+          }
+        },
+        {
+          "description": "Footprint SW_PWR",
+          "uuid": "26f8806e-54a4-4280-854d-a18764fcfb70",
+          "pos": {
+            "x": 55.5,
+            "y": 54.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 55.5,
+        "y": 56.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/VBUS_IN] of SW_PWR",
+          "uuid": "271d7e41-a5ba-4597-8418-c510a9398f47",
+          "pos": {
+            "x": 55.5,
+            "y": 56.5
+          }
+        },
+        {
+          "description": "Footprint J_R1",
+          "uuid": "f3e0f363-3d23-4340-b4f3-925e10bdbe7a",
+          "pos": {
+            "x": 65.5,
+            "y": 54.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 55.5,
+        "y": 51.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/+5V_SYS] of SW_PWR",
+          "uuid": "9f5ab054-51cd-4da3-b1c5-46bbbdbd0573",
+          "pos": {
+            "x": 55.5,
+            "y": 51.5
+          }
+        },
+        {
+          "description": "Footprint J_R1",
+          "uuid": "f3e0f363-3d23-4340-b4f3-925e10bdbe7a",
+          "pos": {
+            "x": 65.5,
+            "y": 54.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 65.5,
+        "y": 54.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/VBUS_IN] of J_R1",
+          "uuid": "197c333d-c151-45b5-bdf2-f55963d4c804",
+          "pos": {
+            "x": 65.5,
+            "y": 54.0
+          }
+        },
+        {
+          "description": "Footprint SW_WIFI",
+          "uuid": "9d858e0b-c39d-404f-b89d-50cec9234aa3",
+          "pos": {
+            "x": 67.25,
+            "y": 51.75
+          }
+        }
+      ]
+    },
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 67.25,
+        "y": 51.75,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/BTN_WIFI] of SW_WIFI",
+          "uuid": "f7f94b3e-caa0-4949-bfdf-79dc605ed492",
+          "pos": {
+            "x": 67.25,
+            "y": 51.75
+          }
+        },
+        {
+          "description": "Footprint J_R1",
+          "uuid": "f3e0f363-3d23-4340-b4f3-925e10bdbe7a",
+          "pos": {
+            "x": 65.5,
+            "y": 54.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "pth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "PTH inside courtyard",
+      "location": {
+        "x": 67.25,
+        "y": 56.25,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of SW_WIFI",
+          "uuid": "baf96398-9927-41c2-ad04-f710ddb86cfb",
+          "pos": {
+            "x": 67.25,
+            "y": 56.25
+          }
+        },
+        {
+          "description": "Footprint J_R1",
+          "uuid": "f3e0f363-3d23-4340-b4f3-925e10bdbe7a",
+          "pos": {
+            "x": 65.5,
+            "y": 54.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 52.5,
+        "y": 58.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "8bf8c4f3-97b3-4c64-b83c-68cd8b5ab983",
+          "pos": {
+            "x": 52.5,
+            "y": 58.0
+          }
+        },
+        {
+          "description": "Rectangle of SW_PWR on F.Silkscreen",
+          "uuid": "c3033905-6670-402e-9766-d919864b0155",
+          "pos": {
+            "x": 52.0,
+            "y": 57.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 52.5,
+        "y": 50.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "ded53d00-6706-4c45-83c9-c4a04dfa4180",
+          "pos": {
+            "x": 52.5,
+            "y": 50.0
+          }
+        },
+        {
+          "description": "Reference field of SW_WIFI",
+          "uuid": "df803c1d-444f-4ded-8dac-52160b0af984",
+          "pos": {
+            "x": 70.5,
+            "y": 49.75
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 52.5,
+        "y": 50.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "ded53d00-6706-4c45-83c9-c4a04dfa4180",
+          "pos": {
+            "x": 52.5,
+            "y": 50.0
+          }
+        },
+        {
+          "description": "Reference field of J_R1",
+          "uuid": "dc848d6c-af4c-4e06-94e6-6daad4a3cd23",
+          "pos": {
+            "x": 61.75,
+            "y": 50.45
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 76.0,
+        "y": 58.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "a87c831e-c19b-4a8d-8c39-45aeda65d510",
+          "pos": {
+            "x": 76.0,
+            "y": 58.0
+          }
+        },
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "3d67ccfd-9c80-40d7-8c72-2c6df4c1af1c",
+          "pos": {
+            "x": 55.44,
+            "y": 63.31
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 76.0,
+        "y": 58.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "a87c831e-c19b-4a8d-8c39-45aeda65d510",
+          "pos": {
+            "x": 76.0,
+            "y": 58.0
+          }
+        },
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "90bbc409-e938-495c-b503-3e5543eeb30a",
+          "pos": {
+            "x": 68.06,
+            "y": 63.31
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 76.0,
+        "y": 58.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "a87c831e-c19b-4a8d-8c39-45aeda65d510",
+          "pos": {
+            "x": 76.0,
+            "y": 58.0
+          }
+        },
+        {
+          "description": "Rectangle of J_R1 on B.Silkscreen",
+          "uuid": "97a90253-4f12-4e48-beac-11bb056c5de4",
+          "pos": {
+            "x": 58.25,
+            "y": 57.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 76.0,
+        "y": 58.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "a87c831e-c19b-4a8d-8c39-45aeda65d510",
+          "pos": {
+            "x": 76.0,
+            "y": 58.0
+          }
+        },
+        {
+          "description": "Rectangle of J_R1 on B.Silkscreen",
+          "uuid": "a3b89f39-2e6d-4f22-9a2b-ccef9455c383",
+          "pos": {
+            "x": 60.75,
+            "y": 57.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 76.0,
+        "y": 58.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "a87c831e-c19b-4a8d-8c39-45aeda65d510",
+          "pos": {
+            "x": 76.0,
+            "y": 58.0
+          }
+        },
+        {
+          "description": "Rectangle of J_R1 on B.Silkscreen",
+          "uuid": "27ccad9e-d866-4e4c-a67d-e849a2fe3a0d",
+          "pos": {
+            "x": 63.25,
+            "y": 57.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 76.0,
+        "y": 58.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "a87c831e-c19b-4a8d-8c39-45aeda65d510",
+          "pos": {
+            "x": 76.0,
+            "y": 58.0
+          }
+        },
+        {
+          "description": "Rectangle of J_R1 on B.Silkscreen",
+          "uuid": "ab886577-7823-431d-b471-b987e4dc9096",
+          "pos": {
+            "x": 65.75,
+            "y": 57.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 55.44,
+        "y": 51.59,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "b9761d7f-d327-4de2-9fa6-511870f8272f",
+          "pos": {
+            "x": 55.44,
+            "y": 51.59
+          }
+        },
+        {
+          "description": "PTH pad 2 [/+5V_SYS] of SW_PWR",
+          "uuid": "9f5ab054-51cd-4da3-b1c5-46bbbdbd0573",
+          "pos": {
+            "x": 55.5,
+            "y": 51.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 55.44,
+        "y": 63.31,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "3d67ccfd-9c80-40d7-8c72-2c6df4c1af1c",
+          "pos": {
+            "x": 55.44,
+            "y": 63.31
+          }
+        },
+        {
+          "description": "PTH pad 1 [/VBUS_IN] of SW_PWR",
+          "uuid": "271d7e41-a5ba-4597-8418-c510a9398f47",
+          "pos": {
+            "x": 55.5,
+            "y": 56.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 55.44,
+        "y": 63.31,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "3d67ccfd-9c80-40d7-8c72-2c6df4c1af1c",
+          "pos": {
+            "x": 55.44,
+            "y": 63.31
+          }
+        },
+        {
+          "description": "PTH pad 2 [/+5V_SYS] of SW_PWR",
+          "uuid": "9f5ab054-51cd-4da3-b1c5-46bbbdbd0573",
+          "pos": {
+            "x": 55.5,
+            "y": 51.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 66.64,
+        "y": 56.09,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "d27a3856-727a-41c5-9a44-873fd55728a2",
+          "pos": {
+            "x": 66.64,
+            "y": 56.09
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of SW_WIFI",
+          "uuid": "baf96398-9927-41c2-ad04-f710ddb86cfb",
+          "pos": {
+            "x": 67.25,
+            "y": 56.25
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 66.64,
+        "y": 51.59,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "15373842-8c87-495f-98fa-4da058a0368d",
+          "pos": {
+            "x": 66.64,
+            "y": 51.59
+          }
+        },
+        {
+          "description": "PTH pad 1 [/BTN_WIFI] of SW_WIFI",
+          "uuid": "f7f94b3e-caa0-4949-bfdf-79dc605ed492",
+          "pos": {
+            "x": 67.25,
+            "y": 51.75
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 66.64,
+        "y": 51.59,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "15373842-8c87-495f-98fa-4da058a0368d",
+          "pos": {
+            "x": 66.64,
+            "y": 51.59
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of SW_WIFI",
+          "uuid": "baf96398-9927-41c2-ad04-f710ddb86cfb",
+          "pos": {
+            "x": 67.25,
+            "y": 56.25
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 68.06,
+        "y": 51.59,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "1fb828b4-2e7d-48da-9859-3851da23dfbd",
+          "pos": {
+            "x": 68.06,
+            "y": 51.59
+          }
+        },
+        {
+          "description": "PTH pad 1 [/BTN_WIFI] of SW_WIFI",
+          "uuid": "f7f94b3e-caa0-4949-bfdf-79dc605ed492",
+          "pos": {
+            "x": 67.25,
+            "y": 51.75
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 68.06,
+        "y": 63.31,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "90bbc409-e938-495c-b503-3e5543eeb30a",
+          "pos": {
+            "x": 68.06,
+            "y": 63.31
+          }
+        },
+        {
+          "description": "PTH pad 1 [/BTN_WIFI] of SW_WIFI",
+          "uuid": "f7f94b3e-caa0-4949-bfdf-79dc605ed492",
+          "pos": {
+            "x": 67.25,
+            "y": 51.75
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 68.06,
+        "y": 63.31,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_R1 on B.Silkscreen",
+          "uuid": "90bbc409-e938-495c-b503-3e5543eeb30a",
+          "pos": {
+            "x": 68.06,
+            "y": 63.31
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of SW_WIFI",
+          "uuid": "baf96398-9927-41c2-ad04-f710ddb86cfb",
+          "pos": {
+            "x": 67.25,
+            "y": 56.25
+          }
+        }
+      ]
+    }
+  ]
+}

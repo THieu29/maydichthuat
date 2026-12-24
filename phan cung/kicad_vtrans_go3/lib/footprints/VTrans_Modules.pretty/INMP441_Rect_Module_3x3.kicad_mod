@@ -1,0 +1,105 @@
+(footprint "INMP441_Rect_Module_3x3"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Rectangular INMP441 I2S MEMS Microphone Module (3+3 symmetric pins)")
+  (tags "INMP441 I2S microphone module")
+
+  (property "Reference" "REF**" (at 0 -7.2 0)
+    (layer "F.SilkS")
+    (uuid "5125cec1-8419-46b9-ab9d-5209559de525")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "INMP441_Rect_Module_3x3" (at 0 7.2 0)
+    (layer "F.Fab")
+    (uuid "7ce4cc68-3828-41ee-82d9-6ed953b988d6")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "a9559dc0-a566-47b0-ae52-78017521158d")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -7.3 -6.3)
+    (end 7.3 6.3)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "dc1dda94-0ffa-4078-9865-bacffe8c2ab3")
+  )
+
+  (fp_rect
+    (start -7 -6)
+    (end 7 6)
+    (stroke (width 0.12) (type default))
+    (fill none)
+    (layer "F.SilkS")
+    (uuid "841eb802-35fd-4b73-9d95-d854dd37e735")
+  )
+
+  (fp_rect
+    (start -7 -6)
+    (end 7 6)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "2d4b0d8e-147f-463b-bd3b-c24213ccce24")
+  )
+
+  (pad "1" thru_hole rect
+    (at -5.08 -2.54)
+    (size 1.6 1.6)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "08a8e20b-f2b5-4580-99ae-e5b2188ac248")
+  )
+
+  (pad "2" thru_hole circle
+    (at -5.08 0)
+    (size 1.6 1.6)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "5eb4ae80-1641-4872-8eb2-62ea82c6afe5")
+  )
+
+  (pad "3" thru_hole circle
+    (at -5.08 2.54)
+    (size 1.6 1.6)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "befe749f-3451-48b0-a61a-075e05aec7df")
+  )
+
+  (pad "4" thru_hole circle
+    (at 5.08 2.54)
+    (size 1.6 1.6)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "60d309ea-777a-44a9-b57f-922ec4567ff4")
+  )
+
+  (pad "5" thru_hole circle
+    (at 5.08 0)
+    (size 1.6 1.6)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "3f58102c-8725-43d5-805f-902ea565998f")
+  )
+
+  (pad "6" thru_hole circle
+    (at 5.08 -2.54)
+    (size 1.6 1.6)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "71d11bce-24fb-4105-92b0-fb9ce1f8b963")
+  )
+
+	(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/inmp441_rect_module.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)

@@ -1,0 +1,1006 @@
+{
+  "board": "D:\\hieu\\phan cung\\kicad_vtrans_esp32s3\\vtrans_esp32s3.kicad_pcb",
+  "timestamp": "2026-12-21T23:06:19",
+  "total_violations": 34,
+  "violation_counts": {
+    "silk_edge_clearance": 1,
+    "unconnected_items": 33
+  },
+  "severity_counts": {
+    "error": 33,
+    "warning": 1,
+    "info": 0
+  },
+  "category_counts": {
+    "violations": 1,
+    "unconnected_items": 33
+  },
+  "violations": [
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 56.0,
+        "y": 68.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "72c122e0-3c0b-4396-a91a-ff9084e4787f",
+          "pos": {
+            "x": 56.0,
+            "y": 68.0
+          }
+        },
+        {
+          "description": "Reference field of SW_MEETING",
+          "uuid": "9ac47be8-6bd4-4727-b7f9-0c88811c172e",
+          "pos": {
+            "x": 19.62,
+            "y": 64.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 15.3,
+        "y": 42.06,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 15 [/BTN_MEETING] of J_ESP_L",
+          "uuid": "9882a6dd-a811-4136-955c-f75ad484f86f",
+          "pos": {
+            "x": 15.3,
+            "y": 42.06
+          }
+        },
+        {
+          "description": "PTH pad 1 [/BTN_MEETING] of SW_MEETING",
+          "uuid": "82ce8e4a-679c-4de9-a464-3f644c893114",
+          "pos": {
+            "x": 22.0,
+            "y": 64.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 13.54,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of SW_VOL_UP",
+          "uuid": "aae3f181-7183-4bec-b619-72003a31699a",
+          "pos": {
+            "x": 4.5,
+            "y": 13.54
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of SW_VOL_DN",
+          "uuid": "cfe9553d-871a-47e5-b571-1b605e066914",
+          "pos": {
+            "x": 4.5,
+            "y": 22.54
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 22.54,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of SW_VOL_DN",
+          "uuid": "cfe9553d-871a-47e5-b571-1b605e066914",
+          "pos": {
+            "x": 4.5,
+            "y": 22.54
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of J_MIC",
+          "uuid": "9f648eba-8ce7-4805-a5f5-80ad8a1a3d98",
+          "pos": {
+            "x": 4.5,
+            "y": 31.54
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 31.54,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of J_MIC",
+          "uuid": "9f648eba-8ce7-4805-a5f5-80ad8a1a3d98",
+          "pos": {
+            "x": 4.5,
+            "y": 31.54
+          }
+        },
+        {
+          "description": "PTH pad 3 [/GND] of J_MIC",
+          "uuid": "8fc8219f-740b-490b-bef1-148bbe6191e9",
+          "pos": {
+            "x": 4.5,
+            "y": 34.08
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 34.08,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 3 [/GND] of J_MIC",
+          "uuid": "8fc8219f-740b-490b-bef1-148bbe6191e9",
+          "pos": {
+            "x": 4.5,
+            "y": 34.08
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of J_SPK",
+          "uuid": "55eb840f-a0a5-4c34-b9cb-c10f09cc08a9",
+          "pos": {
+            "x": 4.5,
+            "y": 50.54
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 50.54,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of J_SPK",
+          "uuid": "55eb840f-a0a5-4c34-b9cb-c10f09cc08a9",
+          "pos": {
+            "x": 4.5,
+            "y": 50.54
+          }
+        },
+        {
+          "description": "PTH pad 4 [/GND] of J_SPK",
+          "uuid": "f0ace82d-1f65-481e-9134-5be2a9224169",
+          "pos": {
+            "x": 4.5,
+            "y": 55.62
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 55.62,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 4 [/GND] of J_SPK",
+          "uuid": "f0ace82d-1f65-481e-9134-5be2a9224169",
+          "pos": {
+            "x": 4.5,
+            "y": 55.62
+          }
+        },
+        {
+          "description": "PTH pad 22 [/GND] of J_ESP_L",
+          "uuid": "2d8e62cd-8db8-4f2c-9d70-1cb4d3842260",
+          "pos": {
+            "x": 15.3,
+            "y": 59.84
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 24.54,
+        "y": 64.8,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of SW_MEETING",
+          "uuid": "e8deb302-a194-40ae-88f2-288d9df80618",
+          "pos": {
+            "x": 24.54,
+            "y": 64.8
+          }
+        },
+        {
+          "description": "PTH pad 22 [/GND] of J_ESP_L",
+          "uuid": "2d8e62cd-8db8-4f2c-9d70-1cb4d3842260",
+          "pos": {
+            "x": 15.3,
+            "y": 59.84
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 24.54,
+        "y": 64.8,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of SW_MEETING",
+          "uuid": "e8deb302-a194-40ae-88f2-288d9df80618",
+          "pos": {
+            "x": 24.54,
+            "y": 64.8
+          }
+        },
+        {
+          "description": "PTH pad 3 [/GND] of J_RGB",
+          "uuid": "9c2295d4-7e32-42e3-b0bc-31933e477d17",
+          "pos": {
+            "x": 39.08,
+            "y": 64.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 40.7,
+        "y": 57.3,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 21 [/GND] of J_ESP_R",
+          "uuid": "b36ef3ae-1588-4e3f-996e-3fd58b4a9f8a",
+          "pos": {
+            "x": 40.7,
+            "y": 57.3
+          }
+        },
+        {
+          "description": "PTH pad 4 [/GND] of J_USB",
+          "uuid": "7a12fed3-e65c-4294-9001-fb53ccacc564",
+          "pos": {
+            "x": 51.5,
+            "y": 51.62
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 40.7,
+        "y": 59.84,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 22 [/GND] of J_ESP_R",
+          "uuid": "6cc90809-5ca8-491b-8e0c-38c93cdb3bcd",
+          "pos": {
+            "x": 40.7,
+            "y": 59.84
+          }
+        },
+        {
+          "description": "PTH pad 21 [/GND] of J_ESP_R",
+          "uuid": "b36ef3ae-1588-4e3f-996e-3fd58b4a9f8a",
+          "pos": {
+            "x": 40.7,
+            "y": 57.3
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 40.7,
+        "y": 59.84,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 22 [/GND] of J_ESP_R",
+          "uuid": "6cc90809-5ca8-491b-8e0c-38c93cdb3bcd",
+          "pos": {
+            "x": 40.7,
+            "y": 59.84
+          }
+        },
+        {
+          "description": "PTH pad 3 [/GND] of J_RGB",
+          "uuid": "9c2295d4-7e32-42e3-b0bc-31933e477d17",
+          "pos": {
+            "x": 39.08,
+            "y": 64.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 51.5,
+        "y": 28.54,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of SW_WIFI",
+          "uuid": "dcf79304-cb9c-4f9e-a328-ac25d76710ef",
+          "pos": {
+            "x": 51.5,
+            "y": 28.54
+          }
+        },
+        {
+          "description": "PTH pad 1 [/GND] of J_ESP_R",
+          "uuid": "b0425db2-d8be-43ff-9fc0-22ffb10720fc",
+          "pos": {
+            "x": 40.7,
+            "y": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 51.5,
+        "y": 51.62,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 4 [/GND] of J_USB",
+          "uuid": "7a12fed3-e65c-4294-9001-fb53ccacc564",
+          "pos": {
+            "x": 51.5,
+            "y": 51.62
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of SW_WIFI",
+          "uuid": "dcf79304-cb9c-4f9e-a328-ac25d76710ef",
+          "pos": {
+            "x": 51.5,
+            "y": 28.54
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 11.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/BTN_VOL_UP] of SW_VOL_UP",
+          "uuid": "0927d4d1-fa60-4104-ba19-caec246b2027",
+          "pos": {
+            "x": 4.5,
+            "y": 11.0
+          }
+        },
+        {
+          "description": "PTH pad 4 [/BTN_VOL_UP] of J_ESP_L",
+          "uuid": "e5824424-fa0a-48d0-ba58-b2f36317c329",
+          "pos": {
+            "x": 15.3,
+            "y": 14.12
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 29.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/+3V3] of J_MIC",
+          "uuid": "b440ff58-fb6a-46d5-afce-41451f8038e8",
+          "pos": {
+            "x": 4.5,
+            "y": 29.0
+          }
+        },
+        {
+          "description": "PTH pad 2 [/+3V3] of J_ESP_L",
+          "uuid": "182c2356-1ad2-4dd1-8431-67439cb4d45a",
+          "pos": {
+            "x": 15.3,
+            "y": 9.04
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 29.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/+3V3] of J_MIC",
+          "uuid": "b440ff58-fb6a-46d5-afce-41451f8038e8",
+          "pos": {
+            "x": 4.5,
+            "y": 29.0
+          }
+        },
+        {
+          "description": "PTH pad 3 [/+3V3] of J_SPK",
+          "uuid": "6940c240-fa73-4737-bf9b-443644867739",
+          "pos": {
+            "x": 4.5,
+            "y": 53.08
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 15.3,
+        "y": 9.04,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/+3V3] of J_ESP_L",
+          "uuid": "182c2356-1ad2-4dd1-8431-67439cb4d45a",
+          "pos": {
+            "x": 15.3,
+            "y": 9.04
+          }
+        },
+        {
+          "description": "PTH pad 1 [/+3V3] of J_ESP_L",
+          "uuid": "8b245d38-826d-48b4-a352-b31497d24786",
+          "pos": {
+            "x": 15.3,
+            "y": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 20.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/BTN_VOL_DN] of SW_VOL_DN",
+          "uuid": "3f57baef-9977-4438-98f3-44db929b9cdf",
+          "pos": {
+            "x": 4.5,
+            "y": 20.0
+          }
+        },
+        {
+          "description": "PTH pad 5 [/BTN_VOL_DN] of J_ESP_L",
+          "uuid": "b2d786cf-974f-477d-8a8e-e77c64555b8f",
+          "pos": {
+            "x": 15.3,
+            "y": 16.66
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 15.3,
+        "y": 19.2,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 6 [/BTN_WIFI] of J_ESP_L",
+          "uuid": "da49f40b-5145-409b-8f54-782472230e48",
+          "pos": {
+            "x": 15.3,
+            "y": 19.2
+          }
+        },
+        {
+          "description": "PTH pad 1 [/BTN_WIFI] of SW_WIFI",
+          "uuid": "088527e9-7947-4124-923d-01cee6951077",
+          "pos": {
+            "x": 51.5,
+            "y": 26.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 58.16,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 5 [/SPK_DOUT] of J_SPK",
+          "uuid": "bd9345c2-aeb1-4a76-bb4f-9513803184c2",
+          "pos": {
+            "x": 4.5,
+            "y": 58.16
+          }
+        },
+        {
+          "description": "PTH pad 7 [/SPK_DOUT] of J_ESP_L",
+          "uuid": "aa0d0fed-056f-4584-b16a-4729fd29caed",
+          "pos": {
+            "x": 15.3,
+            "y": 21.74
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 39.16,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 5 [/MIC_BCLK] of J_MIC",
+          "uuid": "ca0e497e-0547-4dd1-a2c2-60f56bd1d14f",
+          "pos": {
+            "x": 4.5,
+            "y": 39.16
+          }
+        },
+        {
+          "description": "PTH pad 8 [/MIC_BCLK] of J_ESP_L",
+          "uuid": "69342393-d817-4ee6-b61b-3d480637dc71",
+          "pos": {
+            "x": 15.3,
+            "y": 24.28
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 36.62,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 4 [/MIC_WS] of J_MIC",
+          "uuid": "57c9e5a5-32b8-4baf-83d0-c1a4bfb6dd09",
+          "pos": {
+            "x": 4.5,
+            "y": 36.62
+          }
+        },
+        {
+          "description": "PTH pad 9 [/MIC_WS] of J_ESP_L",
+          "uuid": "3f5b70bd-3fb3-4233-97e0-0e334bbcbeef",
+          "pos": {
+            "x": 15.3,
+            "y": 26.82
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 41.7,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 6 [/MIC_DIN] of J_MIC",
+          "uuid": "711a9188-50e3-4b4e-a48e-7df34daba512",
+          "pos": {
+            "x": 4.5,
+            "y": 41.7
+          }
+        },
+        {
+          "description": "PTH pad 10 [/MIC_DIN] of J_ESP_L",
+          "uuid": "c6749838-31bd-4ad0-b5ec-9ec79fd8e0e3",
+          "pos": {
+            "x": 15.3,
+            "y": 29.36
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 60.7,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 6 [/SPK_BCLK] of J_SPK",
+          "uuid": "3f9a49fe-e46e-419d-84bb-780971494820",
+          "pos": {
+            "x": 4.5,
+            "y": 60.7
+          }
+        },
+        {
+          "description": "PTH pad 11 [/SPK_BCLK] of J_ESP_L",
+          "uuid": "bdf3d61e-049d-4682-a428-555aea7e8aad",
+          "pos": {
+            "x": 15.3,
+            "y": 31.9
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 63.24,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 7 [/SPK_WS] of J_SPK",
+          "uuid": "ae7b4aba-18f7-42bb-bde3-8a23cbed20b6",
+          "pos": {
+            "x": 4.5,
+            "y": 63.24
+          }
+        },
+        {
+          "description": "PTH pad 12 [/SPK_WS] of J_ESP_L",
+          "uuid": "4038ea91-7044-4d6b-a1e2-da9bbc1d3942",
+          "pos": {
+            "x": 15.3,
+            "y": 34.44
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 4.5,
+        "y": 48.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/+5V] of J_SPK",
+          "uuid": "5bfe2422-97e6-4201-835d-c286bbee0f02",
+          "pos": {
+            "x": 4.5,
+            "y": 48.0
+          }
+        },
+        {
+          "description": "PTH pad 21 [/+5V] of J_ESP_L",
+          "uuid": "a23e5af7-cab8-4588-b773-65983c4c90dd",
+          "pos": {
+            "x": 15.3,
+            "y": 57.3
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 15.3,
+        "y": 57.3,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 21 [/+5V] of J_ESP_L",
+          "uuid": "a23e5af7-cab8-4588-b773-65983c4c90dd",
+          "pos": {
+            "x": 15.3,
+            "y": 57.3
+          }
+        },
+        {
+          "description": "PTH pad 1 [/+5V] of J_RGB",
+          "uuid": "b2291989-6d9c-46fc-9226-9d924ab7e53e",
+          "pos": {
+            "x": 34.0,
+            "y": 64.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 34.0,
+        "y": 64.8,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/+5V] of J_RGB",
+          "uuid": "b2291989-6d9c-46fc-9226-9d924ab7e53e",
+          "pos": {
+            "x": 34.0,
+            "y": 64.8
+          }
+        },
+        {
+          "description": "PTH pad 2 [/+5V] of SW1",
+          "uuid": "6adb7994-698f-4295-8d14-f60f1aad7146",
+          "pos": {
+            "x": 51.5,
+            "y": 16.54
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 51.5,
+        "y": 14.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/VBUS_RAW] of SW1",
+          "uuid": "c93082cc-c303-41b3-8df5-b23f5a8526b9",
+          "pos": {
+            "x": 51.5,
+            "y": 14.0
+          }
+        },
+        {
+          "description": "PTH pad 1 [/VBUS_RAW] of J_USB",
+          "uuid": "334afa35-63ef-4679-9a09-d1920c50af70",
+          "pos": {
+            "x": 51.5,
+            "y": 44.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 40.7,
+        "y": 54.76,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 20 [/USB_DM] of J_ESP_R",
+          "uuid": "7256cc58-3bf1-41a0-b224-bac2bf36c8b3",
+          "pos": {
+            "x": 40.7,
+            "y": 54.76
+          }
+        },
+        {
+          "description": "PTH pad 2 [/USB_DM] of J_USB",
+          "uuid": "5d83a574-4930-49fe-80fe-b54bdbd49f75",
+          "pos": {
+            "x": 51.5,
+            "y": 46.54
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 40.7,
+        "y": 52.22,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 19 [/USB_DP] of J_ESP_R",
+          "uuid": "ee83dd3d-c68e-4b5e-92e3-52d3e1a63fd4",
+          "pos": {
+            "x": 40.7,
+            "y": 52.22
+          }
+        },
+        {
+          "description": "PTH pad 3 [/USB_DP] of J_USB",
+          "uuid": "2e7b143b-9526-47f6-a0b2-e17102da8758",
+          "pos": {
+            "x": 51.5,
+            "y": 49.08
+          }
+        }
+      ]
+    },
+    {
+      "type": "unconnected_items",
+      "severity": "error",
+      "category": "unconnected_items",
+      "message": "Missing connection between items",
+      "location": {
+        "x": 36.54,
+        "y": 64.8,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/RGB_LED_DIN] of J_RGB",
+          "uuid": "c375c048-354e-42e0-b7b1-e1d548cd01ad",
+          "pos": {
+            "x": 36.54,
+            "y": 64.8
+          }
+        },
+        {
+          "description": "PTH pad 16 [/RGB_LED_DIN] of J_ESP_R",
+          "uuid": "f61bb8c7-6b04-4c91-8d3f-b11918ad9685",
+          "pos": {
+            "x": 40.7,
+            "y": 44.6
+          }
+        }
+      ]
+    }
+  ]
+}

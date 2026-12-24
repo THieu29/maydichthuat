@@ -1,0 +1,1211 @@
+{
+  "board": "D:\\hieu\\phan cung\\kicad_vtrans_go3\\pcb1_main_carrier\\pcb1_main_carrier.kicad_pcb",
+  "timestamp": "2026-12-22T22:40:22",
+  "total_violations": 42,
+  "violation_counts": {
+    "clearance": 11,
+    "npth_inside_courtyard": 1,
+    "copper_edge_clearance": 7,
+    "starved_thermal": 1,
+    "silk_edge_clearance": 8,
+    "lib_footprint_issues": 4,
+    "silk_overlap": 5,
+    "silk_over_copper": 5
+  },
+  "severity_counts": {
+    "error": 20,
+    "warning": 22,
+    "info": 0
+  },
+  "category_counts": {
+    "violations": 42
+  },
+  "violations": [
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.0700 mm)",
+      "location": {
+        "x": 105.94,
+        "y": 89.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Track [/+3V3] on B.Cu, length 18.3000 mm",
+          "uuid": "64d1dc5d-1c00-4328-8416-6ca8ffc645d9",
+          "pos": {
+            "x": 105.94,
+            "y": 89.5
+          }
+        },
+        {
+          "description": "PTH pad 29 [/RGB_DIN] of U1",
+          "uuid": "c6a9d10f-b79b-4266-846f-5fd0dafaab64",
+          "pos": {
+            "x": 107.21,
+            "y": 82.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.1450 mm)",
+      "location": {
+        "x": 91.97,
+        "y": 82.8,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 35 [unconnected-(U1-GPIO38-Pad35)] of U1",
+          "uuid": "659b6f9a-978f-4e6d-8eb0-a31545309da9",
+          "pos": {
+            "x": 91.97,
+            "y": 82.8
+          }
+        },
+        {
+          "description": "Track [/BTN_VOL_UP] on B.Cu, length 21.2000 mm",
+          "uuid": "b068272f-8429-4645-907f-bd8f0185ba4c",
+          "pos": {
+            "x": 93.24,
+            "y": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.1450 mm)",
+      "location": {
+        "x": 72.92,
+        "y": 95.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Track [/I2S_SPK_DOUT] on B.Cu, length 16.3000 mm",
+          "uuid": "a0e01c7b-eb03-40a6-8d3e-6de68b0687af",
+          "pos": {
+            "x": 72.92,
+            "y": 95.5
+          }
+        },
+        {
+          "description": "PTH pad 42 [unconnected-(U1-GPIO44-Pad42)] of U1",
+          "uuid": "c07160c8-b121-4ee7-b9e6-e5bffefc559d",
+          "pos": {
+            "x": 74.19,
+            "y": 82.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.1450 mm)",
+      "location": {
+        "x": 113.56,
+        "y": 92.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Track [/I2S_MIC_WS] on B.Cu, length 11.1000 mm",
+          "uuid": "587d1ebf-60a2-4f33-a1f2-09b852a17e9d",
+          "pos": {
+            "x": 113.56,
+            "y": 92.5
+          }
+        },
+        {
+          "description": "PTH pad 26 [/USB_DP] of U1",
+          "uuid": "88836dd7-fa68-4126-b302-7c96ef13ec42",
+          "pos": {
+            "x": 114.83,
+            "y": 82.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.1000 mm)",
+      "location": {
+        "x": 108.5,
+        "y": 88.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Track [/BTN_MEET] on B.Cu, length 25.5000 mm",
+          "uuid": "803fd44f-3af1-4091-8d0b-b622d33b51de",
+          "pos": {
+            "x": 108.5,
+            "y": 88.0
+          }
+        },
+        {
+          "description": "PTH pad 28 [unconnected-(U1-GPIO47-Pad28)] of U1",
+          "uuid": "faf05ace-7ca6-463e-88ff-e72e2de91ae5",
+          "pos": {
+            "x": 109.75,
+            "y": 82.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.0800 mm)",
+      "location": {
+        "x": 79.27,
+        "y": 82.8,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 40 [unconnected-(U1-GPIO2-Pad40)] of U1",
+          "uuid": "07da6c23-7681-4b41-ab21-935dbc3a4c83",
+          "pos": {
+            "x": 79.27,
+            "y": 82.8
+          }
+        },
+        {
+          "description": "Track [/GND] on B.Cu, length 11.8000 mm",
+          "uuid": "1906b0f7-8609-4efc-a766-f41d815a7174",
+          "pos": {
+            "x": 77.99,
+            "y": 85.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.1450 mm)",
+      "location": {
+        "x": 71.65,
+        "y": 82.8,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "PTH pad 43 [unconnected-(U1-GPIO43-Pad43)] of U1",
+          "uuid": "9ae49375-d3fb-4d7e-ac0c-9947bb0b748f",
+          "pos": {
+            "x": 71.65,
+            "y": 82.8
+          }
+        },
+        {
+          "description": "Track [/I2S_SPK_BCLK] on B.Cu, length 17.8000 mm",
+          "uuid": "cb048719-7dc4-43e1-acf9-a441e0a1e4da",
+          "pos": {
+            "x": 70.38,
+            "y": 97.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.1450 mm)",
+      "location": {
+        "x": 90.7,
+        "y": 101.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Track [/BTN_VOL_DN] on B.Cu, length 22.7000 mm",
+          "uuid": "2682f48d-4910-46cb-9aa0-531de3ac1291",
+          "pos": {
+            "x": 90.7,
+            "y": 101.5
+          }
+        },
+        {
+          "description": "PTH pad 35 [unconnected-(U1-GPIO38-Pad35)] of U1",
+          "uuid": "659b6f9a-978f-4e6d-8eb0-a31545309da9",
+          "pos": {
+            "x": 91.97,
+            "y": 82.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.1450 mm)",
+      "location": {
+        "x": 111.02,
+        "y": 91.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Track [/I2S_MIC_BCLK] on B.Cu, length 13.4000 mm",
+          "uuid": "c63d2616-3264-48d9-86ae-089444837aa7",
+          "pos": {
+            "x": 111.02,
+            "y": 91.0
+          }
+        },
+        {
+          "description": "PTH pad 28 [unconnected-(U1-GPIO47-Pad28)] of U1",
+          "uuid": "faf05ace-7ca6-463e-88ff-e72e2de91ae5",
+          "pos": {
+            "x": 109.75,
+            "y": 82.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.1450 mm)",
+      "location": {
+        "x": 118.64,
+        "y": 94.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Track [/I2S_MIC_DIN] on B.Cu, length 14.8000 mm",
+          "uuid": "2d01975e-28e4-4be9-9d55-152008d6e25f",
+          "pos": {
+            "x": 118.64,
+            "y": 94.0
+          }
+        },
+        {
+          "description": "PTH pad 25 [/USB_DM] of U1",
+          "uuid": "58f1872b-6578-4308-a496-f13dac62933a",
+          "pos": {
+            "x": 117.37,
+            "y": 82.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Clearance violation ( clearance 0.2000 mm; actual 0.0200 mm)",
+      "location": {
+        "x": 116.0,
+        "y": 103.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Track [/BTN_WIFI] on B.Cu, length 27.0000 mm",
+          "uuid": "0d95db4c-11e8-4a9d-a587-61372630b029",
+          "pos": {
+            "x": 116.0,
+            "y": 103.0
+          }
+        },
+        {
+          "description": "PTH pad 26 [/USB_DP] of U1",
+          "uuid": "88836dd7-fa68-4126-b302-7c96ef13ec42",
+          "pos": {
+            "x": 114.83,
+            "y": 82.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "npth_inside_courtyard",
+      "severity": "error",
+      "category": "violations",
+      "message": "NPTH inside courtyard",
+      "location": {
+        "x": 130.0,
+        "y": 96.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "NPTH pad of MH3",
+          "uuid": "7528d6b9-a84c-4d31-bd6c-a7524c87caed",
+          "pos": {
+            "x": 130.0,
+            "y": 96.0
+          }
+        },
+        {
+          "description": "Footprint U3",
+          "uuid": "5bbbcad4-a364-4380-a920-cde46b1d5058",
+          "pos": {
+            "x": 126.8,
+            "y": 99.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "copper_edge_clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0500 mm)",
+      "location": {
+        "x": 124.5,
+        "y": 113.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "487524d6-b03a-4321-b781-712ff5677188",
+          "pos": {
+            "x": 124.5,
+            "y": 113.5
+          }
+        },
+        {
+          "description": "Track [/+5V_SYS] on F.Cu, length 4.2927 mm",
+          "uuid": "bbe0b594-6b66-4d6a-b614-2f9cc3a12804",
+          "pos": {
+            "x": 124.2,
+            "y": 110.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "copper_edge_clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0000 mm)",
+      "location": {
+        "x": 124.5,
+        "y": 113.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "487524d6-b03a-4321-b781-712ff5677188",
+          "pos": {
+            "x": 124.5,
+            "y": 113.5
+          }
+        },
+        {
+          "description": "Via [/+5V_SYS] on F.Cu - B.Cu",
+          "uuid": "70841921-eb8a-47ae-b107-48979f6a6b25",
+          "pos": {
+            "x": 124.2,
+            "y": 110.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "copper_edge_clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0500 mm)",
+      "location": {
+        "x": 124.5,
+        "y": 105.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "ef367709-18fe-4122-9a13-f5e11113d038",
+          "pos": {
+            "x": 124.5,
+            "y": 105.0
+          }
+        },
+        {
+          "description": "Track [/+5V_SYS] on B.Cu, length 30.3000 mm",
+          "uuid": "25d33901-6e07-45f5-bbab-23a45b06153e",
+          "pos": {
+            "x": 124.2,
+            "y": 80.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "copper_edge_clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0000 mm)",
+      "location": {
+        "x": 124.5,
+        "y": 113.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "487524d6-b03a-4321-b781-712ff5677188",
+          "pos": {
+            "x": 124.5,
+            "y": 113.5
+          }
+        },
+        {
+          "description": "Track [/GND] on F.Cu, length 4.3527 mm",
+          "uuid": "e78b4f6f-8d73-4579-a451-0277b453da45",
+          "pos": {
+            "x": 122.44728,
+            "y": 108.20368
+          }
+        }
+      ]
+    },
+    {
+      "type": "copper_edge_clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.4000 mm)",
+      "location": {
+        "x": 124.5,
+        "y": 113.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "487524d6-b03a-4321-b781-712ff5677188",
+          "pos": {
+            "x": 124.5,
+            "y": 113.5
+          }
+        },
+        {
+          "description": "Via [/GND] on F.Cu - B.Cu",
+          "uuid": "8734ae20-ccd7-4b0e-895f-c9f5a7ead563",
+          "pos": {
+            "x": 125.2,
+            "y": 108.20368
+          }
+        }
+      ]
+    },
+    {
+      "type": "copper_edge_clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0000 mm)",
+      "location": {
+        "x": 124.5,
+        "y": 105.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "ef367709-18fe-4122-9a13-f5e11113d038",
+          "pos": {
+            "x": 124.5,
+            "y": 105.0
+          }
+        },
+        {
+          "description": "Track [/GND] on B.Cu, length 5.3937 mm",
+          "uuid": "498a6955-d7fb-4954-a81e-ef8fc0f3be41",
+          "pos": {
+            "x": 126.8,
+            "y": 108.20368
+          }
+        }
+      ]
+    },
+    {
+      "type": "copper_edge_clearance",
+      "severity": "error",
+      "category": "violations",
+      "message": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0000 mm)",
+      "location": {
+        "x": 124.5,
+        "y": 105.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "ef367709-18fe-4122-9a13-f5e11113d038",
+          "pos": {
+            "x": 124.5,
+            "y": 105.0
+          }
+        },
+        {
+          "description": "Track [/GND] on B.Cu, length 25.4037 mm",
+          "uuid": "e59aec06-7dc6-40d3-8271-54b649bbc187",
+          "pos": {
+            "x": 125.2,
+            "y": 82.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "starved_thermal",
+      "severity": "error",
+      "category": "violations",
+      "message": "Thermal relief connection to zone incomplete (layer B.Cu; 1 spokes connected to isolated island)",
+      "location": {
+        "x": 69.0,
+        "y": 57.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Zone [/GND] on B.Cu, priority 0",
+          "uuid": "ac56e89d-16ad-4c09-a2db-ed0f8e44098d",
+          "pos": {
+            "x": 69.0,
+            "y": 57.5
+          }
+        },
+        {
+          "description": "PTH pad 22 [/GND] of U1",
+          "uuid": "2885b48b-59fc-4611-90ee-f0f65f957230",
+          "pos": {
+            "x": 122.44728,
+            "y": 108.20368
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 65.0,
+        "y": 57.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "d485152e-4108-4e50-8dc0-1440eef3b233",
+          "pos": {
+            "x": 65.0,
+            "y": 57.0
+          }
+        },
+        {
+          "description": "Segment of U2 on F.Silkscreen",
+          "uuid": "fd6a1aec-9d6e-4d17-b031-b3b85ef9dee8",
+          "pos": {
+            "x": 65.0,
+            "y": 64.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 65.0,
+        "y": 57.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "d485152e-4108-4e50-8dc0-1440eef3b233",
+          "pos": {
+            "x": 65.0,
+            "y": 57.0
+          }
+        },
+        {
+          "description": "Arc of U2 on F.Silkscreen",
+          "uuid": "6eb5aac7-8284-4673-9422-3ee8abcd25ee",
+          "pos": {
+            "x": 67.542763,
+            "y": 63.953453
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 123.8,
+        "y": 57.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "bc01327a-54a7-4b1a-82fd-245838277dd5",
+          "pos": {
+            "x": 123.8,
+            "y": 57.0
+          }
+        },
+        {
+          "description": "Segment of J_SPK on F.Silkscreen",
+          "uuid": "2a0f6bbf-63ce-48b1-8f16-aca4b2390aa6",
+          "pos": {
+            "x": 86.44,
+            "y": 53.19
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 123.8,
+        "y": 57.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "bc01327a-54a7-4b1a-82fd-245838277dd5",
+          "pos": {
+            "x": 123.8,
+            "y": 57.0
+          }
+        },
+        {
+          "description": "Segment of J_SPK on F.Silkscreen",
+          "uuid": "e7e17062-1f39-403e-998d-b547a2ef2f9b",
+          "pos": {
+            "x": 94.06,
+            "y": 53.19
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 123.8,
+        "y": 57.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "bc01327a-54a7-4b1a-82fd-245838277dd5",
+          "pos": {
+            "x": 123.8,
+            "y": 57.0
+          }
+        },
+        {
+          "description": "Rectangle of J_SPK on F.Silkscreen",
+          "uuid": "f8a673b6-1300-43c6-9590-0481cd8ef625",
+          "pos": {
+            "x": 89.25,
+            "y": 59.3
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 123.8,
+        "y": 57.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "bc01327a-54a7-4b1a-82fd-245838277dd5",
+          "pos": {
+            "x": 123.8,
+            "y": 57.0
+          }
+        },
+        {
+          "description": "Rectangle of J_SPK on F.Silkscreen",
+          "uuid": "25abe121-4dfb-44b5-afc8-cf835b109ea9",
+          "pos": {
+            "x": 91.75,
+            "y": 59.3
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 135.5,
+        "y": 105.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "5e2acaa3-735f-4b46-8367-56aa42790a76",
+          "pos": {
+            "x": 135.5,
+            "y": 105.0
+          }
+        },
+        {
+          "description": "Rectangle of U3 on F.Silkscreen",
+          "uuid": "8b799f6c-1b1d-4426-af11-30e9c8ee4b1c",
+          "pos": {
+            "x": 125.3,
+            "y": 93.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 56.0,
+        "y": 100.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment on Edge.Cuts",
+          "uuid": "6bcb7ae5-769d-4acf-a3da-7b66f8c0afac",
+          "pos": {
+            "x": 56.0,
+            "y": 100.0
+          }
+        },
+        {
+          "description": "Rectangle of U1 on F.Silkscreen",
+          "uuid": "f136edfd-ff0d-4304-9781-2f9e5384a962",
+          "pos": {
+            "x": 67.2,
+            "y": 105.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "lib_footprint_issues",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'",
+      "location": {
+        "x": 60.0,
+        "y": 96.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Footprint MH1",
+          "uuid": "0a7f95a5-11a7-4fd5-85ce-d566232ccff0",
+          "pos": {
+            "x": 60.0,
+            "y": 96.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "lib_footprint_issues",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'",
+      "location": {
+        "x": 60.0,
+        "y": 74.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Footprint MH2",
+          "uuid": "23b56f5c-396e-4875-9e9f-ff457d4dd521",
+          "pos": {
+            "x": 60.0,
+            "y": 74.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "lib_footprint_issues",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'",
+      "location": {
+        "x": 130.0,
+        "y": 96.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Footprint MH3",
+          "uuid": "614b3513-b43e-4600-afc5-7a8a5630f0db",
+          "pos": {
+            "x": 130.0,
+            "y": 96.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "lib_footprint_issues",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'",
+      "location": {
+        "x": 130.0,
+        "y": 74.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Footprint MH4",
+          "uuid": "76e59877-4f2b-4c9b-8f20-28496b384c54",
+          "pos": {
+            "x": 130.0,
+            "y": 74.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 90.25,
+        "y": 66.05,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of J_SPK",
+          "uuid": "658c679b-c1e6-4bd5-974a-45054ae2845b",
+          "pos": {
+            "x": 90.25,
+            "y": 66.05
+          }
+        },
+        {
+          "description": "Segment of J_LEFT on F.Silkscreen",
+          "uuid": "c9b3a073-7662-4f24-b421-760176278b05",
+          "pos": {
+            "x": 90.0,
+            "y": 66.69
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 101.0,
+        "y": 71.65,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of C1",
+          "uuid": "674a9e7c-f8c9-4e63-8b05-d167a95cb7c9",
+          "pos": {
+            "x": 101.0,
+            "y": 71.65
+          }
+        },
+        {
+          "description": "Segment of J_TOP on F.Silkscreen",
+          "uuid": "ef89f624-a6bd-4d9e-8555-a88adeef51c6",
+          "pos": {
+            "x": 100.94,
+            "y": 71.81
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 112.25,
+        "y": 71.81,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Segment of J_TOP on F.Silkscreen",
+          "uuid": "05d85c8f-cfab-488c-9a3e-fd558c5f6c90",
+          "pos": {
+            "x": 112.25,
+            "y": 71.81
+          }
+        },
+        {
+          "description": "Reference field of C1",
+          "uuid": "674a9e7c-f8c9-4e63-8b05-d167a95cb7c9",
+          "pos": {
+            "x": 101.0,
+            "y": 71.65
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 114.75,
+        "y": 72.45,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of J_RIGHT",
+          "uuid": "d698757b-b556-4892-865a-2299ba4265d5",
+          "pos": {
+            "x": 114.75,
+            "y": 72.45
+          }
+        },
+        {
+          "description": "Segment of J_TOP on F.Silkscreen",
+          "uuid": "e3f15441-3daf-4142-bd71-6926fe5c75ce",
+          "pos": {
+            "x": 112.25,
+            "y": 71.81
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 60.0,
+        "y": 96.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of MH1",
+          "uuid": "b8ed5641-083b-451b-8998-996a7e170e5a",
+          "pos": {
+            "x": 60.0,
+            "y": 96.0
+          }
+        },
+        {
+          "description": "Rectangle of U1 on F.Silkscreen",
+          "uuid": "f136edfd-ff0d-4304-9781-2f9e5384a962",
+          "pos": {
+            "x": 67.2,
+            "y": 105.5
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 130.0,
+        "y": 96.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of MH3",
+          "uuid": "5be08d33-8310-470a-996b-7c3a9a244724",
+          "pos": {
+            "x": 130.0,
+            "y": 96.0
+          }
+        },
+        {
+          "description": "NPTH pad of MH3",
+          "uuid": "7528d6b9-a84c-4d31-bd6c-a7524c87caed",
+          "pos": {
+            "x": 130.0,
+            "y": 96.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 130.0,
+        "y": 74.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of MH4",
+          "uuid": "bb798f7c-d193-48bd-983a-3182ccdb5914",
+          "pos": {
+            "x": 130.0,
+            "y": 74.0
+          }
+        },
+        {
+          "description": "NPTH pad of MH4",
+          "uuid": "71175b83-fdea-49a0-a1f7-ccc029d5d39c",
+          "pos": {
+            "x": 130.0,
+            "y": 74.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 60.0,
+        "y": 96.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of MH1",
+          "uuid": "b8ed5641-083b-451b-8998-996a7e170e5a",
+          "pos": {
+            "x": 60.0,
+            "y": 96.0
+          }
+        },
+        {
+          "description": "NPTH pad of MH1",
+          "uuid": "9370d4ae-49a9-439c-a5bf-445cab87074b",
+          "pos": {
+            "x": 60.0,
+            "y": 96.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 60.0,
+        "y": 74.0,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Reference field of MH2",
+          "uuid": "a3a99738-b3cc-47a5-af09-b191fba036c7",
+          "pos": {
+            "x": 60.0,
+            "y": 74.0
+          }
+        },
+        {
+          "description": "NPTH pad of MH2",
+          "uuid": "4a2fac80-1fd0-43a3-bb36-7a0fb950ecdc",
+          "pos": {
+            "x": 60.0,
+            "y": 74.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "category": "violations",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 67.2,
+        "y": 105.5,
+        "unit": "mm"
+      },
+      "items": [
+        {
+          "description": "Rectangle of U1 on F.Silkscreen",
+          "uuid": "f136edfd-ff0d-4304-9781-2f9e5384a962",
+          "pos": {
+            "x": 67.2,
+            "y": 105.5
+          }
+        },
+        {
+          "description": "NPTH pad of MH1",
+          "uuid": "9370d4ae-49a9-439c-a5bf-445cab87074b",
+          "pos": {
+            "x": 60.0,
+            "y": 96.0
+          }
+        }
+      ]
+    }
+  ]
+}
