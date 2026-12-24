@@ -20,3 +20,7 @@ Danh sách 29 skill tại `tasks/skills-selection.json` và `skills-lock.json` l
 2. **`github/spec-kit` (MIT):** **Không clone vào repo dự án.** `spec-kit` định hướng khởi tạo dự án mới bằng bộ CLI Python `.specify/` và template spec/plan/tasks nặng tính quy trình, trùng lặp với `spec-driven-development`, `planning-and-task-breakdown`, `AGENTS.md` và `docs/final-checklist.md` đang vận hành ổn định trong workspace.
 
 Giữ `omni-resilience`, `omni-combos-routing`, `omni-compression` cho tích hợp OmniRoute. Theo kế hoạch nghiên cứu, chế độ vận hành có fallback và ghi model thực tế; chế độ thực nghiệm khóa model, retry hữu hạn và ghi lỗi.
+
+## Đồng bộ 2 Agent (Antigravity ↔ ChatGPT/Codex)
+
+Trước khi bắt đầu, đọc `../handoff/PROTOCOL.md`, `../handoff/SHARED.md` và `../handoff/app.md`. Sau mỗi mốc hoàn thành hoặc khi gặp giới hạn công cụ/quota, cập nhật `../handoff/app.md` (và `../handoff/SHARED.md` nếu đổi API/schema client phụ thuộc) trong cùng commit & push lên `origin/main`; nếu không có quyền push Git, xuất khối `SYNC-PATCH: handoff/app.md` để bên còn lại áp dụng. Không bao giờ ghi `.env`, `secrets.h`, token hay API key vào `handoff/`.

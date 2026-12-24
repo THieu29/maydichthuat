@@ -15,3 +15,7 @@ Mọi yêu cầu, thiết kế, chỉnh sửa code, gỡ lỗi và phản hồi 
 Danh sách 29 skill tại `tasks/skills-selection.json` và `skills-lock.json` là bộ ưu tiên cho Flutter, FastAPI, firmware và thực nghiệm. Các nguyên tắc chất lượng trên được áp dụng theo tác vụ; chỉ đọc skill liên quan. `.agents/skills` là junction tới thư viện dùng chung, nên số thư mục ở đó có thể lớn hơn danh sách project. Skill ngoài danh sách chỉ dùng khi người dùng gọi rõ hoặc phạm vi công việc thay đổi.
 
 Giữ `omni-resilience`, `omni-combos-routing`, `omni-compression` cho tích hợp OmniRoute. Theo kế hoạch nghiên cứu, chế độ vận hành có fallback và ghi model thực tế; chế độ thực nghiệm khóa model, retry hữu hạn và ghi lỗi.
+
+## Đồng bộ 2 Agent (Antigravity ↔ ChatGPT/Codex)
+
+Trước khi bắt đầu, đọc `../handoff/PROTOCOL.md`, `../handoff/SHARED.md` và `../handoff/hardware.md`. Sau mỗi mốc hoàn thành hoặc khi gặp giới hạn công cụ/quota, cập nhật `../handoff/hardware.md` (và `../handoff/SHARED.md` nếu đổi GPIO/API thiết bị) trong cùng commit & push lên `origin/main`; nếu không có quyền push Git, xuất khối `SYNC-PATCH: handoff/hardware.md` để bên còn lại áp dụng. Không bao giờ ghi `.env`, `secrets.h`, token hay API key vào `handoff/`.

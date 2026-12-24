@@ -2,6 +2,23 @@
 
 Tài liệu này gom **3 prompt bàn giao độc lập** cho 3 mảng của đồ án **VTrans (Vi - En Translate)** — dán trực tiếp từng prompt vào 3 đoạn chat ChatGPT (hoặc đưa phần tổng quan vào **ChatGPT Project Instructions**). Toàn bộ token, mật khẩu và secret đã được lược bỏ an toàn.
 
+## ChatGPT Project Instructions (dùng chung cho cả 3 đoạn chat)
+
+Dán khối này vào **Project Instructions** trên ChatGPT để cả 3 cuộc hội thoại (`server`, `hardware`, `app`) luôn đồng bộ 2 chiều với Antigravity qua thư mục `handoff/` trên repo `THieu29/maydichthuat`:
+
+```markdown
+Dự án VTrans (`https://github.com/THieu29/maydichthuat`, nhánh `main`) dùng 2 agent song song: **Antigravity** (máy local: SolidWorks/KiCad MCP, `arduino-cli`/`COM10`, `pytest`, `flutter test`, Supabase/Vercel MCP) và **ChatGPT/Codex** (code, kiến trúc, SQL, firmware, review, PR).
+
+Quy tắc đồng bộ bắt buộc:
+1. Trước khi làm việc: đọc `handoff/PROTOCOL.md`, `handoff/SHARED.md` và file mảng tương ứng (`handoff/server.md` | `handoff/hardware.md` | `handoff/app.md`).
+2. Sau mỗi mốc hoàn thành hoặc khi bị chặn: cập nhật `handoff/<stream>.md` (và `handoff/SHARED.md` nếu đổi API/schema/GPIO) gồm `Updated`, `Agent`, `Commit`, `State` (`READY` | `IN_PROGRESS` | `BLOCKED_NEED_OTHER_AGENT`), `Completed Since Last Sync`, `Next Steps`, `Blocker / Takeover Request`, `Cross-Stream Impact`.
+3. Nếu không có quyền push Git (ChatGPT Web): xuất khối fenced markdown tiêu đề `SYNC-PATCH: handoff/<stream>.md` ở cuối phản hồi để người dùng dán sang Antigravity áp dụng, commit và push.
+4. Nếu thiếu công cụ cục bộ (ví dụ SolidWorks, KiCad GUI, flash `COM10`, chạy test local): đặt `State: BLOCKED_NEED_OTHER_AGENT` và ghi rõ lệnh/file cần Antigravity chạy tiếp.
+5. Không bao giờ ghi `.env`, `secrets.h`, JWT, OAuth secret hay API key vào `handoff/`.
+```
+
+---
+
 ## Tổng quan chung & Liên kết giữa 3 mảng
 
 - **GitHub repo:** `https://github.com/THieu29/maydichthuat` (nhánh `main`)
@@ -53,6 +70,7 @@ Bạn đang tiếp quản phần **Backend FastAPI & Supabase** của đồ án 
 ## 4. Quy tắc làm việc
 - Trả lời thẳng trọng tâm, ngắn gọn, giữ nguyên thông số kỹ thuật; không lộ nội dung `.env` hay API key.
 - Khi sửa code, đề xuất patch gọn, giữ tương thích API hiện có và kèm lệnh `pytest` để kiểm chứng.
+- Trước khi làm đọc `handoff/SHARED.md` + `handoff/server.md`; sau mỗi mốc/blocker cập nhật `handoff/server.md` (hoặc xuất khối `SYNC-PATCH: handoff/server.md` nếu không có Git push).
 - Hãy xác nhận đã nhận ngữ cảnh và hỏi tôi muốn bắt đầu từ hạng mục nào (1, 2 hay 3).
 ```
 
@@ -98,6 +116,7 @@ Bạn đang tiếp quản phần **Phần cứng, Firmware ESP32-S3, PCB KiCad 1
 
 ## 4. Quy tắc làm việc
 - Trả lời thẳng trọng tâm, giữ nguyên toàn bộ thông số cơ khí/GPIO/kích thước.
+- Trước khi làm đọc `handoff/SHARED.md` + `handoff/hardware.md`; sau mỗi mốc/blocker (hoặc khi cần Antigravity chạy SolidWorks/KiCad/COM10) cập nhật `handoff/hardware.md` hoặc xuất khối `SYNC-PATCH: handoff/hardware.md` kèm `State: BLOCKED_NEED_OTHER_AGENT`.
 - Hãy xác nhận đã nhận ngữ cảnh và hỏi tôi muốn làm tiếp phần nào (PCB/Gerber, vỏ 3D/in 3D, hay nạp & test firmware ESP32-S3).
 ```
 
@@ -135,5 +154,6 @@ Bạn đang tiếp quản phần **Ứng dụng Flutter Web/App — Vi - En Tran
 ## 4. Quy tắc làm việc
 - Trả lời thẳng trọng tâm, giữ đúng kiến trúc `lib/data`, `lib/domain`, `lib/ui`, và chạy `flutter analyze` + `flutter test` sau mọi thay đổi.
 - Không đề cập hay lộ bất kỳ token phiên/secret nào.
+- Trước khi làm đọc `handoff/SHARED.md` + `handoff/app.md`; sau mỗi mốc/blocker cập nhật `handoff/app.md` (hoặc xuất khối `SYNC-PATCH: handoff/app.md` nếu không có Git push).
 - Hãy xác nhận đã nhận ngữ cảnh và hỏi tôi muốn làm tiếp hạng mục nào trước.
 ```
