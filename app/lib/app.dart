@@ -93,6 +93,7 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
             DevicesSpeakersScreen(
               model: widget.workspace,
               pickWav: widget.pickWav,
+              recorder: widget.recorder,
             ),
           ),
           _branch('/search', SearchScreen(model: widget.workspace)),

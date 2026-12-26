@@ -10,6 +10,7 @@ namespace vtrans_led {
 enum class DeviceState {
   Unconfigured,   // Tim sang tinh: chua cau hinh Wi-Fi/Server/Token
   WifiSearching,  // Xanh cyan nhap nhay: dang tim/ket noi mang Wi-Fi
+  PortalMode,     // Tim nhap nhay: dang phat Wi-Fi VTrans-Go3-Setup (Captive Portal)
   Idle,           // Xanh la dung im: ket noi da on, san sang lang nghe
   Recording,      // Xanh duong dung im: dang thu am
   Uploading,      // Vang nhap nhay: dang gui audio len AI server
@@ -19,8 +20,9 @@ enum class DeviceState {
 class StatusLed {
  public:
   void begin() {
-    pinMode(PIN_STATUS_RGB_LED, OUTPUT);
+    // Khong goi pinMode(OUTPUT) vi rgbLedWrite() tu khoi tao kenh RMT tren GPIO 48 (core 3.3.12).
     setColor(0, 0, 0);
+    delay(20);
     _ready = true;
   }
 
@@ -40,6 +42,11 @@ class StatusLed {
         r = 0; g = b; bl = b;  // Xanh cyan nhap nhay khi tim/ket noi mang
         shouldBlink = true;
         periodMs = vtrans_cfg::RGB_WIFI_BLINK_MS;
+        break;
+      case DeviceState::PortalMode:
+        r = b; g = 0; bl = b;  // Tim nhap nhay khi phat Wi-Fi cai dat (Captive Portal)
+        shouldBlink = true;
+        periodMs = vtrans_cfg::RGB_PORTAL_BLINK_MS;
         break;
       case DeviceState::Idle:
         r = 0; g = b; bl = 0;  // Xanh la DUNG IM khi ket noi da on dinh

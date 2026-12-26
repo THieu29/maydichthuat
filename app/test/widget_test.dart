@@ -1915,6 +1915,43 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets(
+    'devices tab records mic voice sample directly to enroll speaker',
+    (tester) async {
+      final fakeRecorder = _FakeAppAudioRecorder();
+      final (vm, _) = await mount(
+        tester,
+        size: const Size(390, 844),
+        recorder: fakeRecorder,
+      );
+      await tester.tap(find.byKey(const Key('nav-1')));
+      await settle(tester);
+
+      final speaker = vm.speakers.first;
+      final beforeSeconds = speaker.enrollSeconds;
+      final enrollBtn = find.byKey(Key('enroll-mic-${speaker.id}'));
+      await tester.ensureVisible(enrollBtn);
+      await settle(tester);
+      expect(enrollBtn, findsOneWidget);
+
+      await tester.tap(enrollBtn);
+      await settle(tester);
+      expect(fakeRecorder.recording, isTrue);
+      expect(find.textContaining('Dừng & lưu mẫu'), findsOneWidget);
+
+      await tester.tap(enrollBtn);
+      await settle(tester);
+      expect(fakeRecorder.recording, isFalse);
+
+      final updated = vm.speakers.firstWhere((s) => s.id == speaker.id);
+      expect(updated.enrollSeconds, greaterThan(beforeSeconds));
+      expect(
+        find.textContaining('Đã lưu mẫu giọng cho ${speaker.name}'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 final class _SignedInAuthStub implements AuthRepository {

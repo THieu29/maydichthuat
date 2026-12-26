@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import '../../../data/services/app_audio_recorder.dart';
+import '../../../data/services/device_wifi_portal_client.dart';
 import '../../../domain/models/models.dart';
 import '../../core/l10n.dart';
 import '../../core/theme/app_tokens.dart';
@@ -7,16 +11,21 @@ import '../../core/widgets/glass_surface.dart';
 import '../../core/widgets/morph_icon.dart';
 import '../../core/widgets/turn_row.dart';
 import '../live_session/workspace_view_model.dart';
+import 'device_wifi_setup_dialog.dart';
 
 class DevicesSpeakersScreen extends StatelessWidget {
   const DevicesSpeakersScreen({
     super.key,
     required this.model,
     this.pickWav,
+    this.portalClient,
+    this.recorder,
   });
 
   final WorkspaceViewModel model;
   final Future<List<int>?> Function()? pickWav;
+  final DeviceWifiPortalClient? portalClient;
+  final AppAudioRecorder? recorder;
 
   Widget _statPill(
     BuildContext context, {
@@ -143,7 +152,12 @@ class DevicesSpeakersScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xl),
-                  DevicesSpeakersPanel(model: model, pickWav: pickWav),
+                  DevicesSpeakersPanel(
+                    model: model,
+                    pickWav: pickWav,
+                    portalClient: portalClient,
+                    recorder: recorder,
+                  ),
                 ],
               ),
             ),
@@ -478,15 +492,174 @@ class _SessionEditorState extends State<SessionEditor> {
   );
 }
 
-class DevicesSpeakersPanel extends StatelessWidget {
+class DevicesSpeakersPanel extends StatefulWidget {
   const DevicesSpeakersPanel({
     super.key,
     required this.model,
     this.pickWav,
+    this.portalClient,
+    this.recorder,
   });
 
   final WorkspaceViewModel model;
   final Future<List<int>?> Function()? pickWav;
+  final DeviceWifiPortalClient? portalClient;
+  final AppAudioRecorder? recorder;
+
+  @override
+  State<DevicesSpeakersPanel> createState() => _DevicesSpeakersPanelState();
+}
+
+class _DevicesSpeakersPanelState extends State<DevicesSpeakersPanel> {
+  static const int _maxEnrollSeconds = 15;
+
+  late final AppAudioRecorder _recorder;
+  late final bool _ownsRecorder;
+  Timer? _recordTimer;
+  String? _recordingSpeakerId;
+  int _recordSeconds = 0;
+  bool _submittingEnroll = false;
+
+  WorkspaceViewModel get model => widget.model;
+  Future<List<int>?> Function()? get pickWav => widget.pickWav;
+  DeviceWifiPortalClient? get portalClient => widget.portalClient;
+
+  @override
+  void initState() {
+    super.initState();
+    _ownsRecorder = widget.recorder == null;
+    _recorder = widget.recorder ?? createAppAudioRecorder();
+  }
+
+  @override
+  void dispose() {
+    _recordTimer?.cancel();
+    if (_ownsRecorder) {
+      unawaited(_recorder.dispose());
+    }
+    super.dispose();
+  }
+
+  String _formatTimer(int seconds) {
+    final mins = (seconds ~/ 60).toString().padLeft(2, '0');
+    final secs = (seconds % 60).toString().padLeft(2, '0');
+    return '$mins:$secs';
+  }
+
+  Future<void> _toggleMicEnroll(BuildContext context, Speaker speaker) async {
+    if (_submittingEnroll) return;
+    if (_recordingSpeakerId == speaker.id) {
+      await _stopAndEnroll(context, speaker);
+      return;
+    }
+    if (_recordingSpeakerId != null) return;
+    if (!_recorder.isSupported) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(context.l.recordingUnsupported)));
+      return;
+    }
+    try {
+      await _recorder.start(languageCode: speaker.lang == 'en' ? 'en' : 'vi');
+      if (!mounted) {
+        await _recorder.cancel();
+        return;
+      }
+      _recordTimer?.cancel();
+      setState(() {
+        _recordingSpeakerId = speaker.id;
+        _recordSeconds = 0;
+      });
+      _recordTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted || _recordingSpeakerId != speaker.id) return;
+        setState(() => _recordSeconds++);
+        if (_recordSeconds >= _maxEnrollSeconds) {
+          unawaited(_stopAndEnroll(this.context, speaker));
+        }
+      });
+    } on UnsupportedError {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(content: Text(context.l.recordingUnsupported)),
+          );
+      }
+    } on Object {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(content: Text(context.l.micPermissionError)));
+      }
+    }
+  }
+
+  Future<void> _stopAndEnroll(BuildContext context, Speaker speaker) async {
+    if (_recordingSpeakerId != speaker.id || _submittingEnroll) return;
+    _recordTimer?.cancel();
+    _recordTimer = null;
+    setState(() {
+      _recordingSpeakerId = null;
+      _submittingEnroll = true;
+    });
+    try {
+      final clip = await _recorder.stop();
+      if (clip.wavBytes.length <= 44) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(SnackBar(content: Text(context.l.recordingTooShort)));
+        }
+        return;
+      }
+      final result = await model.enrollSpeakerAudio(
+        speaker.id,
+        clip.wavBytes,
+        filename: 'enroll-mic.wav',
+      );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                context.l.voiceSampleSaved(
+                  speaker.name,
+                  result.enrollSeconds.toStringAsFixed(1),
+                ),
+              ),
+            ),
+          );
+      }
+    } on UnsupportedError {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(content: Text(context.l.recordingUnsupported)),
+          );
+      }
+    } on Object catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(content: Text(context.apiErrorMessage(error))),
+          );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _submittingEnroll = false);
+      }
+    }
+  }
+
+  Future<void> _openWifiSetup(BuildContext context) async {
+    await showDialog<bool>(
+      context: context,
+      builder: (_) => DeviceWifiSetupDialog(client: portalClient),
+    );
+  }
 
   Future<void> _bind(BuildContext context, String id, String? session) async {
     try {
@@ -699,14 +872,31 @@ class DevicesSpeakersPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            context.l.devices,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                context.l.devices,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
-          ),
+            OutlinedButton.icon(
+              key: const Key('setup-device-wifi'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 48),
+              ),
+              onPressed: () => _openWifiSetup(context),
+              icon: const MorphIcon(icon: MorphIcons.wifi, size: 16),
+              label: Text(context.l.setupDeviceWifi),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.sm),
         if (model.devices.isEmpty)
@@ -941,6 +1131,32 @@ class DevicesSpeakersPanel extends StatelessWidget {
                           _attachSpeakerWithPicker(context, speaker),
                       icon: const MorphIcon(icon: MorphIcons.plus, size: 16),
                       label: Text(context.l.attach),
+                    ),
+                    OutlinedButton.icon(
+                      key: Key('enroll-mic-${speaker.id}'),
+                      style: _recordingSpeakerId == speaker.id
+                          ? OutlinedButton.styleFrom(
+                              foregroundColor: theme.colorScheme.error,
+                              side: BorderSide(color: theme.colorScheme.error),
+                            )
+                          : null,
+                      onPressed:
+                          _submittingEnroll ||
+                              (_recordingSpeakerId != null &&
+                                  _recordingSpeakerId != speaker.id)
+                          ? null
+                          : () => _toggleMicEnroll(context, speaker),
+                      icon: MorphIcon(
+                        icon: _recordingSpeakerId == speaker.id
+                            ? MorphIcons.stop
+                            : MorphIcons.mic,
+                        size: 16,
+                      ),
+                      label: Text(
+                        _recordingSpeakerId == speaker.id
+                            ? '${context.l.stopVoiceSample} (${_formatTimer(_recordSeconds)})'
+                            : context.l.recordVoiceSample,
+                      ),
                     ),
                     if (pickWav != null)
                       OutlinedButton.icon(

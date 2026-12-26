@@ -841,4 +841,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String oauthProviderDisabled(String provider) {
     return '$provider sign-in is not enabled on the authentication server yet.';
   }
+
+  @override
+  String get setupDeviceWifi => 'Configure device Wi-Fi';
+
+  @override
+  String get setupDeviceWifiTitle => 'Set up VTrans Go 3 Wi-Fi';
+
+  @override
+  String get setupDeviceWifiSteps =>
+      '1. Hold the Wi-Fi button on the device for 2.5 seconds (RGB blinks purple).\n2. Connect your phone or computer to \"VTrans-Go3-Setup\" (open network). A setup page pops up automatically, or configure it right here.';
+
+  @override
+  String get setupDeviceWifiHttpsNote =>
+      'When running on HTTPS Web, browsers may block http://192.168.4.1 requests — open that address directly or use the Captive Portal popup after joining the device Wi-Fi.';
+
+  @override
+  String get scanDeviceWifi => 'Scan Wi-Fi from device';
+
+  @override
+  String get scanningWifi => 'Scanning 2.4 GHz networks…';
+
+  @override
+  String get noWifiFound =>
+      'No 2.4 GHz networks found. You can enter the SSID manually below.';
+
+  @override
+  String get wifiSsidLabel => 'Wi-Fi name (SSID, 2.4 GHz)';
+
+  @override
+  String get wifiPasswordLabel => 'Wi-Fi password';
+
+  @override
+  String get wifiPasswordHint => 'Leave empty for open networks';
+
+  @override
+  String get wifiSsidRequired => 'Enter a Wi-Fi name (SSID) before connecting.';
+
+  @override
+  String get wifiAdvancedOptions => 'Advanced options (Server & Token)';
+
+  @override
+  String get deviceTokenOptional =>
+      'Device Token (leave empty to keep existing)';
+
+  @override
+  String get connectDeviceWifi => 'Connect device';
+
+  @override
+  String get connectingDeviceWifi => 'Sending configuration to device…';
+
+  @override
+  String deviceWifiConnected(String ssid, String ip) {
+    return 'Connected to \"$ssid\" (IP: $ip). VTrans-Go3-Setup will turn off automatically.';
+  }
+
+  @override
+  String get deviceWifiUnreachable =>
+      'Could not reach the device at http://192.168.4.1. Make sure you joined VTrans-Go3-Setup Wi-Fi.';
+
+  @override
+  String get deviceWifiConnectFailed =>
+      'Device could not join the Wi-Fi network. Check the password or pick a 2.4 GHz network.';
+
+  @override
+  String get recordVoiceSample => 'Record voice sample';
+
+  @override
+  String get stopVoiceSample => 'Stop & save sample';
+
+  @override
+  String voiceSampleSaved(String name, String seconds) {
+    return 'Saved voice sample for $name (${seconds}s).';
+  }
 }

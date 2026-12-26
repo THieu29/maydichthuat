@@ -1603,6 +1603,132 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đăng nhập bằng {provider} chưa được bật trên máy chủ xác thực.'**
   String oauthProviderDisabled(String provider);
+
+  /// No description provided for @setupDeviceWifi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cấu hình Wi-Fi thiết bị'**
+  String get setupDeviceWifi;
+
+  /// No description provided for @setupDeviceWifiTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cấu hình Wi-Fi cho VTrans Go 3'**
+  String get setupDeviceWifiTitle;
+
+  /// No description provided for @setupDeviceWifiSteps.
+  ///
+  /// In vi, this message translates to:
+  /// **'1. Giữ nút Wi-Fi trên thiết bị 2,5 giây (đèn RGB nhấp nháy tím).\n2. Kết nối điện thoại/máy tính vào Wi-Fi \"VTrans-Go3-Setup\" (không mật khẩu). Trang cài đặt sẽ tự mở, hoặc cấu hình ngay tại đây.'**
+  String get setupDeviceWifiSteps;
+
+  /// No description provided for @setupDeviceWifiHttpsNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu dùng bản Web HTTPS, trình duyệt có thể chặn gọi thẳng http://192.168.4.1 — hãy mở trực tiếp địa chỉ đó hoặc dùng cửa sổ Captive Portal tự bật khi nối Wi-Fi thiết bị.'**
+  String get setupDeviceWifiHttpsNote;
+
+  /// No description provided for @scanDeviceWifi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quét Wi-Fi từ thiết bị'**
+  String get scanDeviceWifi;
+
+  /// No description provided for @scanningWifi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang quét mạng 2.4 GHz…'**
+  String get scanningWifi;
+
+  /// No description provided for @noWifiFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa thấy mạng 2.4 GHz nào. Bạn có thể tự nhập SSID bên dưới.'**
+  String get noWifiFound;
+
+  /// No description provided for @wifiSsidLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên Wi-Fi (SSID, 2.4 GHz)'**
+  String get wifiSsidLabel;
+
+  /// No description provided for @wifiPasswordLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu Wi-Fi'**
+  String get wifiPasswordLabel;
+
+  /// No description provided for @wifiPasswordHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để trống nếu mạng mở'**
+  String get wifiPasswordHint;
+
+  /// No description provided for @wifiSsidRequired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập tên Wi-Fi (SSID) trước khi kết nối.'**
+  String get wifiSsidRequired;
+
+  /// No description provided for @wifiAdvancedOptions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tùy chọn nâng cao (Server & Token)'**
+  String get wifiAdvancedOptions;
+
+  /// No description provided for @deviceTokenOptional.
+  ///
+  /// In vi, this message translates to:
+  /// **'Device Token (để trống để giữ token cũ)'**
+  String get deviceTokenOptional;
+
+  /// No description provided for @connectDeviceWifi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối thiết bị'**
+  String get connectDeviceWifi;
+
+  /// No description provided for @connectingDeviceWifi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang gửi cấu hình tới thiết bị…'**
+  String get connectingDeviceWifi;
+
+  /// No description provided for @deviceWifiConnected.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã kết nối \"{ssid}\" (IP: {ip}). Mạng VTrans-Go3-Setup sẽ tự tắt.'**
+  String deviceWifiConnected(String ssid, String ip);
+
+  /// No description provided for @deviceWifiUnreachable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa liên lạc được với thiết bị tại http://192.168.4.1. Hãy đảm bảo bạn đã nối Wi-Fi VTrans-Go3-Setup.'**
+  String get deviceWifiUnreachable;
+
+  /// No description provided for @deviceWifiConnectFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiết bị không kết nối được Wi-Fi. Kiểm tra mật khẩu hoặc chọn mạng 2.4 GHz.'**
+  String get deviceWifiConnectFailed;
+
+  /// No description provided for @recordVoiceSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thu mẫu giọng'**
+  String get recordVoiceSample;
+
+  /// No description provided for @stopVoiceSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dừng & lưu mẫu'**
+  String get stopVoiceSample;
+
+  /// No description provided for @voiceSampleSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu mẫu giọng cho {name} ({seconds}s).'**
+  String voiceSampleSaved(String name, String seconds);
 }
 
 class _AppLocalizationsDelegate

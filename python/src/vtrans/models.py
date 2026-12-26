@@ -99,7 +99,8 @@ class Turn:
     error: str | None = None
 
     DB_FIELDS = (
-        "session_id", "idx", "status", "device_id", "speaker_id", "spk_score", "spk_margin",
+        "session_id", "idx", "status", "device_id", "speaker_id", "speaker_name",
+        "speaker_role", "spk_score", "spk_margin",
         "src_lang", "tgt_lang", "lid_method", "audio_path", "duration_s", "asr_text",
         "translation", "mode", "stt_model", "llm_model", "glossary_hits", "t_vad_ms",
         "t_spk_ms", "t_stt_ms", "t_mt_ms", "t_total_ms", "error",

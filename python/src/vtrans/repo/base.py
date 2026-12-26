@@ -26,6 +26,8 @@ class Repo(ABC):
 
     # sessions / speakers
     @abstractmethod
+    async def create_session(self, owner: str, title: str) -> Session: ...
+    @abstractmethod
     async def get_session(self, session_id: str) -> Session | None: ...
     @abstractmethod
     async def update_session(self, session_id: str, **fields) -> None: ...
@@ -87,6 +89,12 @@ class MemoryRepo(Repo):
     async def update_device(self, device_id, **fields):
         d = self.devices[device_id]
         self.devices[device_id] = replace(d, **{k: v for k, v in fields.items() if hasattr(d, k)})
+
+    async def create_session(self, owner: str, title: str) -> Session:
+        s = Session(id=str(uuid.uuid4()), owner=owner, title=title)
+        self.sessions[s.id] = s
+        self.links.setdefault(s.id, [])
+        return s
 
     async def get_session(self, session_id):
         return self.sessions.get(session_id)

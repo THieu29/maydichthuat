@@ -50,8 +50,11 @@ constexpr uint8_t VOLUME_STEP_PERCENT = 10;
 constexpr uint32_t BTN_DEBOUNCE_MS = 45;
 constexpr uint8_t LED_RGB_BRIGHTNESS = 45;        // 0..255 (vua du sang xuyen vai luoi)
 constexpr uint32_t RGB_WIFI_BLINK_MS = 250;       // Nhap nhay khi tim/ket noi Wi-Fi
+constexpr uint32_t RGB_PORTAL_BLINK_MS = 350;     // Tim nhap nhay khi phat Wi-Fi cai dat
 constexpr uint32_t RGB_UPLOAD_BLINK_MS = 180;
 constexpr uint32_t RGB_ERROR_BLINK_MS = 400;
+constexpr uint32_t BTN_WIFI_PORTAL_HOLD_MS = 2500;
+constexpr const char* AP_SSID = "VTrans-Go3-Setup";
 
 // Mang & HTTP (/healthz, /v1/turns)
 constexpr uint32_t HTTP_CONNECT_TIMEOUT_MS = 8000;

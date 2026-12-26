@@ -436,5 +436,46 @@
         "type": "String"
       }
     }
+  },
+  "setupDeviceWifi": "Configure device Wi-Fi",
+  "setupDeviceWifiTitle": "Set up VTrans Go 3 Wi-Fi",
+  "setupDeviceWifiSteps": "1. Hold the Wi-Fi button on the device for 2.5 seconds (RGB blinks purple).\n2. Connect your phone or computer to \"VTrans-Go3-Setup\" (open network). A setup page pops up automatically, or configure it right here.",
+  "setupDeviceWifiHttpsNote": "When running on HTTPS Web, browsers may block http://192.168.4.1 requests — open that address directly or use the Captive Portal popup after joining the device Wi-Fi.",
+  "scanDeviceWifi": "Scan Wi-Fi from device",
+  "scanningWifi": "Scanning 2.4 GHz networks…",
+  "noWifiFound": "No 2.4 GHz networks found. You can enter the SSID manually below.",
+  "wifiSsidLabel": "Wi-Fi name (SSID, 2.4 GHz)",
+  "wifiPasswordLabel": "Wi-Fi password",
+  "wifiPasswordHint": "Leave empty for open networks",
+  "wifiSsidRequired": "Enter a Wi-Fi name (SSID) before connecting.",
+  "wifiAdvancedOptions": "Advanced options (Server & Token)",
+  "deviceTokenOptional": "Device Token (leave empty to keep existing)",
+  "connectDeviceWifi": "Connect device",
+  "connectingDeviceWifi": "Sending configuration to device…",
+  "deviceWifiConnected": "Connected to \"{ssid}\" (IP: {ip}). VTrans-Go3-Setup will turn off automatically.",
+  "@deviceWifiConnected": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      },
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceWifiUnreachable": "Could not reach the device at http://192.168.4.1. Make sure you joined VTrans-Go3-Setup Wi-Fi.",
+  "deviceWifiConnectFailed": "Device could not join the Wi-Fi network. Check the password or pick a 2.4 GHz network.",
+  "recordVoiceSample": "Record voice sample",
+  "stopVoiceSample": "Stop & save sample",
+  "voiceSampleSaved": "Saved voice sample for {name} ({seconds}s).",
+  "@voiceSampleSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
   }
 }

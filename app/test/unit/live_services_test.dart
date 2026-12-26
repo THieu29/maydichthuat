@@ -174,6 +174,8 @@ void main() {
       expect(turn.id, 'uploaded-turn-1');
       expect(turn.idx, 15);
       expect(turn.status, 'ok');
+      expect(turn.speakerName, 'TS. Hoàng');
+      expect(turn.speakerRole, 'teacher');
       expect(requests, hasLength(5));
     });
 

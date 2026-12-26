@@ -274,6 +274,8 @@ final class VtransApiClient {
         'idx': map['idx'],
         'device_id': map['device_id'],
         'speaker_id': map['speaker_id'],
+        'speaker_name': map['speaker_name'] ?? map['speaker'],
+        'speaker_role': map['speaker_role'] ?? map['role'],
         'spk_score': map['spk_score'],
         'spk_margin': map['spk_margin'],
         'src_lang': map['src_lang'],

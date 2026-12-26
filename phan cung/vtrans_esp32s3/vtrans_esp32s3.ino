@@ -8,6 +8,7 @@
 #include "pins.h"
 #include "status_led.h"
 #include "vtrans_client.h"
+#include "wifi_portal.h"
 
 namespace {
 
@@ -43,14 +44,57 @@ struct DebouncedButton {
   }
 };
 
+struct WifiButton {
+  int8_t pin = -1;
+  bool lastRaw = true;
+  bool stableState = true;
+  uint32_t lastChangeMs = 0;
+  uint32_t pressedAtMs = 0;
+  bool longFired = false;
+
+  void begin(int8_t gpioPin) {
+    pin = gpioPin;
+    pinMode(pin, INPUT_PULLUP);
+    lastRaw = digitalRead(pin) == HIGH;
+    stableState = lastRaw;
+    lastChangeMs = millis();
+  }
+
+  // Tra ve: 0 = khong co su kien, 1 = nhan ngan, 2 = nhan giu (>= BTN_WIFI_PORTAL_HOLD_MS)
+  uint8_t poll(uint32_t nowMs) {
+    if (pin < 0) return 0;
+    const bool raw = digitalRead(pin) == HIGH;
+    if (raw != lastRaw) {
+      lastRaw = raw;
+      lastChangeMs = nowMs;
+    }
+    if ((nowMs - lastChangeMs) >= vtrans_cfg::BTN_DEBOUNCE_MS && raw != stableState) {
+      stableState = raw;
+      if (!stableState) {
+        pressedAtMs = nowMs;
+        longFired = false;
+      } else if (!longFired) {
+        return 1;
+      }
+    }
+    if (!stableState && !longFired &&
+        (nowMs - pressedAtMs) >= vtrans_cfg::BTN_WIFI_PORTAL_HOLD_MS) {
+      longFired = true;
+      return 2;
+    }
+    return 0;
+  }
+};
+
 Preferences g_prefs;
 vtrans_audio::MicI2S g_mic;
 vtrans_audio::SpeakerI2S g_speaker;
 vtrans_led::StatusLed g_led;
+vtrans_portal::WifiPortal g_portal;
 
 DebouncedButton g_btnVolUp;
 DebouncedButton g_btnVolDown;
-DebouncedButton g_btnWifi;
+WifiButton g_btnWifi;
 DebouncedButton g_btnMeeting;
 
 String g_wifiSsid;
@@ -122,12 +166,30 @@ void setVolumeAndPersist(int newVol, bool playFeedback, bool upDirection) {
   }
 }
 
-void startWifiSearch(bool playChime) {
-  if (g_wifiSsid.isEmpty()) {
-    g_wifiSearching = false;
-    g_state = vtrans_led::DeviceState::Unconfigured;
-    Serial.println("[WiFi] Chua co SSID. Dung Serial: set wifi <ssid> <pass>");
+void refreshHealth(bool chimeOnReady);
+
+void startWifiPortal(bool playChime) {
+  g_wifiSearching = false;
+  g_recordedSamples = 0;
+  g_aboveCount = 0;
+  g_serverOk = false;
+  if (g_portal.begin()) {
+    g_state = vtrans_led::DeviceState::PortalMode;
+    g_led.update(g_state, millis());
+    if (playChime && g_speakerOk) g_speaker.chimeWifiSearch();
+  } else {
+    g_state = vtrans_led::DeviceState::Error;
     if (playChime && g_speakerOk) g_speaker.chimeError();
+  }
+}
+
+void startWifiSearch(bool playChime) {
+  if (g_portal.isActive()) {
+    g_portal.stop();
+  }
+  if (g_wifiSsid.isEmpty()) {
+    Serial.println("[WiFi] Chua co SSID -> tu dong mo Captive Portal...");
+    startWifiPortal(playChime);
     return;
   }
 
@@ -179,7 +241,9 @@ void printHelp() {
   Serial.println("  set wifi <ssid> <pass>        - Luu Wi-Fi vao NVS va ket noi");
   Serial.println("  set server <http://ip:8000>   - Luu URL FastAPI server");
   Serial.println("  set token <vtd_token>         - Luu X-Device-Token");
-  Serial.println("  wifi-connect                  - Tim/ket noi lai Wi-Fi (nhu nhan nut Wi-Fi)");
+  Serial.println("  wifi-connect                  - Tim/ket noi lai Wi-Fi (nhu nhan ngan nut Wi-Fi)");
+  Serial.println("  portal                        - Phat Wi-Fi cai dat 'VTrans-Go3-Setup' (nhu giu nut 2.5s)");
+  Serial.println("  portal-stop                   - Tat che do phat Wi-Fi cai dat");
   Serial.println("  new-meeting                   - Tao cuoc hop moi (nhu nhan nut Tao cuoc hop)");
   Serial.println("  vol <0-100>                   - Dat am luong loa (%)");
   Serial.println("  health                        - Kiem tra GET /healthz");
@@ -209,6 +273,10 @@ void printStatus() {
                 g_wifiSsid.isEmpty() ? "(trong)" : g_wifiSsid.c_str(),
                 WiFi.status() == WL_CONNECTED ? WiFi.localIP().toString().c_str()
                                               : (g_wifiSearching ? "dang tim mang..." : "chua ket noi"));
+  Serial.printf("Portal AP   : %s\n",
+                g_portal.isActive()
+                    ? (String("BAT - ") + g_portal.apSsid() + " @ http://" + g_portal.apIp()).c_str()
+                    : "TAT");
   Serial.printf("Server URL  : %s (%s)\n",
                 g_serverUrl.isEmpty() ? "(trong)" : g_serverUrl.c_str(),
                 g_serverOk ? "OK" : "chua kiem tra/loi");
@@ -272,6 +340,15 @@ void handleSerialCommand(String line) {
     refreshHealth(true);
   } else if (line == "wifi-connect") {
     startWifiSearch(true);
+  } else if (line == "portal") {
+    startWifiPortal(true);
+  } else if (line == "portal-stop") {
+    g_portal.stop();
+    if (!g_wifiSsid.isEmpty()) {
+      startWifiSearch(false);
+    } else {
+      g_state = vtrans_led::DeviceState::Unconfigured;
+    }
   } else if (line == "new-meeting") {
     if (WiFi.status() != WL_CONNECTED || !isConfigured()) {
       Serial.println("[Meeting] Chua ket noi Wi-Fi hoac thieu cau hinh.");
@@ -374,9 +451,21 @@ void pollButtons(uint32_t nowMs) {
         true,
         false);
   }
-  if (g_btnWifi.pressed(nowMs)) {
-    // Nhan 1 lan: den RGB nhap nhay tim/ket noi lai mang Wi-Fi
-    startWifiSearch(true);
+  const uint8_t wifiEvt = g_btnWifi.poll(nowMs);
+  if (wifiEvt == 2) {
+    // Nhan giu >= 2.5s: bat Captive Portal 'VTrans-Go3-Setup' de doi Wi-Fi moi
+    startWifiPortal(true);
+  } else if (wifiEvt == 1) {
+    if (g_portal.isActive()) {
+      if (!g_wifiSsid.isEmpty()) {
+        startWifiSearch(true);
+      }
+    } else if (g_wifiSsid.isEmpty()) {
+      startWifiPortal(true);
+    } else {
+      // Nhan 1 lan: den RGB nhap nhay tim/ket noi lai mang Wi-Fi da luu
+      startWifiSearch(true);
+    }
   }
   if (g_btnMeeting.pressed(nowMs)) {
     // Nhan nut mat tren: tao cuoc hop / phien trao doi moi
@@ -481,9 +570,34 @@ void setup() {
   g_speaker.chimeBoot();
   printHelp();
 
-  if (!isConfigured()) {
-    g_state = vtrans_led::DeviceState::Unconfigured;
-    Serial.println("[Config] Thiet bi chua du cau hinh Wi-Fi / Server / Token.");
+  vtrans_portal::PortalCallbacks cb;
+  cb.getSavedSsid = []() { return g_wifiSsid; };
+  cb.getServerUrl = []() { return g_serverUrl; };
+  cb.getMaskedToken = []() { return maskSecret(g_deviceToken); };
+  cb.hasToken = []() { return !g_deviceToken.isEmpty(); };
+  cb.onSaveCredentials = [](const vtrans_portal::ConnectRequest& req) {
+    g_wifiSsid = req.ssid;
+    g_wifiPass = req.password;
+    if (!req.serverUrl.isEmpty()) {
+      g_serverUrl = vtrans_http::normalizeBaseUrl(req.serverUrl);
+    }
+    if (!req.token.isEmpty()) {
+      g_deviceToken = req.token;
+    }
+    saveConfig();
+    Serial.printf("[Portal] Da luu NVS: SSID='%s' Server='%s' Token=%s\n",
+                  g_wifiSsid.c_str(), g_serverUrl.c_str(), maskSecret(g_deviceToken).c_str());
+  };
+  cb.onConnected = [](const String& ssid, const IPAddress& ip) {
+    Serial.printf("[WiFi] Da ket noi '%s': %s\n", ssid.c_str(), ip.toString().c_str());
+    refreshHealth(true);
+    g_led.update(g_state, millis());
+  };
+  g_portal.setCallbacks(cb);
+
+  if (g_wifiSsid.isEmpty()) {
+    Serial.println("[Config] Chua co Wi-Fi -> tu dong phat Wi-Fi cai dat (Captive Portal)...");
+    startWifiPortal(false);
     return;
   }
 
@@ -494,6 +608,13 @@ void loop() {
   const uint32_t now = millis();
   pollSerial();
   pollButtons(now);
+  if (g_portal.isActive()) {
+    g_portal.handle();
+    g_state = vtrans_led::DeviceState::PortalMode;
+    g_led.update(g_state, now);
+    delay(5);
+    return;
+  }
   g_led.update(g_state, now);
 
   if (!g_micOk || g_wavBuffer == nullptr) {
@@ -510,9 +631,9 @@ void loop() {
       g_led.update(g_state, millis());
     } else if ((now - g_wifiSearchStartMs) >= vtrans_cfg::WIFI_CONNECT_WAIT_MS) {
       g_wifiSearching = false;
-      g_state = vtrans_led::DeviceState::Error;
-      Serial.println("[WiFi] Het thoi gian tim mang. Nhan nut Wi-Fi de thu lai.");
+      Serial.println("[WiFi] Het thoi gian tim mang -> mo Captive Portal de cai dat lai.");
       if (g_speakerOk) g_speaker.chimeError();
+      startWifiPortal(false);
     }
     delay(20);
     return;

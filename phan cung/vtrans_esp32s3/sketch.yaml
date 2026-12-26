@@ -1,0 +1,5 @@
+default_fqbn: esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=default,UploadMode=default,UploadSpeed=921600,CPUFreq=240,FlashMode=qio,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=opi
+default_port: COM9
+default_protocol: serial
+default_port_config:
+  baudrate: 115200

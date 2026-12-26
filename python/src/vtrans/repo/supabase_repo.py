@@ -12,7 +12,8 @@ from .base import Repo, hash_token
 log = logging.getLogger(__name__)
 
 _TURN_COLS = (
-    "id,session_id,idx,status,device_id,speaker_id,spk_score,spk_margin,src_lang,tgt_lang,"
+    "id,session_id,idx,status,device_id,speaker_id,speaker_name,speaker_role,"
+    "spk_score,spk_margin,src_lang,tgt_lang,"
     "lid_method,audio_path,duration_s,asr_text,translation,mode,stt_model,llm_model,"
     "glossary_hits,speakers(name,role)"
 )
@@ -21,7 +22,8 @@ _TURN_COLS = (
 def _turn(row: dict) -> Turn:
     sp = row.pop("speakers", None) or {}
     t = Turn(**{k: v for k, v in row.items() if k in Turn.__dataclass_fields__})
-    t.speaker_name, t.speaker_role = sp.get("name"), sp.get("role")
+    t.speaker_name = sp.get("name") or t.speaker_name
+    t.speaker_role = sp.get("role") or t.speaker_role
     return t
 
 
@@ -62,6 +64,13 @@ class SupabaseRepo(Repo):
         await self.update_device(device_id, last_seen=datetime.now(timezone.utc).isoformat())
 
     # sessions / speakers
+    async def create_session(self, owner: str, title: str) -> Session:
+        r = await (self.c.table("sessions")
+                   .insert({"owner": owner, "title": title})
+                   .execute())
+        row = r.data[0]
+        return Session(**{k: v for k, v in row.items() if k in Session.__dataclass_fields__})
+
     async def get_session(self, session_id):
         r = await (self.c.table("sessions")
                    .select("id,owner,title,translate_mode,history_turns,lang_lock,summary,minutes_md,summarized_at")

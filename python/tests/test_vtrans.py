@@ -337,6 +337,8 @@ def test_evaluation_metrics():
 
 
 def test_cors_allows_vercel_and_localhost_origins():
+    from vtrans.main import turn_view
+
     s = Settings()
     repo = MemoryRepo()
     vad = Vad(s.models_dir / s.vad_model)
@@ -357,15 +359,98 @@ def test_cors_allows_vercel_and_localhost_origins():
                     "Origin": origin,
                     "Access-Control-Request-Method": "POST",
                     "Access-Control-Request-Headers": "Authorization,Content-Type",
+                    "Access-Control-Request-Private-Network": "true",
                 },
             )
             assert pre.status_code == 200
             assert pre.headers.get("access-control-allow-origin") == origin
+            assert pre.headers.get("access-control-allow-private-network") == "true"
 
             r = c.get("/healthz", headers={"Origin": origin})
             assert r.status_code == 200
             assert r.headers.get("access-control-allow-origin") == origin
 
+        blocked_pre = c.options(
+            "/v1/sessions/s1/turns",
+            headers={
+                "Origin": "https://evil.example",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Private-Network": "true",
+            },
+        )
+        assert blocked_pre.headers.get("access-control-allow-origin") is None
+        assert blocked_pre.headers.get("access-control-allow-private-network") is None
+
         blocked = c.get("/healthz", headers={"Origin": "https://evil.example"})
         assert blocked.status_code == 200
         assert blocked.headers.get("access-control-allow-origin") is None
+
+    view = turn_view(
+        Turn(
+            id="t1",
+            session_id="s1",
+            idx=1,
+            status="ok",
+            speaker_id="sp1",
+            speaker_name="TS. Hoàng",
+            speaker_role="teacher",
+            audio_path="s1/t1.wav",
+            glossary_hits=[["bộ lọc thông thấp", "low-pass filter"]],
+        )
+    )
+    assert view["speaker"] == "TS. Hoàng"
+    assert view["speaker_name"] == "TS. Hoàng"
+    assert view["role"] == "teacher"
+    assert view["speaker_role"] == "teacher"
+    assert view["audio_path"] == "s1/t1.wav"
+    assert view["glossary_hits"] == [["bộ lọc thông thấp", "low-pass filter"]]
+
+
+def test_device_create_session_endpoint():
+    s = Settings()
+    repo = MemoryRepo()
+    repo.add_device("desk-01", "tok-owned", owner="u1")
+    repo.add_device("desk-orphan", "tok-orphan", owner=None)
+
+    vad = Vad(s.models_dir / s.vad_model)
+    emb = SherpaEmbedder(s.models_dir / s.spk_model)
+    pipe = Pipeline(
+        s,
+        repo,
+        vad,
+        SttRouter([_OkStt()]),
+        Translator(LlmRouter([_OkLlm()]), GlossaryIndex([])),
+        emb,
+    )
+    app = create_app(Services(s, repo, pipe, lambda _: None))
+    w01 = (ROOT / "data" / "dialogues" / "demo_01" / "01.wav").read_bytes()
+
+    with TestClient(app) as c:
+        assert c.post("/v1/device/sessions", json={"title": "Test"}).status_code == 401
+        assert c.post(
+            "/v1/device/sessions",
+            json={"title": "Test"},
+            headers={"X-Device-Token": "wrong"},
+        ).status_code == 401
+        assert c.post(
+            "/v1/device/sessions",
+            json={"title": "Test"},
+            headers={"X-Device-Token": "tok-orphan"},
+        ).status_code == 409
+
+        r = c.post(
+            "/v1/device/sessions",
+            json={"title": "  Họp hội đồng  "},
+            headers={"X-Device-Token": "tok-owned"},
+        )
+        assert r.status_code == 201
+        data = r.json()
+        assert data["session_id"] == data["id"]
+        assert data["device_id"] == "desk-01"
+        assert data["title"] == "Họp hội đồng"
+        assert repo.devices["desk-01"].active_session_id == data["session_id"]
+        assert repo.sessions[data["session_id"]].owner == "u1"
+
+        rt = c.post("/v1/turns", content=w01, headers={"X-Device-Token": "tok-owned"})
+        assert rt.status_code == 200
+        assert rt.json()["session_id"] == data["session_id"]

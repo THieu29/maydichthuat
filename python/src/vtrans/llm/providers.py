@@ -54,12 +54,13 @@ class GeminiLlm:
                           parts=[types.Part.from_text(text=m["content"])])
             for m in messages if m["role"] != "system"
         ]
+        cfg_kw: dict = {"system_instruction": system or None, "temperature": 0.0,
+                        "max_output_tokens": max_tokens}
+        if "2.5" in self.model:
+            cfg_kw["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
         r = await self._c.aio.models.generate_content(
             model=self.model, contents=contents,
-            config=types.GenerateContentConfig(
-                system_instruction=system or None, temperature=0.0,
-                max_output_tokens=max_tokens,
-                thinking_config=types.ThinkingConfig(thinking_budget=0)),
+            config=types.GenerateContentConfig(**cfg_kw),
         )
         return LlmResult((r.text or "").strip(), self.name)
 

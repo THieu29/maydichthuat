@@ -436,5 +436,46 @@
         "type": "String"
       }
     }
+  },
+  "setupDeviceWifi": "Cấu hình Wi-Fi thiết bị",
+  "setupDeviceWifiTitle": "Cấu hình Wi-Fi cho VTrans Go 3",
+  "setupDeviceWifiSteps": "1. Giữ nút Wi-Fi trên thiết bị 2,5 giây (đèn RGB nhấp nháy tím).\n2. Kết nối điện thoại/máy tính vào Wi-Fi \"VTrans-Go3-Setup\" (không mật khẩu). Trang cài đặt sẽ tự mở, hoặc cấu hình ngay tại đây.",
+  "setupDeviceWifiHttpsNote": "Nếu dùng bản Web HTTPS, trình duyệt có thể chặn gọi thẳng http://192.168.4.1 — hãy mở trực tiếp địa chỉ đó hoặc dùng cửa sổ Captive Portal tự bật khi nối Wi-Fi thiết bị.",
+  "scanDeviceWifi": "Quét Wi-Fi từ thiết bị",
+  "scanningWifi": "Đang quét mạng 2.4 GHz…",
+  "noWifiFound": "Chưa thấy mạng 2.4 GHz nào. Bạn có thể tự nhập SSID bên dưới.",
+  "wifiSsidLabel": "Tên Wi-Fi (SSID, 2.4 GHz)",
+  "wifiPasswordLabel": "Mật khẩu Wi-Fi",
+  "wifiPasswordHint": "Để trống nếu mạng mở",
+  "wifiSsidRequired": "Nhập tên Wi-Fi (SSID) trước khi kết nối.",
+  "wifiAdvancedOptions": "Tùy chọn nâng cao (Server & Token)",
+  "deviceTokenOptional": "Device Token (để trống để giữ token cũ)",
+  "connectDeviceWifi": "Kết nối thiết bị",
+  "connectingDeviceWifi": "Đang gửi cấu hình tới thiết bị…",
+  "deviceWifiConnected": "Đã kết nối \"{ssid}\" (IP: {ip}). Mạng VTrans-Go3-Setup sẽ tự tắt.",
+  "@deviceWifiConnected": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      },
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceWifiUnreachable": "Chưa liên lạc được với thiết bị tại http://192.168.4.1. Hãy đảm bảo bạn đã nối Wi-Fi VTrans-Go3-Setup.",
+  "deviceWifiConnectFailed": "Thiết bị không kết nối được Wi-Fi. Kiểm tra mật khẩu hoặc chọn mạng 2.4 GHz.",
+  "recordVoiceSample": "Thu mẫu giọng",
+  "stopVoiceSample": "Dừng & lưu mẫu",
+  "voiceSampleSaved": "Đã lưu mẫu giọng cho {name} ({seconds}s).",
+  "@voiceSampleSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
   }
 }

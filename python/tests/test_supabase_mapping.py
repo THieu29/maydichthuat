@@ -90,3 +90,21 @@ async def test_all_turns_and_update_session():
         "minutes_md": "# M",
         "summarized_at": "2026-11-20T00:00:00Z",
     })
+
+
+async def test_turn_preserves_speaker_snapshot_when_join_missing():
+    repo, _ = repo_with_rows([
+        {
+            "id": "t1", "session_id": "session-1", "idx": 1, "status": "ok",
+            "speaker_id": None, "speaker_name": "TS. Hoàng", "speaker_role": "teacher",
+            "speakers": None,
+        },
+        {
+            "id": "t2", "session_id": "session-1", "idx": 2, "status": "ok",
+            "speaker_id": "s1", "speaker_name": "Old Name", "speaker_role": "student",
+            "speakers": {"name": "New Name", "role": "teacher"},
+        },
+    ])
+    turns = await repo.all_turns("session-1")
+    assert (turns[0].speaker_name, turns[0].speaker_role) == ("TS. Hoàng", "teacher")
+    assert (turns[1].speaker_name, turns[1].speaker_role) == ("New Name", "teacher")

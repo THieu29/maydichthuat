@@ -838,4 +838,76 @@ class AppLocalizationsVi extends AppLocalizations {
   String oauthProviderDisabled(String provider) {
     return 'Đăng nhập bằng $provider chưa được bật trên máy chủ xác thực.';
   }
+
+  @override
+  String get setupDeviceWifi => 'Cấu hình Wi-Fi thiết bị';
+
+  @override
+  String get setupDeviceWifiTitle => 'Cấu hình Wi-Fi cho VTrans Go 3';
+
+  @override
+  String get setupDeviceWifiSteps =>
+      '1. Giữ nút Wi-Fi trên thiết bị 2,5 giây (đèn RGB nhấp nháy tím).\n2. Kết nối điện thoại/máy tính vào Wi-Fi \"VTrans-Go3-Setup\" (không mật khẩu). Trang cài đặt sẽ tự mở, hoặc cấu hình ngay tại đây.';
+
+  @override
+  String get setupDeviceWifiHttpsNote =>
+      'Nếu dùng bản Web HTTPS, trình duyệt có thể chặn gọi thẳng http://192.168.4.1 — hãy mở trực tiếp địa chỉ đó hoặc dùng cửa sổ Captive Portal tự bật khi nối Wi-Fi thiết bị.';
+
+  @override
+  String get scanDeviceWifi => 'Quét Wi-Fi từ thiết bị';
+
+  @override
+  String get scanningWifi => 'Đang quét mạng 2.4 GHz…';
+
+  @override
+  String get noWifiFound =>
+      'Chưa thấy mạng 2.4 GHz nào. Bạn có thể tự nhập SSID bên dưới.';
+
+  @override
+  String get wifiSsidLabel => 'Tên Wi-Fi (SSID, 2.4 GHz)';
+
+  @override
+  String get wifiPasswordLabel => 'Mật khẩu Wi-Fi';
+
+  @override
+  String get wifiPasswordHint => 'Để trống nếu mạng mở';
+
+  @override
+  String get wifiSsidRequired => 'Nhập tên Wi-Fi (SSID) trước khi kết nối.';
+
+  @override
+  String get wifiAdvancedOptions => 'Tùy chọn nâng cao (Server & Token)';
+
+  @override
+  String get deviceTokenOptional => 'Device Token (để trống để giữ token cũ)';
+
+  @override
+  String get connectDeviceWifi => 'Kết nối thiết bị';
+
+  @override
+  String get connectingDeviceWifi => 'Đang gửi cấu hình tới thiết bị…';
+
+  @override
+  String deviceWifiConnected(String ssid, String ip) {
+    return 'Đã kết nối \"$ssid\" (IP: $ip). Mạng VTrans-Go3-Setup sẽ tự tắt.';
+  }
+
+  @override
+  String get deviceWifiUnreachable =>
+      'Chưa liên lạc được với thiết bị tại http://192.168.4.1. Hãy đảm bảo bạn đã nối Wi-Fi VTrans-Go3-Setup.';
+
+  @override
+  String get deviceWifiConnectFailed =>
+      'Thiết bị không kết nối được Wi-Fi. Kiểm tra mật khẩu hoặc chọn mạng 2.4 GHz.';
+
+  @override
+  String get recordVoiceSample => 'Thu mẫu giọng';
+
+  @override
+  String get stopVoiceSample => 'Dừng & lưu mẫu';
+
+  @override
+  String voiceSampleSaved(String name, String seconds) {
+    return 'Đã lưu mẫu giọng cho $name (${seconds}s).';
+  }
 }

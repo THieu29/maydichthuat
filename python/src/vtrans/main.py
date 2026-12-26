@@ -25,15 +25,25 @@ MAX_UPLOAD = 2_621_440  # 2.5 MB (~80 s PCM16 @16 kHz)
 def turn_view(t: Turn) -> dict:
     return {
         "type": "turn", "turn_id": t.id, "session_id": t.session_id, "idx": t.idx,
-        "status": t.status, "speaker_id": t.speaker_id, "speaker": t.speaker_name,
-        "role": t.speaker_role, "src_lang": t.src_lang, "tgt_lang": t.tgt_lang,
-        "lid_method": t.lid_method, "spk_score": t.spk_score, "asr_text": t.asr_text,
-        "translation": t.translation, "t_total_ms": t.t_total_ms, "error": t.error,
+        "status": t.status, "device_id": t.device_id, "speaker_id": t.speaker_id,
+        "speaker": t.speaker_name, "speaker_name": t.speaker_name,
+        "role": t.speaker_role, "speaker_role": t.speaker_role,
+        "src_lang": t.src_lang, "tgt_lang": t.tgt_lang, "lid_method": t.lid_method,
+        "spk_score": t.spk_score, "spk_margin": t.spk_margin, "audio_path": t.audio_path,
+        "duration_s": t.duration_s, "asr_text": t.asr_text, "translation": t.translation,
+        "mode": t.mode, "stt_model": t.stt_model, "llm_model": t.llm_model,
+        "glossary_hits": t.glossary_hits, "t_vad_ms": t.t_vad_ms, "t_spk_ms": t.t_spk_ms,
+        "t_stt_ms": t.t_stt_ms, "t_mt_ms": t.t_mt_ms, "t_total_ms": t.t_total_ms,
+        "error": t.error,
     }
 
 
 class SessionBody(BaseModel):
     session_id: str | None
+
+
+class DeviceSessionCreateBody(BaseModel):
+    title: str = "Cuoc hop VTrans"
 
 
 class EnrollBody(BaseModel):
@@ -64,7 +74,18 @@ def create_app(services: Services | None = None) -> FastAPI:
         allow_origin_regex=allow_origin_regex,
         allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "Accept", "X-Device-Token"],
+        allow_private_network=True,
     )
+
+    @app.middleware("http")
+    async def _strip_pna_for_disallowed_origin(request: Request, call_next):
+        response = await call_next(request)
+        if (
+            "access-control-allow-origin" not in response.headers
+            and "access-control-allow-private-network" in response.headers
+        ):
+            del response.headers["access-control-allow-private-network"]
+        return response
 
     def svc(request: Request) -> Services:
         return request.app.state.services
@@ -104,6 +125,33 @@ def create_app(services: Services | None = None) -> FastAPI:
                 "eval_mode": s.settings.eval_mode}
 
     # ------------------------------------------------------------ device API
+    @app.post("/v1/device/sessions", status_code=status.HTTP_201_CREATED)
+    async def device_create_session(
+        request: Request,
+        body: DeviceSessionCreateBody | None = None,
+        x_device_token: str = Header(default=""),
+    ):
+        s = svc(request)
+        if not x_device_token:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "missing device token")
+        dev = await s.repo.device_by_token(x_device_token)
+        if dev is None:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid device token")
+        if not dev.owner:
+            raise HTTPException(status.HTTP_409_CONFLICT, "device has no owner")
+        raw_title = (body.title if body is not None else "").strip()
+        title = (raw_title or "Cuoc hop VTrans")[:200]
+        session = await s.repo.create_session(dev.owner, title)
+        await s.repo.update_device(dev.id, active_session_id=session.id)
+        if hasattr(s.repo, "touch_device"):
+            await s.repo.touch_device(dev.id)
+        return {
+            "session_id": session.id,
+            "id": session.id,
+            "device_id": dev.id,
+            "title": session.title,
+        }
+
     @app.post("/v1/turns")
     async def device_turn(request: Request, x_device_token: str = Header(default="")):
         s = svc(request)

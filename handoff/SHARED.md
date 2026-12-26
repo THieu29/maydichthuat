@@ -1,7 +1,7 @@
 # Ngữ cảnh Dùng Chung 3 Mảng — VTrans (Vi - En Translate)
 
-- **Updated:** 2026-12-24 21:35 (+07)
-- **GitHub repo:** `https://github.com/THieu29/maydichthuat` (nhánh `main`, mốc đồng bộ gần nhất: `0ea53ed`)
+- **Updated:** 2026-12-26 23:00 (+07)
+- **GitHub repo:** `https://github.com/THieu29/maydichthuat` (nhánh `main`, đã đồng bộ cả 3 mảng `app/`, `python/`, `phan cung/`)
 - **Cấu trúc monorepo:**
   - `python/` → Backend FastAPI & Supabase (`handoff/server.md`)
   - `phan cung/` → ESP32-S3 firmware, KiCad 10 PCB, SolidWorks 2027 CAD (`handoff/hardware.md`)
@@ -17,10 +17,12 @@
 | :--- | :--- | :--- | :--- | :--- |
 | Health check | `GET /healthz` | ESP32-S3, App | FastAPI (`python/src/vtrans/main.py`) | Khớp |
 | Upload audio từ thiết bị | `POST /v1/turns` (`X-Device-Token`, `audio/wav`, ≤ 2.5 MB) | ESP32-S3 | FastAPI | Khớp |
-| Tạo phiên từ nút `MEET` | `POST /v1/device/sessions` (`X-Device-Token`, `{"title": "..."}`) | ESP32-S3 (`vtrans_client.h`) | FastAPI | **LỆCH — Server chưa có endpoint** |
-| Gắn session / enroll từ App | `POST /v1/devices/{id}/session`, `POST /v1/devices/{id}/enroll`, `POST /v1/speakers/{id}/enroll` | Flutter App | FastAPI | Khớp (cần kiểm chứng UI enroll E2E) |
+| Tạo phiên từ nút `MEET` | `POST /v1/device/sessions` (`X-Device-Token`, `{"title": "..."}`) | ESP32-S3 (`vtrans_client.h`) | FastAPI (`python/src/vtrans/main.py`) | **Khớp** (`201`, tự gắn `active_session_id`, `pytest 19/19 PASS`) |
+| Gắn session / enroll từ App | `POST /v1/devices/{id}/session`, `POST /v1/devices/{id}/enroll`, `POST /v1/speakers/{id}/enroll` | Flutter App (nút **Thu mẫu giọng** `enroll-mic-*` & tải WAV) | FastAPI | **Khớp** (`115/115` Flutter tests PASS, `20/20 pytest` PASS) |
 | Upload turn & biên bản | `POST /v1/sessions/{id}/turns`, `POST /v1/sessions/{id}/minutes` | Flutter App | FastAPI | Khớp |
-| Snapshot tên người nói khi xóa speaker | Bảng `turns` (`speaker_name`, `speaker_role` + trigger/backfill) | Flutter App (Live mode) | Supabase Postgres | **THIẾU — `ON DELETE SET NULL` làm mất tên sau F5** |
+| Snapshot tên người nói khi xóa speaker | Bảng `turns` (`speaker_name`, `speaker_role` + 2 trigger PostgreSQL) | Flutter App (Live mode) | Supabase Postgres + FastAPI + Flutter | **Khớp** (migration `add_turn_speaker_snapshot` đã apply trên remote; local `python/` & `app/` đã đồng bộ) |
+| Chrome Private Network Access (Vercel → Local) | `Access-Control-Allow-Private-Network: true` (`allow_private_network=True` + strip khi origin bị chặn) | `https://vetrans.vercel.app` | FastAPI (`0.0.0.0:8000`) | **Khớp** (LIVE verified: `vetrans.vercel.app` → `200`/`PNA=true`, `evil.example` → `400`/rỗng) |
+| Cấu hình Wi-Fi thiết bị (2-trong-1) | SoftAP `VTrans-Go3-Setup` (`192.168.4.1`), Captive Portal HTML + `GET /api/info`, `GET /api/scan`, `POST /api/connect` | Flutter App (`DeviceWifiSetupDialog`), Trình duyệt | ESP32-S3 (`wifi_portal.h`) | **Khớp** (`COM9` phát AP OK, `flutter analyze` sạch) |
 
 ## Sơ đồ chân chốt cuối (YD-ESP32-S3 N16R8)
 - **Tránh:** `GPIO 35/36/37` (OPI PSRAM 8 MB); không giữ `GPIO 0` lúc boot.

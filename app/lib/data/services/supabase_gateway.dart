@@ -35,7 +35,8 @@ final class SupabaseGateway implements AuthRepository {
   static const deviceColumns =
       'id,owner,name,active_session_id,enroll_speaker_id,last_seen';
   static const turnColumns =
-      'id,session_id,idx,device_id,speaker_id,spk_score,spk_margin,src_lang,'
+      'id,session_id,idx,device_id,speaker_id,speaker_name,speaker_role,'
+      'spk_score,spk_margin,src_lang,'
       'tgt_lang,lid_method,audio_path,duration_s,asr_text,translation,mode,'
       'stt_model,llm_model,glossary_hits,t_vad_ms,t_spk_ms,t_stt_ms,t_mt_ms,'
       't_total_ms,status,error,reply_to_turn_id,created_at';
