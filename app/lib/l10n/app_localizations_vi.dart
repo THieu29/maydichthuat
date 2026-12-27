@@ -45,6 +45,50 @@ class AppLocalizationsVi extends AppLocalizations {
   String get changeFile => 'Đổi tệp';
 
   @override
+  String get mediaLimits =>
+      'WAV, MP3, M4A · Tối đa 30 phút và 64 MiB. Tự động phân nhóm người nói.';
+
+  @override
+  String get pickMedia => 'Chọn tệp âm thanh';
+
+  @override
+  String get localOnly =>
+      'Dùng FastAPI trên 127.0.0.1 để dịch tệp dài, MP3, M4A, tách người nói và tạo giọng đọc.';
+
+  @override
+  String get mediaInvalid =>
+      'Không đọc được âm thanh. Chọn WAV, MP3 hoặc M4A hợp lệ.';
+
+  @override
+  String get unidentified => 'Chưa xác định';
+
+  @override
+  String get localVoice => 'Giọng đọc AI cục bộ';
+
+  @override
+  String get pickVoice => 'Chọn mẫu giọng WAV';
+
+  @override
+  String get voiceHint =>
+      'Mẫu WAV PCM 16-bit, 3–8 giây, một người nói. Mẫu chỉ được xử lý trên máy này.';
+
+  @override
+  String get voiceConsent => 'Tôi có quyền dùng mẫu này để tạo giọng đọc AI.';
+
+  @override
+  String get listenTranslation => 'Nghe bản dịch';
+
+  @override
+  String get voiceFailed =>
+      'Không tạo được giọng đọc. Kiểm tra mẫu và VieNeu trên máy này.';
+
+  @override
+  String get voiceBusy => 'Đang tạo giọng…';
+
+  @override
+  String get removeSample => 'Bỏ mẫu';
+
+  @override
   String get appTitle => 'Vi - En Translate';
 
   @override

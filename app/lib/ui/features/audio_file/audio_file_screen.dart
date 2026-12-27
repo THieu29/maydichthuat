@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../data/services/audio_file_picker.dart';
-import '../../../domain/models/turn.dart';
+import '../../../domain/models/audio_segment.dart';
+import '../../../data/services/vtrans_api_client.dart';
+import 'voice_controls.dart';
 import '../../core/l10n.dart';
 
 import '../../core/widgets/glass_surface.dart';
@@ -19,8 +21,23 @@ class AudioFileScreen extends StatelessWidget {
     builder: (context, _) => AudioFileForm(
       key: ValueKey((model.repository, model.sessionId)),
       destination: model.session?.title,
-      translate: model.repository.canTranslateAudioFile
-          ? (clip) => model.uploadTurnAudio(clip.bytes, filename: 'audio.wav')
+      pick: model.repository.localAudioApi == null
+          ? AudioClip.pick
+          : AudioClip.pickMedia,
+      voice: model.repository.localAudioApi == null
+          ? null
+          : (turn, bytes, consent) => model.repository.localAudioApi!
+                .renderVoice(turn.sessionId, turn.id, bytes, consent: consent),
+      translate: model.repository.localAudioApi != null
+          ? (clip) => model.importAudio(clip.name, clip.bytes)
+          : model.repository.canTranslateAudioFile
+          ? (clip) async => [
+              AudioSegment(
+                await model.uploadTurnAudio(clip.bytes, filename: 'audio.wav'),
+                Duration.zero,
+                Duration(milliseconds: (clip.seconds * 1000).round()),
+              ),
+            ]
           : null,
     ),
   );
@@ -32,9 +49,11 @@ class AudioFileForm extends StatefulWidget {
     required this.destination,
     required this.translate,
     this.pick = AudioClip.pick,
+    this.voice,
   });
   final String? destination;
-  final Future<Turn> Function(AudioClip)? translate;
+  final VoiceRenderer? voice;
+  final Future<List<AudioSegment>> Function(AudioClip)? translate;
   final Future<AudioClip?> Function() pick;
 
   @override
@@ -43,7 +62,7 @@ class AudioFileForm extends StatefulWidget {
 
 class _AudioFileFormState extends State<AudioFileForm> {
   AudioClip? clip;
-  Turn? result;
+  List<AudioSegment>? result;
   Object? failure;
   bool picking = false;
   bool sending = false;
@@ -89,7 +108,8 @@ class _AudioFileFormState extends State<AudioFileForm> {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final ready = widget.translate != null;
-    final turn = result;
+    final segments = result;
+    final local = widget.voice != null;
     final busy = sending || picking;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -132,7 +152,9 @@ class _AudioFileFormState extends State<AudioFileForm> {
                                 ),
                               Text(
                                 clip == null
-                                    ? l.wavLimits
+                                    ? (local ? l.mediaLimits : l.wavLimits)
+                                    : local
+                                    ? '${(clip!.bytes.length / 1024).ceil()} KiB'
                                     : '${clip!.seconds.toStringAsFixed(1)} s · ${(clip!.bytes.length / 1024).ceil()} KiB',
                                 style: text.bodyMedium?.copyWith(
                                   color: colors.onSurfaceVariant,
@@ -151,16 +173,36 @@ class _AudioFileFormState extends State<AudioFileForm> {
                       onPressed: busy ? null : choose,
                       icon: const MorphIcon(icon: MorphIcons.upload, size: 20),
                       label: Text(
-                        clip == null ? l.chooseWavFile : l.changeFile,
+                        clip == null
+                            ? (local ? l.pickMedia : l.chooseWavFile)
+                            : l.changeFile,
                       ),
                     ),
+                    if (!local && ready)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text(l.localOnly),
+                      ),
                     if (failure != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 12),
                         child: Semantics(
                           liveRegion: true,
                           child: Text(
-                            failure is AudioFileTooLong
+                            local &&
+                                    (failure is AudioFileTooLong ||
+                                        failure is VtransApiException &&
+                                            (failure as VtransApiException)
+                                                    .statusCode ==
+                                                413)
+                                ? l.mediaLimits
+                                : local &&
+                                      failure is VtransApiException &&
+                                      (failure as VtransApiException)
+                                              .statusCode ==
+                                          400
+                                ? l.mediaInvalid
+                                : failure is AudioFileTooLong
                                 ? l.fileTooLong
                                 : context.apiErrorMessage(failure!),
                             style: TextStyle(color: colors.error),
@@ -182,7 +224,7 @@ class _AudioFileFormState extends State<AudioFileForm> {
                     ] else ...[
                       Text(l.fileDestination, style: text.bodySmall),
                       Text(widget.destination!, style: text.titleMedium),
-                      if (turn == null) ...[
+                      if (segments == null) ...[
                         const SizedBox(height: 16),
                         FilledButton(
                           style: FilledButton.styleFrom(
@@ -203,7 +245,24 @@ class _AudioFileFormState extends State<AudioFileForm> {
                   ],
                 ),
               ),
-              if (turn != null) ...[
+              if (segments != null && segments.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(l.noSpeechDetected),
+                ),
+              if (segments != null &&
+                  widget.voice != null &&
+                  segments.any(
+                    (s) =>
+                        s.turn.status == 'ok' &&
+                        (s.turn.translation ?? '').isNotEmpty,
+                  ))
+                VoiceControls(
+                  key: ObjectKey(segments),
+                  segments: segments,
+                  render: widget.voice!,
+                ),
+              for (final segment in segments ?? const <AudioSegment>[]) ...[
                 const SizedBox(height: 16),
                 GlassSurface(
                   strong: true,
@@ -212,12 +271,21 @@ class _AudioFileFormState extends State<AudioFileForm> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        if (turn.status == 'no_speech')
+                        Text(
+                          '${segment.range}  ·  ${segment.turn.speakerName ?? l.unidentified}',
+                          style: text.titleSmall?.copyWith(
+                            color: colors.primary,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        if (segment.turn.status == 'error')
+                          Text(l.requestFailed)
+                        else if (segment.turn.status == 'no_speech')
                           Text(l.noSpeechDetected)
                         else ...[
                           Text(l.original, style: text.labelLarge),
                           const SizedBox(height: 6),
-                          Text(turn.asrText ?? '—'),
+                          Text(segment.turn.asrText ?? '—'),
                           const Divider(height: 32),
                           Text(
                             l.translation,
@@ -227,9 +295,9 @@ class _AudioFileFormState extends State<AudioFileForm> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            (turn.translation ?? '').trim().isEmpty
+                            (segment.turn.translation ?? '').trim().isEmpty
                                 ? l.translationUnavailable
-                                : turn.translation!,
+                                : segment.turn.translation!,
                             style: text.titleMedium,
                           ),
                         ],

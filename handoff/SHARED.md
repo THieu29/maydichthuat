@@ -1,6 +1,6 @@
 # Ngữ cảnh Dùng Chung 3 Mảng — VTrans (Vi - En Translate)
 
-- **Updated:** 2026-12-27 23:04 (+07)
+- **Updated:** 2026-12-27 23:45 (+07)
 - **GitHub repo:** `https://github.com/THieu29/maydichthuat` (nhánh `main`, đã đồng bộ cả 3 mảng `app/`, `python/`, `phan cung/`)
 - **Cấu trúc monorepo:**
   - `python/` → Backend FastAPI & Supabase (`handoff/server.md`)
@@ -16,6 +16,8 @@
 
 | Luồng | Endpoint / Bảng | Bên gọi | Bên cung cấp | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- |
+| Nhập tệp (chỉ loopback) | `POST /v1/sessions/{id}/audio-files` multipart file WAV/MP3/M4A ≤64 MiB, ≤30 phút | Flutter | FastAPI local | Trả segments gồm turn, start_ms, end_ms, speaker_name |
+| Giọng AI (chỉ loopback) | `POST /v1/sessions/{id}/voice` multipart file WAV PCM16 3–8 giây, turn_id, consent=true | Flutter | VieNeu local | Trả audio/wav, không lưu mẫu lâu dài |
 | Health check | `GET /healthz` | ESP32-S3, App | FastAPI (`python/src/vtrans/main.py`) | Khớp |
 | Upload audio từ thiết bị | `POST /v1/turns` (`X-Device-Token`, `audio/wav`, ≤ 2.5 MB) | ESP32-S3 | FastAPI | Khớp |
 | Tạo phiên từ nút `MEET` | `POST /v1/device/sessions` (`X-Device-Token`, `{"title": "..."}`) | ESP32-S3 (`vtrans_client.h`) | FastAPI (`python/src/vtrans/main.py`) | **Khớp** (`201`, tự gắn `active_session_id`, `pytest 19/19 PASS`) |

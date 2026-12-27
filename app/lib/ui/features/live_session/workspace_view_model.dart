@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../../data/repositories/workspace_repository.dart';
 import '../../../data/services/vtrans_api_client.dart';
 import '../../../domain/meeting_minutes.dart';
+import '../../../domain/models/audio_segment.dart';
 import '../../../domain/models/models.dart';
 import '../../../domain/turn_feed_merger.dart';
 import '../../../domain/wav_codec.dart';
@@ -88,6 +89,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
     }
     return turn;
   }
+
   void selectTurn(String? id) {
     selectedTurnId = id;
     notifyListeners();
@@ -214,10 +216,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
         beforeIndex: turns.first.idx,
       );
       if (!_disposed && generation == _generation) {
-        turns = TurnFeedMerger.merge(
-          older.map(_withPreservedSpeaker),
-          turns,
-        );
+        turns = TurnFeedMerger.merge(older.map(_withPreservedSpeaker), turns);
         hasOlder = older.length == 50;
       }
     } on Object catch (error) {
@@ -240,6 +239,19 @@ final class WorkspaceViewModel extends ChangeNotifier {
     return status;
   }
 
+  Future<List<AudioSegment>> importAudio(String name, Uint8List bytes) async {
+    final target = repository;
+    final id = sessionId!;
+    final segments = await target.localAudioApi!.importAudio(id, name, bytes);
+    if (!_disposed && target == repository && id == sessionId) {
+      for (final segment in segments) {
+        turns = TurnFeedMerger.upsert(turns, segment.turn);
+      }
+      notifyListeners();
+    }
+    return segments;
+  }
+
   Future<Turn> uploadTurnAudio(
     List<int> wavBytes, {
     String filename = 'turn.wav',
@@ -249,10 +261,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
   }) async {
     final id = sessionId;
     if (id == null) {
-      throw const VtransApiException(
-        VtransErrorCode.notFound,
-        statusCode: 404,
-      );
+      throw const VtransApiException(VtransErrorCode.notFound, statusCode: 404);
     }
     final target = repository;
     final turn = await target.uploadTurnAudio(
@@ -281,10 +290,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
   }) async {
     final id = sessionId;
     if (id == null) {
-      throw const VtransApiException(
-        VtransErrorCode.notFound,
-        statusCode: 404,
-      );
+      throw const VtransApiException(VtransErrorCode.notFound, statusCode: 404);
     }
     final reply = await repository.createReplyTurn(
       sessionId: id,
@@ -359,10 +365,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
   }) async {
     final id = targetSessionId ?? sessionId;
     if (id == null) {
-      throw const VtransApiException(
-        VtransErrorCode.notFound,
-        statusCode: 404,
-      );
+      throw const VtransApiException(VtransErrorCode.notFound, statusCode: 404);
     }
     await repository.attachSpeaker(id, speakerId);
     if (id == sessionId) {
@@ -419,10 +422,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
   }) async {
     final target = sessions.where((s) => s.id == targetSessionId).firstOrNull;
     if (target == null) {
-      throw const VtransApiException(
-        VtransErrorCode.notFound,
-        statusCode: 404,
-      );
+      throw const VtransApiException(VtransErrorCode.notFound, statusCode: 404);
     }
     final source = repository;
     final serverResult = await source.generateServerMinutes(
@@ -466,9 +466,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
       );
     }
     if (_disposed || !identical(source, repository)) return saved;
-    sessions = [
-      for (final s in sessions) s.id == saved.id ? saved : s,
-    ];
+    sessions = [for (final s in sessions) s.id == saved.id ? saved : s];
     notifyListeners();
     return saved;
   }
@@ -477,9 +475,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
     final source = repository;
     final updated = await source.clearSessionMinutes(targetSessionId);
     if (_disposed || !identical(source, repository)) return updated;
-    sessions = [
-      for (final s in sessions) s.id == updated.id ? updated : s,
-    ];
+    sessions = [for (final s in sessions) s.id == updated.id ? updated : s];
     notifyListeners();
     return updated;
   }

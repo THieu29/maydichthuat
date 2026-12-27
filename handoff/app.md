@@ -1,16 +1,22 @@
 # Trạng thái Mảng App — Flutter Vi - En Translate (`app/`)
 
-- **Updated:** 2026-12-27 23:13 (+07)
+- **Updated:** 2026-12-27 23:45 (+07)
 - **Agent:** ChatGPT/Codex
-- **Commit:** `cc63ca3` (base) + tab Dịch tệp trong commit này
+- **Commit:** `f7fbaef` (base) + import audio và giọng đọc local trong commit này
 - **State:** READY
 
 ## Completed Since Last Sync
+- Tab Dịch tệp dùng FastAPI cục bộ để dịch WAV/MP3/M4A, hiển thị đoạn theo thời gian và người nói. Với máy chủ từ xa, giữ luồng WAV ngắn.
+- Giọng đọc AI dùng mẫu WAV PCM16 dài 3–8 giây, xác nhận quyền sử dụng, phát lần lượt và dừng. Không tự lấy mẫu từ cuộc họp.
+- flutter analyze --no-pub sạch, flutter test --no-pub đạt 119/119, flutter build web --no-pub --no-wasm-dry-run thành công.
+
+### Mốc trước
 - Thêm tab Dịch tệp (`/#/audio`) trong `app/lib/app.dart` và `adaptive_scaffold.dart`. Giao diện Việt/Anh, chọn WAV bằng file_selector, kiểm tra 2,5 MiB và 60 giây, xem tên hội thoại trước khi gửi.
 - `audio_file_screen.dart`, `audio_file_picker.dart` dùng luồng FastAPI hiện tại. Hiển thị nguyên bản và bản dịch, cho thử lại khi lỗi. Chặn kết quả từ phiên cũ khi chuyển hội thoại.
 - `flutter analyze --no-pub` sạch. `flutter test --no-pub -r expanded` đạt 117/117, gồm `test/audio_file_test.dart` với phản hồi giả lập. `flutter build web --no-pub --no-wasm-dry-run` thành công.
 
 ## Next Steps
+- Kiểm thử trình duyệt thật đăng nhập, FastAPI http://127.0.0.1:8000, nhập tệp nhiều người và nghe bản dịch với mẫu được phép. Không dùng giọng người khác nếu chưa được phép.
 1. Kiểm tra bản Web production có tab Dịch tệp. Đăng nhập, cấu hình FastAPI, mở hội thoại và thử WAV có lời Việt và Anh trên Web, Windows, Android. Đối chiếu lượt đã lưu sau khi tải lại.
 2. Tiếp tục kiểm tra GitHub OAuth, Google OAuth nếu cần, đăng ký giọng và Live trên thiết bị thật theo bàn giao trước.
 
@@ -18,6 +24,7 @@
 - None. Chưa kiểm thử E2E tab mới với tài khoản thật hoặc xác nhận deploy App.
 
 ## Cross-Stream Impact
+- Đã cập nhật SHARED.md cho audio-files và voice trên cùng máy. Không đổi schema hoặc GPIO.
 - Không đổi API, schema hoặc GPIO. Dùng `POST /v1/sessions/{id}/turns`. Tệp được xử lý như một lượt trong hội thoại hiện tại.
 
 ## Lịch sử mốc trước (2026-12-26)

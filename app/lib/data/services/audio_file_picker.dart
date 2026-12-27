@@ -13,17 +13,42 @@ class AudioClip {
   final Uint8List bytes;
   final double seconds;
 
-  static Future<AudioClip?> pick() async {
+  static Future<AudioClip?> pick() => _pick(false);
+  static Future<AudioClip?> pickMedia() => _pick(true);
+  static Future<AudioClip?> _pick(bool media) async {
     final file = await openFile(
       acceptedTypeGroups: [
-        const XTypeGroup(
-          label: 'WAV',
-          extensions: ['wav'],
-          uniformTypeIdentifiers: ['com.microsoft.waveform-audio'],
-        ),
+        if (media)
+          const XTypeGroup(
+            label: 'Audio',
+            extensions: ['wav', 'mp3', 'm4a'],
+            uniformTypeIdentifiers: [
+              'com.microsoft.waveform-audio',
+              'public.mp3',
+              'public.mpeg-4-audio',
+            ],
+          )
+        else
+          const XTypeGroup(
+            label: 'WAV',
+            extensions: ['wav'],
+            uniformTypeIdentifiers: ['com.microsoft.waveform-audio'],
+          ),
       ],
     );
     if (file == null) return null;
+    if (media) {
+      final size = await file.length();
+      if (size > 64 * 1024 * 1024) throw AudioFileTooLong();
+      if (size == 0 ||
+          !RegExp(
+            r'\.(wav|mp3|m4a)$',
+            caseSensitive: false,
+          ).hasMatch(file.name)) {
+        throw const VtransApiException(VtransErrorCode.invalidAudio);
+      }
+      return AudioClip._(file.name, await file.readAsBytes(), 0);
+    }
     if (await file.length() > VtransApiClient.maxUploadBytes) {
       throw const VtransApiException(VtransErrorCode.audioTooLarge);
     }

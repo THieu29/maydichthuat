@@ -1,11 +1,16 @@
 # Trạng thái Mảng Server — FastAPI & Supabase (`python/`)
 
-- **Updated:** 2026-12-27 23:04 (+07)
+- **Updated:** 2026-12-27 23:45 (+07)
 - **Agent:** ChatGPT/Codex
-- **Commit:** `16ff323` (base) + thay đổi cloud trong commit này
+- **Commit:** `f7fbaef` (base) + import audio và giọng đọc local trong commit này
 - **State:** READY
 
 ## Completed Since Last Sync
+- FastAPI cục bộ giải mã với PyAV, dùng VAD và embedding nhóm người nói, xử lý từng lượt tối đa 45 giây. VieNeu v3 Turbo tạo WAV từ bản dịch thuộc phiên đã xác thực, không đăng ký mẫu lâu dài.
+- Đã cài uv sync --locked --extra media --extra voice. Giữ cả hai extra khi sync local. VTrans-Uvicorn đã nạp lại, healthz 200, OpenAPI có cả hai route.
+- pytest đạt 27/27 (MP3, M4A, WAV, hai giọng demo A–B–A, quyền truy cập), ruff sạch ở các file sửa. Đã tạo thử WAV tiếng Anh bằng mẫu tổng hợp cục bộ.
+
+### Mốc trước
 - Vercel Production `vtrans-api` tại https://vtrans-api.vercel.app, deployment `dpl_9C93iNvrAfRzd98JaNQmXL8RXxx7` READY. Đã triển khai từ tệp backend qua Vercel API, chưa liên kết tự deploy từ Git. Thư mục gốc cho lần deploy tiếp theo là `python/`. Dùng riêng project backend, giữ nguyên project Flutter.
 - `python/app.py`, `vercel.json`, `.vercelignore`: ASGI, tải hai model khi build, chờ ghi nền trước khi trả lượt. `src/vtrans/repo/supabase_repo.py` chuyển sang `create_async_client`, cố định Supabase Python 2.34.1 sau lỗi import trên cloud.
 - Bản mô phỏng dùng WAV tổng hợp: im lặng → no_speech, tín hiệu → ok, embedding 512 chiều. Production đã loại bỏ `/smoke` (404).
@@ -36,6 +41,7 @@
 - Đã bổ sung `POST /v1/device/sessions` khớp `phan cung/vtrans_esp32s3/vtrans_client.h`.
 
 ## Next Steps
+- Kiểm thử trình duyệt thật đăng nhập, FastAPI http://127.0.0.1:8000, nhập tệp nhiều người và nghe bản dịch với mẫu được phép. Không dùng giọng người khác nếu chưa được phép.
 1. Thử trên Flutter bằng URL cloud, kiểm tra JWT, micro và Realtime. Đo thêm độ trễ sau thời gian không có yêu cầu. Trước khi thử ESP32 qua Internet, bật kiểm tra chứng chỉ máy chủ thay cho setInsecure trong vtrans_client.h.
 2. **Dọn 8 cảnh báo `ruff` E501 có sẵn** (ngoài phạm vi patch hiện tại) ở `minutes.py`, `supabase_repo.py`, `test_supabase_mapping.py`, `test_vtrans.py` nếu cần CI lint sạch 100%.
 3. Sau lần đăng nhập Windows tiếp theo, kiểm tra `Get-ScheduledTask VTrans-Uvicorn` và `Invoke-RestMethod http://127.0.0.1:8000/healthz`. Khi bảo trì, dùng `Disable-ScheduledTask VTrans-Uvicorn` rồi `Stop-ScheduledTask VTrans-Uvicorn`. Bật lại bằng `Enable-ScheduledTask VTrans-Uvicorn` rồi `Start-ScheduledTask VTrans-Uvicorn`.
@@ -45,5 +51,6 @@
 - Phía phần cứng vẫn chờ chọn cổng Serial (`COM10` hay nạp lại `COM9` với `CDCOnBoot=default`) và chuyển Wi-Fi sang 2.4 GHz (PC đang ở `CaPheOngBau` kênh 48 = 5 GHz).
 
 ## Cross-Stream Impact
+- Đã cập nhật SHARED.md cho audio-files và voice trên cùng máy. Không đổi schema hoặc GPIO.
 - Flutter có thể chọn https://vtrans-api.vercel.app trong Cài đặt → Kết nối. Chưa đổi cấu hình mặc định Flutter hoặc ESP32. Giữ nguyên API, schema, GPIO và cổng 8000 local.
 - Contract `POST /v1/device/sessions`, snapshot `speaker_name`/`speaker_role`, và PNA cho `https://vetrans.vercel.app` → `http://127.0.0.1:8000` đã **khớp 100%** ở backend & database.

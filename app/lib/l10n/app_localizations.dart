@@ -164,6 +164,84 @@ abstract class AppLocalizations {
   /// **'Đổi tệp'**
   String get changeFile;
 
+  /// No description provided for @mediaLimits.
+  ///
+  /// In vi, this message translates to:
+  /// **'WAV, MP3, M4A · Tối đa 30 phút và 64 MiB. Tự động phân nhóm người nói.'**
+  String get mediaLimits;
+
+  /// No description provided for @pickMedia.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn tệp âm thanh'**
+  String get pickMedia;
+
+  /// No description provided for @localOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng FastAPI trên 127.0.0.1 để dịch tệp dài, MP3, M4A, tách người nói và tạo giọng đọc.'**
+  String get localOnly;
+
+  /// No description provided for @mediaInvalid.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được âm thanh. Chọn WAV, MP3 hoặc M4A hợp lệ.'**
+  String get mediaInvalid;
+
+  /// No description provided for @unidentified.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xác định'**
+  String get unidentified;
+
+  /// No description provided for @localVoice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giọng đọc AI cục bộ'**
+  String get localVoice;
+
+  /// No description provided for @pickVoice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn mẫu giọng WAV'**
+  String get pickVoice;
+
+  /// No description provided for @voiceHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu WAV PCM 16-bit, 3–8 giây, một người nói. Mẫu chỉ được xử lý trên máy này.'**
+  String get voiceHint;
+
+  /// No description provided for @voiceConsent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi có quyền dùng mẫu này để tạo giọng đọc AI.'**
+  String get voiceConsent;
+
+  /// No description provided for @listenTranslation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe bản dịch'**
+  String get listenTranslation;
+
+  /// No description provided for @voiceFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tạo được giọng đọc. Kiểm tra mẫu và VieNeu trên máy này.'**
+  String get voiceFailed;
+
+  /// No description provided for @voiceBusy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tạo giọng…'**
+  String get voiceBusy;
+
+  /// No description provided for @removeSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ mẫu'**
+  String get removeSample;
+
   /// No description provided for @appTitle.
   ///
   /// In vi, this message translates to:

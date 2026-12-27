@@ -34,6 +34,12 @@ eval = [
     "sacrebleu>=2.6.0",
     "scikit-learn>=1.9.1",
 ]
+media = [
+    "av>=19.1.0",
+]
+voice = [
+    "vieneu>=3",
+]
 
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]

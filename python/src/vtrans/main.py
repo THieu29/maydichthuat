@@ -2,14 +2,28 @@
 
 from __future__ import annotations
 
+import asyncio
+import io
 import logging
 from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile, status
+from fastapi import (
+    Depends,
+    FastAPI,
+    File,
+    Form,
+    Header,
+    HTTPException,
+    Request,
+    Response,
+    UploadFile,
+    status,
+)
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from .audio import import_file, voice, wav
 from .audio.wav import AudioError
 from .auth import current_user
 from .config import get_settings
@@ -228,6 +242,59 @@ def create_app(services: Services | None = None) -> FastAPI:
         session = await own_session(s, session_id, uid)
         turn = await s.pipeline.process(session, await read_upload(file))
         return turn_view(turn)
+
+    def require_local(request: Request):
+        if (request.url.hostname not in ("127.0.0.1", "::1", "localhost")
+                or not request.client or request.client.host not in ("127.0.0.1", "::1")):
+            raise HTTPException(403, "local backend required")
+
+    # Bound concurrent decoding and avoid unbounded queued inference.
+    import_slot = asyncio.Lock()
+
+    @app.post("/v1/sessions/{session_id}/audio-files", dependencies=[Depends(require_local)])
+    async def import_audio(session_id: str, request: Request, file: UploadFile = File(...),
+                           uid: str = Depends(current_user)):
+        s = svc(request)
+        session = await own_session(s, session_id, uid)
+        if not file.size or file.size > import_file.MAX_BYTES:
+            raise HTTPException(413, "expected a file up to 64 MiB")
+        kind = (file.filename or "").rsplit(".", 1)[-1].lower()
+        if import_slot.locked():
+            raise HTTPException(429, "another import is running")
+        async with import_slot:
+            source = io.BytesIO(await file.read(import_file.MAX_BYTES + 1))
+            audio = await asyncio.to_thread(import_file.decode_file, source, kind)
+            source.close()
+            pieces = await asyncio.to_thread(import_file.diarize, audio, s.pipeline)
+            results = []
+            for piece in pieces:
+                if await request.is_disconnected():
+                    break
+                data = wav.encode(audio[piece.start:piece.end])
+                turn = await s.pipeline.process(session, data)
+                if not turn.speaker_id and piece.speaker is not None:
+                    turn.speaker_name = f"Speaker {piece.speaker + 1}"
+                    await s.repo.update_turn(turn, "speaker_name")
+                results.append({**turn_view(turn), "id": turn.id,
+                                "start_ms": piece.start * 1000 // wav.SR,
+                                "end_ms": piece.end * 1000 // wav.SR})
+            return {"segments": results}
+
+    @app.post("/v1/sessions/{session_id}/voice", dependencies=[Depends(require_local)])
+    async def translated_voice(session_id: str, request: Request, turn_id: str = Form(...),
+                               consent: bool = Form(False), file: UploadFile = File(...),
+                               uid: str = Depends(current_user)):
+        s = svc(request)
+        await own_session(s, session_id, uid)
+        if not consent:
+            raise HTTPException(422, "permission required")
+        turns = await s.repo.all_turns(session_id)
+        text = next((t.translation for t in turns if t.id == turn_id and t.status == "ok"), None)
+        if not text or len(text) > 3000:
+            raise HTTPException(422, "translation unavailable")
+        data = await read_upload(file)
+        speech = await asyncio.to_thread(voice.synthesize, data, text)
+        return Response(speech, media_type="audio/wav", headers={"Cache-Control": "no-store"})
 
     @app.post("/v1/sessions/{session_id}/minutes")
     async def generate_minutes(session_id: str, request: Request,

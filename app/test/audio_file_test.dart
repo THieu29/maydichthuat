@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vtrans_app/data/services/audio_file_picker.dart';
 import 'package:vtrans_app/data/services/vtrans_api_client.dart';
 import 'package:vtrans_app/domain/models/turn.dart';
+import 'package:vtrans_app/domain/models/audio_segment.dart';
 import 'package:vtrans_app/domain/wav_codec.dart';
 import 'package:vtrans_app/l10n/app_localizations.dart';
 import 'package:vtrans_app/ui/core/theme/app_theme.dart';
@@ -61,7 +62,13 @@ void main() {
                 if (++calls == 1) {
                   throw const VtransApiException(VtransErrorCode.requestFailed);
                 }
-                return pending.future;
+                return [
+                  AudioSegment(
+                    await pending.future,
+                    Duration.zero,
+                    const Duration(seconds: 1),
+                  ),
+                ];
               },
             ),
           ),

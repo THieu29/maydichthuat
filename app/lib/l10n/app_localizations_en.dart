@@ -45,6 +45,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeFile => 'Change file';
 
   @override
+  String get mediaLimits =>
+      'WAV, MP3, M4A · Up to 30 minutes and 64 MiB. Speakers are grouped automatically.';
+
+  @override
+  String get pickMedia => 'Choose audio file';
+
+  @override
+  String get localOnly =>
+      'Use FastAPI on 127.0.0.1 for long files, MP3, M4A, speaker separation and voice cloning.';
+
+  @override
+  String get mediaInvalid => 'Choose a valid WAV, MP3 or M4A file.';
+
+  @override
+  String get unidentified => 'Unidentified';
+
+  @override
+  String get localVoice => 'Local AI voice';
+
+  @override
+  String get pickVoice => 'Choose voice sample';
+
+  @override
+  String get voiceHint =>
+      'Use 3–8 seconds of one voice in a 16-bit PCM WAV. The sample is processed only on this device.';
+
+  @override
+  String get voiceConsent =>
+      'I have permission to use this sample to synthesize speech.';
+
+  @override
+  String get listenTranslation => 'Play translation';
+
+  @override
+  String get voiceFailed =>
+      'Could not generate speech. Check the sample and local VieNeu installation.';
+
+  @override
+  String get voiceBusy => 'Generating voice…';
+
+  @override
+  String get removeSample => 'Remove sample';
+
+  @override
   String get appTitle => 'Vi - En Translate';
 
   @override

@@ -91,5 +91,6 @@ abstract class WorkspaceRepository
         GlossarySearchRepository {
   bool get isDemo;
   bool get canTranslateAudioFile => false;
+  VtransApiClient? get localAudioApi => null;
   Future<void> dispose();
 }

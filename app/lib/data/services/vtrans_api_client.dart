@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:typed_data';
+
+import '../../domain/models/audio_segment.dart';
 
 import 'package:http/http.dart' as http;
 
@@ -17,11 +20,7 @@ enum VtransErrorCode {
 }
 
 final class VtransApiException implements Exception {
-  const VtransApiException(
-    this.code, {
-    this.statusCode,
-    this.detail,
-  });
+  const VtransApiException(this.code, {this.statusCode, this.detail});
 
   final VtransErrorCode code;
   final int? statusCode;
@@ -141,8 +140,7 @@ final class VtransApiClient {
     return Uri.parse(trimmed);
   }
 
-  Uri _endpoint(String path) =>
-      _baseUri.replace(path: '${_baseUri.path}$path');
+  Uri _endpoint(String path) => _baseUri.replace(path: '${_baseUri.path}$path');
 
   Map<String, String> _authHeaders({bool json = false}) {
     final token = accessToken()?.trim();
@@ -183,10 +181,12 @@ final class VtransApiClient {
   }
 
   Future<HealthStatus> healthz() async {
-    final response = await _send(() => _client.get(
-      _endpoint('/healthz'),
-      headers: const {'Accept': 'application/json'},
-    ));
+    final response = await _send(
+      () => _client.get(
+        _endpoint('/healthz'),
+        headers: const {'Accept': 'application/json'},
+      ),
+    );
     final map = _decodeObject(response);
     try {
       return HealthStatus.fromJson(map);
@@ -200,11 +200,13 @@ final class VtransApiClient {
 
   Future<void> bindDeviceSession(String deviceId, String? sessionId) async {
     final id = Uri.encodeComponent(deviceId.trim());
-    final response = await _send(() => _client.post(
-      _endpoint('/v1/devices/$id/session'),
-      headers: _authHeaders(json: true),
-      body: jsonEncode({'session_id': sessionId}),
-    ));
+    final response = await _send(
+      () => _client.post(
+        _endpoint('/v1/devices/$id/session'),
+        headers: _authHeaders(json: true),
+        body: jsonEncode({'session_id': sessionId}),
+      ),
+    );
     final map = _decodeObject(response);
     if (map['device_id'] != deviceId || map['active_session_id'] != sessionId) {
       throw VtransApiException(
@@ -216,11 +218,13 @@ final class VtransApiClient {
 
   Future<void> armDeviceEnrollment(String deviceId, String? speakerId) async {
     final id = Uri.encodeComponent(deviceId.trim());
-    final response = await _send(() => _client.post(
-      _endpoint('/v1/devices/$id/enroll'),
-      headers: _authHeaders(json: true),
-      body: jsonEncode({'speaker_id': speakerId}),
-    ));
+    final response = await _send(
+      () => _client.post(
+        _endpoint('/v1/devices/$id/enroll'),
+        headers: _authHeaders(json: true),
+        body: jsonEncode({'speaker_id': speakerId}),
+      ),
+    );
     final map = _decodeObject(response);
     if (map['device_id'] != deviceId || map['enroll_speaker_id'] != speakerId) {
       throw VtransApiException(
@@ -297,7 +301,8 @@ final class VtransApiClient {
         'status': map['status'],
         'error': map['error'],
         'created_at':
-            map['created_at'] ?? (clock ?? DateTime.now().toUtc()).toIso8601String(),
+            map['created_at'] ??
+            (clock ?? DateTime.now().toUtc()).toIso8601String(),
       });
     } on FormatException {
       throw VtransApiException(
@@ -331,14 +336,65 @@ final class VtransApiClient {
     }
   }
 
+  bool get localMedia =>
+      const {'127.0.0.1', 'localhost', '::1'}.contains(_baseUri.host);
+
+  Future<List<AudioSegment>> importAudio(
+    String session,
+    String name,
+    Uint8List bytes,
+  ) async {
+    if (!localMedia) {
+      throw const VtransApiException(VtransErrorCode.requestFailed);
+    }
+    final response = await _sendMultipart(
+      '/v1/sessions/${Uri.encodeComponent(session)}/audio-files',
+      wavBytes: bytes,
+      filename: 'audio.${name.split('.').last.toLowerCase()}',
+      follow: false,
+    );
+    final rows = _decodeObject(response)['segments'] as List<dynamic>;
+    return rows
+        .map((row) => AudioSegment.fromJson(row as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<Uint8List> renderVoice(
+    String session,
+    String turn,
+    Uint8List reference, {
+    required bool consent,
+  }) async {
+    if (!localMedia || !consent) {
+      throw const VtransApiException(VtransErrorCode.requestFailed);
+    }
+    final response = await _sendMultipart(
+      '/v1/sessions/${Uri.encodeComponent(session)}/voice',
+      wavBytes: reference,
+      filename: 'reference.wav',
+      follow: false,
+      fields: {'turn_id': turn, 'consent': 'true'},
+    );
+    final audio = response.bodyBytes;
+    if (audio.length < 44 ||
+        ascii.decode(audio.sublist(0, 4), allowInvalid: true) != 'RIFF') {
+      throw const VtransApiException(VtransErrorCode.requestFailed);
+    }
+    return audio;
+  }
+
   Future<http.Response> _sendMultipart(
     String path, {
     required List<int> wavBytes,
     required String filename,
+    bool follow = true,
+    Map<String, String> fields = const {},
   }) async {
     final headers = _authHeaders();
     return _send(() async {
       final request = http.MultipartRequest('POST', _endpoint(path))
+        ..followRedirects = follow
+        ..fields.addAll(fields)
         ..headers.addAll(headers)
         ..files.add(
           http.MultipartFile.fromBytes('file', wavBytes, filename: filename),
@@ -382,7 +438,8 @@ final class VtransApiClient {
     try {
       final decoded = jsonDecode(body);
       if (decoded is Map<String, dynamic>) {
-        final detail = decoded['detail'] ?? decoded['message'] ?? decoded['error'];
+        final detail =
+            decoded['detail'] ?? decoded['message'] ?? decoded['error'];
         if (detail is String && detail.trim().isNotEmpty) return detail.trim();
       }
     } on Object {
