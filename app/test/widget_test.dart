@@ -1915,6 +1915,53 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('changing my speaker moves existing turns to the right', (tester) async {
+    final (vm, _) = await mount(tester);
+    final teacher = vm.speaker(vm.turns.first.speakerId)!;
+    final student = vm.speaker(vm.turns[1].speakerId)!;
+    final account = SpeakerIdentity(accountId: teacher.owner, speakerId: teacher.id);
+    expect(account.matches(teacher), isTrue);
+    expect(account.matches(student), isFalse);
+    expect(SpeakerIdentity(accountId: student.owner, speakerId: null).matches(student), isFalse);
+    expect(SpeakerIdentity(accountId: 'other', speakerId: teacher.id).matches(teacher), isFalse);
+    await tester.tap(find.byKey(const Key('nav-1')));
+    await settle(tester);
+    final select = find.byKey(Key('my-speaker-${teacher.id}'));
+    await tester.ensureVisible(select);
+    await settle(tester);
+    await tester.tap(select);
+    await settle(tester);
+    expect(vm.identity.speakerId, teacher.id);
+    await tester.tap(find.byKey(const Key('nav-0')));
+    await settle(tester);
+    AlignmentGeometry side(Turn turn) => tester.widget<Align>(
+      find.descendant(of: find.byKey(ValueKey(turn.id)), matching: find.byType(Align)).first,
+    ).alignment;
+    expect(side(vm.turns.first), Alignment.centerRight);
+    expect(side(vm.turns[1]), Alignment.centerLeft);
+  });
+
+  testWidgets('cancel a Vietnamese sample without saving', (tester) async {
+    final recorder = _FakeAppAudioRecorder();
+    final (vm, _) = await mount(tester, size: const Size(360, 740), recorder: recorder);
+    final speaker = vm.speakers.firstWhere((s) => s.lang == 'vi');
+    await tester.tap(find.byKey(const Key('nav-1')));
+    await settle(tester);
+    final button = find.byKey(Key('enroll-mic-${speaker.id}'));
+    await tester.ensureVisible(button);
+    await settle(tester);
+    await tester.tap(button);
+    await settle(tester);
+    expect(find.textContaining('Sáng nay, tôi'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('voice-sample-action')));
+    await tester.pump(const Duration(seconds: 4));
+    expect(recorder.recording, isTrue);
+    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextButton)));
+    await settle(tester);
+    expect(recorder.recording, isFalse);
+    expect(vm.speaker(speaker.id)!.enrollSeconds, speaker.enrollSeconds);
+  });
+
   testWidgets(
     'devices tab records mic voice sample directly to enroll speaker',
     (tester) async {
@@ -1936,10 +1983,16 @@ void main() {
 
       await tester.tap(enrollBtn);
       await settle(tester);
+      expect(fakeRecorder.recording, isFalse);
+      expect(find.byKey(const Key('voice-passage')),findsOneWidget);
+      final action = find.byKey(const Key('voice-sample-action'));
+      await tester.tap(action);
+      await settle(tester);
       expect(fakeRecorder.recording, isTrue);
+      expect(find.byKey(const Key('voice-passage')),findsOneWidget);
       expect(find.textContaining('Dừng & lưu mẫu'), findsOneWidget);
 
-      await tester.tap(enrollBtn);
+      await tester.tap(action);
       await settle(tester);
       expect(fakeRecorder.recording, isFalse);
 

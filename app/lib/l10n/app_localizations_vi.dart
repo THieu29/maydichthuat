@@ -980,6 +980,28 @@ class AppLocalizationsVi extends AppLocalizations {
       'Thiết bị không kết nối được Wi-Fi. Kiểm tra mật khẩu hoặc chọn mạng 2.4 GHz.';
 
   @override
+  String get thisIsMe => 'Đây là tôi';
+
+  @override
+  String get identityHint =>
+      'Chọn người nói của tài khoản này để hiển thị lượt nói bên phải.';
+
+  @override
+  String get readSampleHint =>
+      'Đọc đoạn sau bằng giọng tự nhiên. Nói ít nhất 3 giây. Bản thu tự lưu sau 15 giây.';
+
+  @override
+  String get startSample => 'Bắt đầu thu';
+
+  @override
+  String get samplePassageVi =>
+      'Sáng nay, tôi đi bộ qua công viên và nghe tiếng chim hót. Trời mát, nắng nhẹ, nên tôi dừng lại một lúc để ngắm những hàng cây.';
+
+  @override
+  String get samplePassageEn =>
+      'This morning, I walked through the park and heard the birds singing. The air was cool, so I stopped to enjoy the sunshine.';
+
+  @override
   String get recordVoiceSample => 'Thu mẫu giọng';
 
   @override

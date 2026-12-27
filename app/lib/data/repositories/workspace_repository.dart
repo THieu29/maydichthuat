@@ -90,6 +90,8 @@ abstract class WorkspaceRepository
         TurnRepository,
         GlossarySearchRepository {
   bool get isDemo;
+  SpeakerIdentity get identity;
+  Future<void> setMySpeaker(String? id);
   bool get canTranslateAudioFile => false;
   VtransApiClient? get localAudioApi => null;
   Future<void> dispose();

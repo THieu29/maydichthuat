@@ -1856,6 +1856,42 @@ abstract class AppLocalizations {
   /// **'Thiết bị không kết nối được Wi-Fi. Kiểm tra mật khẩu hoặc chọn mạng 2.4 GHz.'**
   String get deviceWifiConnectFailed;
 
+  /// No description provided for @thisIsMe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây là tôi'**
+  String get thisIsMe;
+
+  /// No description provided for @identityHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn người nói của tài khoản này để hiển thị lượt nói bên phải.'**
+  String get identityHint;
+
+  /// No description provided for @readSampleHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc đoạn sau bằng giọng tự nhiên. Nói ít nhất 3 giây. Bản thu tự lưu sau 15 giây.'**
+  String get readSampleHint;
+
+  /// No description provided for @startSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu thu'**
+  String get startSample;
+
+  /// No description provided for @samplePassageVi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sáng nay, tôi đi bộ qua công viên và nghe tiếng chim hót. Trời mát, nắng nhẹ, nên tôi dừng lại một lúc để ngắm những hàng cây.'**
+  String get samplePassageVi;
+
+  /// No description provided for @samplePassageEn.
+  ///
+  /// In vi, this message translates to:
+  /// **'This morning, I walked through the park and heard the birds singing. The air was cool, so I stopped to enjoy the sunshine.'**
+  String get samplePassageEn;
+
   /// No description provided for @recordVoiceSample.
   ///
   /// In vi, this message translates to:

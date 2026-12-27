@@ -24,14 +24,8 @@ String? effectiveSpeakerRole(Turn turn, Speaker? speaker) {
   return role;
 }
 
-bool isSelfForTurn(Turn turn, Speaker? speaker) =>
-    isSelfSpeaker(speaker) ||
-    Speaker.isSelfRole(turn.speakerRole) ||
-    turn.deviceId == 'app-mic' ||
-    turn.deviceId == 'app-reply';
-
-String speakerShortLabel(BuildContext context, Turn turn, Speaker? speaker) {
-  if (isSelfForTurn(turn, speaker)) return context.l.meLabel;
+String speakerShortLabel(BuildContext context, Turn turn, Speaker? speaker, SpeakerIdentity identity) {
+  if (identity.isMine(turn, speaker)) return context.l.meLabel;
   return effectiveSpeakerName(turn, speaker) ?? context.l.other;
 }
 
@@ -62,6 +56,7 @@ class TurnRow extends StatefulWidget {
   const TurnRow({
     super.key,
     required this.turn,
+    required this.identity,
     this.speaker,
     this.replyTarget,
     this.replyTargetSpeaker,
@@ -73,6 +68,7 @@ class TurnRow extends StatefulWidget {
   });
 
   final Turn turn;
+  final SpeakerIdentity identity;
   final Speaker? speaker;
   final Turn? replyTarget;
   final Speaker? replyTargetSpeaker;
@@ -95,7 +91,7 @@ class _TurnRowState extends State<TurnRow> {
     Turn turn,
     Speaker? speaker,
   ) {
-    if (isSelfForTurn(turn, speaker)) {
+    if (widget.identity.isMine(turn, speaker)) {
       return context.l.meLabel;
     }
     final name = effectiveSpeakerName(turn, speaker);
@@ -120,7 +116,7 @@ class _TurnRowState extends State<TurnRow> {
     final turn = widget.turn;
     final speaker = widget.speaker;
     final selected = widget.selected;
-    final isSelf = isSelfForTurn(turn, speaker);
+    final isSelf = widget.identity.isMine(turn, speaker);
     final resolvedName = effectiveSpeakerName(turn, speaker);
     final resolvedRole = effectiveSpeakerRole(turn, speaker);
     final theme = Theme.of(context);

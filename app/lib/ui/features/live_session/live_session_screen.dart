@@ -1177,7 +1177,7 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
   ) {
     final theme = Theme.of(context);
     final speaker = vm.speaker(target.speakerId);
-    final speakerName = speakerShortLabel(context, target, speaker);
+    final speakerName = speakerShortLabel(context, target, speaker, vm.identity);
     return KeyedSubtree(
       key: const Key('turn-reply-composer'),
       child: Column(
@@ -1395,6 +1395,7 @@ class _LiveSessionScreenState extends State<LiveSessionScreen> {
                               vm.turns[index - (vm.hasOlder ? 1 : 0)];
                           final replyTarget = vm.turnById(turn.replyToTurnId);
                           content = TurnRow(
+                            identity: vm.identity,
                             key: ValueKey(turn.id),
                             turn: turn,
                             speaker: vm.speaker(turn.speakerId),

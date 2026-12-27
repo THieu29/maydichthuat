@@ -74,6 +74,20 @@ final class WorkspaceViewModel extends ChangeNotifier {
       id == null ? null : turns.where((t) => t.id == id).firstOrNull;
   Speaker? speaker(String? id) => speakers.where((s) => s.id == id).firstOrNull;
 
+  SpeakerIdentity get identity => repository.identity;
+
+  Future<void> setMySpeaker(String? id) async {
+    if (id != null) {
+      final candidate = speaker(id);
+      if (candidate == null || !identity.owns(candidate)) {
+        throw const VtransApiException(VtransErrorCode.notFound);
+      }
+    }
+    final target = repository;
+    await target.setMySpeaker(id);
+    if (!_disposed && target == repository) notifyListeners();
+  }
+
   Turn _withPreservedSpeaker(Turn turn) {
     if (turn.speakerId == null &&
         turn.speakerName == null &&

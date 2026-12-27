@@ -297,6 +297,15 @@ final class DemoRepository extends WorkspaceRepository {
   }
   @override
   bool get isDemo => true;
+
+  String? _mySpeakerId;
+  @override
+  SpeakerIdentity get identity => SpeakerIdentity.demo(speakerId: _mySpeakerId);
+
+  @override
+  Future<void> setMySpeaker(String? id) async {
+    _mySpeakerId = id;
+  }
   @override
   Future<List<Session>> sessions() async => List.unmodifiable(_sessions);
   @override
@@ -696,7 +705,7 @@ final class DemoRepository extends WorkspaceRepository {
   }) async {
     VtransApiClient.validateWavBytes(wavBytes);
     final duration = WavCodec.estimateDurationSeconds(wavBytes) ?? 1.0;
-    final me = _speakers.where((s) => Speaker.isSelfRole(s.role)).firstOrNull;
+    final me = _speakers.where(identity.matches).firstOrNull;
     final session = _sessions.where((s) => s.id == sessionId).firstOrNull;
     final inSession = _turns.where((t) => t.sessionId == sessionId).toList();
     final idx = inSession.isEmpty
@@ -797,7 +806,7 @@ final class DemoRepository extends WorkspaceRepository {
     if (cleaned.isEmpty || replyToTurnId.trim().isEmpty) {
       throw const FormatException('Reply text is required');
     }
-    final me = _speakers.where((s) => Speaker.isSelfRole(s.role)).firstOrNull;
+    final me = _speakers.where(identity.matches).firstOrNull;
     final session = _sessions.where((s) => s.id == sessionId).firstOrNull;
     final parent = _turns.where((t) => t.id == replyToTurnId).firstOrNull;
     final inSession = _turns.where((t) => t.sessionId == sessionId).toList();

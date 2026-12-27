@@ -246,6 +246,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.md),
                     child: TurnRow(
+                      identity: widget.model.identity,
                       turn: turn,
                       speaker: widget.model.speaker(turn.speakerId),
                       initiallyExpanded: true,

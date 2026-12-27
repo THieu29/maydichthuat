@@ -12,6 +12,7 @@ import '../../core/widgets/morph_icon.dart';
 import '../../core/widgets/turn_row.dart';
 import '../live_session/workspace_view_model.dart';
 import 'device_wifi_setup_dialog.dart';
+import 'voice_sample_dialog.dart';
 
 class DevicesSpeakersScreen extends StatelessWidget {
   const DevicesSpeakersScreen({
@@ -511,13 +512,10 @@ class DevicesSpeakersPanel extends StatefulWidget {
 }
 
 class _DevicesSpeakersPanelState extends State<DevicesSpeakersPanel> {
-  static const int _maxEnrollSeconds = 15;
 
   late final AppAudioRecorder _recorder;
   late final bool _ownsRecorder;
-  Timer? _recordTimer;
-  String? _recordingSpeakerId;
-  int _recordSeconds = 0;
+  bool _savingIdentity = false;
   bool _submittingEnroll = false;
 
   WorkspaceViewModel get model => widget.model;
@@ -533,77 +531,46 @@ class _DevicesSpeakersPanelState extends State<DevicesSpeakersPanel> {
 
   @override
   void dispose() {
-    _recordTimer?.cancel();
     if (_ownsRecorder) {
       unawaited(_recorder.dispose());
     }
     super.dispose();
   }
 
-  String _formatTimer(int seconds) {
-    final mins = (seconds ~/ 60).toString().padLeft(2, '0');
-    final secs = (seconds % 60).toString().padLeft(2, '0');
-    return '$mins:$secs';
+  Future<void> _selectIdentity(Speaker speaker) async {
+    if (_savingIdentity) return;
+    setState(() => _savingIdentity = true);
+    try {
+      final current = model.identity.speakerId;
+      await model.setMySpeaker(current == speaker.id ? null : speaker.id);
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.apiErrorMessage(error))),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _savingIdentity = false);
+    }
   }
 
-  Future<void> _toggleMicEnroll(BuildContext context, Speaker speaker) async {
+  Future<void> _recordSample(BuildContext context, Speaker speaker) async {
     if (_submittingEnroll) return;
-    if (_recordingSpeakerId == speaker.id) {
-      await _stopAndEnroll(context, speaker);
-      return;
-    }
-    if (_recordingSpeakerId != null) return;
     if (!_recorder.isSupported) {
-      ScaffoldMessenger.of(context)
-        ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(context.l.recordingUnsupported)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l.recordingUnsupported)),
+      );
       return;
     }
+    final repository = model.repository;
+    setState(() => _submittingEnroll = true);
     try {
-      await _recorder.start(languageCode: speaker.lang == 'en' ? 'en' : 'vi');
-      if (!mounted) {
-        await _recorder.cancel();
-        return;
-      }
-      _recordTimer?.cancel();
-      setState(() {
-        _recordingSpeakerId = speaker.id;
-        _recordSeconds = 0;
-      });
-      _recordTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-        if (!mounted || _recordingSpeakerId != speaker.id) return;
-        setState(() => _recordSeconds++);
-        if (_recordSeconds >= _maxEnrollSeconds) {
-          unawaited(_stopAndEnroll(this.context, speaker));
-        }
-      });
-    } on UnsupportedError {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context)
-          ..clearSnackBars()
-          ..showSnackBar(
-            SnackBar(content: Text(context.l.recordingUnsupported)),
-          );
-      }
-    } on Object {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context)
-          ..clearSnackBars()
-          ..showSnackBar(SnackBar(content: Text(context.l.micPermissionError)));
-      }
-    }
-  }
-
-  Future<void> _stopAndEnroll(BuildContext context, Speaker speaker) async {
-    if (_recordingSpeakerId != speaker.id || _submittingEnroll) return;
-    _recordTimer?.cancel();
-    _recordTimer = null;
-    setState(() {
-      _recordingSpeakerId = null;
-      _submittingEnroll = true;
-    });
-    try {
-      final clip = await _recorder.stop();
+      final clip = await showDialog<RecordedClip>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => VoiceSampleDialog(speaker: speaker, recorder: _recorder),
+      );
+      if (clip == null || !context.mounted || repository != model.repository) return;
       if (clip.wavBytes.length <= 44) {
         if (context.mounted) {
           ScaffoldMessenger.of(context)
@@ -1125,6 +1092,17 @@ class _DevicesSpeakersPanelState extends State<DevicesSpeakersPanel> {
                   runSpacing: AppSpacing.sm,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
+                    if (model.identity.owns(speaker))
+                      FilterChip(
+                        key: Key('my-speaker-${speaker.id}'),
+                        selected: model.identity.matches(speaker),
+                        label: Text(model.identity.matches(speaker)
+                            ? context.l.meLabel
+                            : context.l.thisIsMe),
+                        tooltip: context.l.identityHint,
+                        materialTapTargetSize: MaterialTapTargetSize.padded,
+                        onSelected: _savingIdentity ? null : (_) => _selectIdentity(speaker),
+                      ),
                     OutlinedButton.icon(
                       key: Key('attach-speaker-${speaker.id}'),
                       onPressed: () =>
@@ -1134,29 +1112,11 @@ class _DevicesSpeakersPanelState extends State<DevicesSpeakersPanel> {
                     ),
                     OutlinedButton.icon(
                       key: Key('enroll-mic-${speaker.id}'),
-                      style: _recordingSpeakerId == speaker.id
-                          ? OutlinedButton.styleFrom(
-                              foregroundColor: theme.colorScheme.error,
-                              side: BorderSide(color: theme.colorScheme.error),
-                            )
-                          : null,
-                      onPressed:
-                          _submittingEnroll ||
-                              (_recordingSpeakerId != null &&
-                                  _recordingSpeakerId != speaker.id)
+                      onPressed: _submittingEnroll
                           ? null
-                          : () => _toggleMicEnroll(context, speaker),
-                      icon: MorphIcon(
-                        icon: _recordingSpeakerId == speaker.id
-                            ? MorphIcons.stop
-                            : MorphIcons.mic,
-                        size: 16,
-                      ),
-                      label: Text(
-                        _recordingSpeakerId == speaker.id
-                            ? '${context.l.stopVoiceSample} (${_formatTimer(_recordSeconds)})'
-                            : context.l.recordVoiceSample,
-                      ),
+                          : () => _recordSample(context, speaker),
+                      icon: const MorphIcon(icon: MorphIcons.mic, size: 16),
+                      label: Text(context.l.recordVoiceSample),
                     ),
                     if (pickWav != null)
                       OutlinedButton.icon(

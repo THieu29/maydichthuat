@@ -27,6 +27,14 @@ final class LiveWorkspaceRepository extends WorkspaceRepository {
   bool get isDemo => false;
 
   @override
+  SpeakerIdentity get identity => SpeakerIdentity(
+    accountId: gateway.userId, speakerId: gateway.mySpeakerId,
+  );
+
+  @override
+  Future<void> setMySpeaker(String? id) => gateway.setMySpeaker(id);
+
+  @override
   bool get canTranslateAudioFile => api != null;
   @override
   VtransApiClient? get localAudioApi => api?.localMedia == true ? api : null;
@@ -325,7 +333,7 @@ final class LiveWorkspaceRepository extends WorkspaceRepository {
     final sessions = results[2] as List<Session>;
     final terms = results[3] as List<GlossaryTerm>;
     final session = sessions.where((s) => s.id == sessionId).firstOrNull;
-    final me = speakers.where((s) => Speaker.isSelfRole(s.role)).firstOrNull;
+    final me = speakers.where(identity.matches).firstOrNull;
     final nextIdx = (latestTurns.isEmpty ? 0 : latestTurns.last.idx) + 1;
     return (
       nextIdx: nextIdx,

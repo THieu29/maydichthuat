@@ -75,6 +75,41 @@ final class FakeRealtimeSocket implements RealtimeSocket {
 }
 
 void main() {
+  test('my speaker is saved for one account and reset after sign out', () async {
+    var writes = 0;
+    final gateway = SupabaseGateway(
+      supabaseUrl: 'https://project.supabase.co',
+      publishableKey: 'sb_publishable_fixture',
+      client: MockClient((request) async {
+        if (request.method == 'PUT') {
+          expect(request.url.path, '/auth/v1/user');
+          final data = jsonDecode(request.body) as Map<String, dynamic>;
+          expect(data, {'data': {'vtrans_speaker_id': 'teacher'}});
+          writes++;
+          return jsonResponse({'id': 'account-a', 'user_metadata': data['data']});
+        }
+        if (request.url.path == '/auth/v1/user') {
+          return jsonResponse({'id': 'account-b'});
+        }
+        if (request.url.path == '/auth/v1/logout') return http.Response('', 204);
+        return jsonResponse({
+          'access_token': 'test',
+          'user': {'id': 'account-a', 'user_metadata': {'vtrans_speaker_id': 'first'}},
+        });
+      }),
+    );
+    addTearDown(gateway.dispose);
+    await gateway.signIn('a@example.com', 'test');
+    expect(gateway.mySpeakerId, 'first');
+    await gateway.setMySpeaker('teacher');
+    expect(writes, 1);
+    expect(gateway.mySpeakerId, 'teacher');
+    await gateway.signOut();
+    expect(gateway.mySpeakerId, isNull);
+    expect(await gateway.completeOAuthSession(accessToken: 'test'), isTrue);
+    expect(gateway.userId, 'account-b');
+    expect(gateway.mySpeakerId, isNull);
+  });
   final seed = jsonDecode(
     File('assets/demo.json').readAsStringSync(),
   ) as Map<String, dynamic>;

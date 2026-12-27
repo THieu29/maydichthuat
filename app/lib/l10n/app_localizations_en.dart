@@ -984,6 +984,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Device could not join the Wi-Fi network. Check the password or pick a 2.4 GHz network.';
 
   @override
+  String get thisIsMe => 'This is me';
+
+  @override
+  String get identityHint =>
+      'Choose your speaker profile to show your turns on the right.';
+
+  @override
+  String get readSampleHint =>
+      'Read the passage naturally for at least 3 seconds. Recording saves automatically after 15 seconds.';
+
+  @override
+  String get startSample => 'Start recording';
+
+  @override
+  String get samplePassageVi =>
+      'Sáng nay, tôi đi bộ qua công viên và nghe tiếng chim hót. Trời mát, nắng nhẹ, nên tôi dừng lại một lúc để ngắm những hàng cây.';
+
+  @override
+  String get samplePassageEn =>
+      'This morning, I walked through the park and heard the birds singing. The air was cool, so I stopped to enjoy the sunshine.';
+
+  @override
   String get recordVoiceSample => 'Record voice sample';
 
   @override
