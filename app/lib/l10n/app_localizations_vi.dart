@@ -984,7 +984,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get identityHint =>
-      'Chọn người nói của tài khoản này để hiển thị lượt nói bên phải.';
+      'Chọn “Đây là tôi” để hiện lượt nói của bạn bên phải. Lựa chọn được lưu riêng cho tài khoản đang đăng nhập trên thiết bị này.';
 
   @override
   String get readSampleHint =>

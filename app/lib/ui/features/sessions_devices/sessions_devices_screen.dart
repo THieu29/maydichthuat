@@ -988,6 +988,11 @@ class _DevicesSpeakersPanelState extends State<DevicesSpeakersPanel> {
           ],
         ),
         const SizedBox(height: AppSpacing.md),
+        if (!model.repository.isDemo && model.speakers.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: Text(context.l.identityHint, style: theme.textTheme.bodyMedium),
+          ),
         if (model.speakers.isEmpty)
           GlassSurface(
             enableBlur: false,

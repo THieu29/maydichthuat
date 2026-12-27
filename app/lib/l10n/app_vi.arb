@@ -490,7 +490,7 @@
   "deviceWifiUnreachable": "Chưa liên lạc được với thiết bị tại http://192.168.4.1. Hãy đảm bảo bạn đã nối Wi-Fi VTrans-Go3-Setup.",
   "deviceWifiConnectFailed": "Thiết bị không kết nối được Wi-Fi. Kiểm tra mật khẩu hoặc chọn mạng 2.4 GHz.",
   "thisIsMe": "Đây là tôi",
-  "identityHint": "Chọn người nói của tài khoản này để hiển thị lượt nói bên phải.",
+  "identityHint": "Chọn “Đây là tôi” để hiện lượt nói của bạn bên phải. Lựa chọn được lưu riêng cho tài khoản đang đăng nhập trên thiết bị này.",
   "readSampleHint": "Đọc đoạn sau bằng giọng tự nhiên. Nói ít nhất 3 giây. Bản thu tự lưu sau 15 giây.",
   "startSample": "Bắt đầu thu",
   "samplePassageVi": "Sáng nay, tôi đi bộ qua công viên và nghe tiếng chim hót. Trời mát, nắng nhẹ, nên tôi dừng lại một lúc để ngắm những hàng cây.",

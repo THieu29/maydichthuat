@@ -1865,7 +1865,7 @@ abstract class AppLocalizations {
   /// No description provided for @identityHint.
   ///
   /// In vi, this message translates to:
-  /// **'Chọn người nói của tài khoản này để hiển thị lượt nói bên phải.'**
+  /// **'Chọn “Đây là tôi” để hiện lượt nói của bạn bên phải. Lựa chọn được lưu riêng cho tài khoản đang đăng nhập trên thiết bị này.'**
   String get identityHint;
 
   /// No description provided for @readSampleHint.

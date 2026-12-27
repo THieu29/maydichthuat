@@ -5,6 +5,7 @@ import '../../domain/language_detector.dart';
 import '../../domain/models/models.dart';
 import '../../domain/wav_codec.dart';
 import '../services/app_translator.dart';
+import '../services/speaker_preferences.dart';
 import '../services/supabase_gateway.dart';
 import '../services/vtrans_api_client.dart';
 import 'workspace_repository.dart';
@@ -13,6 +14,7 @@ final class LiveWorkspaceRepository extends WorkspaceRepository {
   LiveWorkspaceRepository({
     required this.gateway,
     this.api,
+    this.speakerPreferences = const SpeakerPreferences(),
     AppTranslator? translator,
   }) : _translator = translator ?? createAppTranslator(),
        _ownsTranslator = translator == null;
@@ -26,13 +28,31 @@ final class LiveWorkspaceRepository extends WorkspaceRepository {
   @override
   bool get isDemo => false;
 
-  @override
-  SpeakerIdentity get identity => SpeakerIdentity(
-    accountId: gateway.userId, speakerId: gateway.mySpeakerId,
-  );
+  final SpeakerPreferences speakerPreferences;
+  String? _loadedAccount;
+  String? _speakerId;
 
   @override
-  Future<void> setMySpeaker(String? id) => gateway.setMySpeaker(id);
+  SpeakerIdentity get identity {
+    final account = gateway.userId;
+    return SpeakerIdentity(
+      accountId: account,
+      speakerId: account != null && account == _loadedAccount ? _speakerId : null,
+    );
+  }
+
+  @override
+  Future<void> setMySpeaker(String? id) async {
+    final account = gateway.userId;
+    if (account == null) {
+      throw const VtransApiException(VtransErrorCode.sessionExpired);
+    }
+    await speakerPreferences.save(gateway.projectUrl, account, id);
+    if (account == gateway.userId) {
+      _loadedAccount = account;
+      _speakerId = id;
+    }
+  }
 
   @override
   bool get canTranslateAudioFile => api != null;
@@ -57,7 +77,20 @@ final class LiveWorkspaceRepository extends WorkspaceRepository {
   Future<List<Device>> devices() => gateway.devices();
 
   @override
-  Future<List<Speaker>> speakers() => gateway.speakers();
+  Future<List<Speaker>> speakers() async {
+    final account = gateway.userId;
+    final profiles = await gateway.speakers();
+    if (account != null && account != _loadedAccount) {
+      final saved = await speakerPreferences.load(gateway.projectUrl, account);
+      if (account == gateway.userId && account != _loadedAccount) {
+        _speakerId = profiles.any((s) => s.owner == account && s.id == saved)
+            ? saved
+            : null;
+        _loadedAccount = account;
+      }
+    }
+    return profiles;
+  }
 
   @override
   Future<Set<String>> sessionSpeakerIds(String sessionId) =>
@@ -124,8 +157,18 @@ final class LiveWorkspaceRepository extends WorkspaceRepository {
   }) => gateway.createSpeaker(name: name, role: role, lang: lang);
 
   @override
-  Future<void> deleteSpeaker(String speakerId) =>
-      gateway.deleteSpeaker(speakerId);
+  Future<void> deleteSpeaker(String speakerId) async {
+    await gateway.deleteSpeaker(speakerId);
+    if (identity.speakerId == speakerId) {
+      _speakerId = null;
+      // A missing profile is also ignored when restoring on another device.
+      try {
+        await setMySpeaker(null);
+      } on Object {
+        // Deletion already succeeded even if local storage is unavailable.
+      }
+    }
+  }
 
   @override
   Future<void> attachSpeaker(String sessionId, String speakerId) =>

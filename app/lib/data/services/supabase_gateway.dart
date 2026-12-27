@@ -52,33 +52,7 @@ final class SupabaseGateway implements AuthRepository {
   String? _accessToken;
   String? _refreshToken;
   String? _userId;
-  String? _mySpeakerId;
-  String? get mySpeakerId => _mySpeakerId;
-
-  void _readIdentity(Object? user) {
-    final metadata = user is Map<String, dynamic> ? user['user_metadata'] : null;
-    final value = metadata is Map<String, dynamic> ? metadata['vtrans_speaker_id'] : null;
-    _mySpeakerId = value is String && value.isNotEmpty ? value : null;
-  }
-
-  Future<void> setMySpeaker(String? id) async {
-    final account = _userId;
-    final response = await _send(
-      () => _client.put(
-        _uri('/auth/v1/user'),
-        headers: _headers(jsonBody: true),
-        body: jsonEncode({'data': {'vtrans_speaker_id': id}}),
-      ),
-    );
-    final user = _decodeObject(response);
-    if (account == null || _userId != account || user['id'] != account) {
-      throw const VtransApiException(VtransErrorCode.sessionExpired);
-    }
-    _readIdentity(user);
-    if (_mySpeakerId != id) {
-      throw const VtransApiException(VtransErrorCode.requestFailed);
-    }
-  }
+  String get projectUrl => _baseUri.toString();
 
   String? get accessToken => _accessToken;
   String? get refreshToken => _refreshToken;
@@ -165,7 +139,6 @@ final class SupabaseGateway implements AuthRepository {
         ? refresh.trim()
         : null;
     _userId = uid.trim();
-    _readIdentity(user);
     _userController.add(_userId);
   }
 
@@ -199,7 +172,6 @@ final class SupabaseGateway implements AuthRepository {
           ? refresh.trim()
           : null;
       _userId = uid.trim();
-      _readIdentity(user);
       _userController.add(_userId);
       return true;
     }
@@ -233,7 +205,6 @@ final class SupabaseGateway implements AuthRepository {
           ? nextRefresh.trim()
           : clean;
       _userId = uid.trim();
-      _readIdentity(user);
       _userController.add(_userId);
       return true;
     } on Object {
@@ -306,7 +277,6 @@ final class SupabaseGateway implements AuthRepository {
                   ? cleanRefresh
                   : null;
           _userId = uid.trim();
-          _readIdentity(map);
           _userController.add(_userId);
           return true;
         }
@@ -329,7 +299,6 @@ final class SupabaseGateway implements AuthRepository {
     _accessToken = null;
     _refreshToken = null;
     _userId = null;
-    _mySpeakerId = null;
     _userController.add(null);
     if (hadToken) {
       try {

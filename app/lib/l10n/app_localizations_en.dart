@@ -988,7 +988,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get identityHint =>
-      'Choose your speaker profile to show your turns on the right.';
+      'Choose “This is me” to show your turns on the right. This device remembers the choice separately for each signed-in account.';
 
   @override
   String get readSampleHint =>
