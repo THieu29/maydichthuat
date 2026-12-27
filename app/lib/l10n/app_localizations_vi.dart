@@ -10,6 +10,41 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
+  String get audioFileNav => 'Dịch tệp';
+
+  @override
+  String get audioFileTitle => 'Dịch tệp âm thanh';
+
+  @override
+  String get chooseWavFile => 'Chọn tệp WAV';
+
+  @override
+  String get wavLimits => 'WAV · Tối đa 60 giây và 2,5 MiB';
+
+  @override
+  String get translateAudioFile => 'Dịch âm thanh';
+
+  @override
+  String get translatingFile => 'Đang nhận dạng và dịch…';
+
+  @override
+  String get fileNeedsApi =>
+      'Đăng nhập và kết nối FastAPI trong Cài đặt để dịch tệp.';
+
+  @override
+  String get fileNeedsSession =>
+      'Mở hoặc tạo hội thoại ở Trang chủ để lưu bản dịch.';
+
+  @override
+  String get fileDestination => 'Kết quả sẽ được lưu vào hội thoại';
+
+  @override
+  String get fileTooLong => 'Chọn đoạn âm thanh dài tối đa 60 giây.';
+
+  @override
+  String get changeFile => 'Đổi tệp';
+
+  @override
   String get appTitle => 'Vi - En Translate';
 
   @override

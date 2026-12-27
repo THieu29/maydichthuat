@@ -98,6 +98,72 @@ abstract class AppLocalizations {
     Locale('vi'),
   ];
 
+  /// No description provided for @audioFileNav.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dịch tệp'**
+  String get audioFileNav;
+
+  /// No description provided for @audioFileTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dịch tệp âm thanh'**
+  String get audioFileTitle;
+
+  /// No description provided for @chooseWavFile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn tệp WAV'**
+  String get chooseWavFile;
+
+  /// No description provided for @wavLimits.
+  ///
+  /// In vi, this message translates to:
+  /// **'WAV · Tối đa 60 giây và 2,5 MiB'**
+  String get wavLimits;
+
+  /// No description provided for @translateAudioFile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dịch âm thanh'**
+  String get translateAudioFile;
+
+  /// No description provided for @translatingFile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang nhận dạng và dịch…'**
+  String get translatingFile;
+
+  /// No description provided for @fileNeedsApi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập và kết nối FastAPI trong Cài đặt để dịch tệp.'**
+  String get fileNeedsApi;
+
+  /// No description provided for @fileNeedsSession.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở hoặc tạo hội thoại ở Trang chủ để lưu bản dịch.'**
+  String get fileNeedsSession;
+
+  /// No description provided for @fileDestination.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả sẽ được lưu vào hội thoại'**
+  String get fileDestination;
+
+  /// No description provided for @fileTooLong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn đoạn âm thanh dài tối đa 60 giây.'**
+  String get fileTooLong;
+
+  /// No description provided for @changeFile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi tệp'**
+  String get changeFile;
+
   /// No description provided for @appTitle.
   ///
   /// In vi, this message translates to:

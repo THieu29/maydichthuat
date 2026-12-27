@@ -111,7 +111,7 @@ void main() {
             findsNothing,
           );
           expect(tester.takeException(), isNull);
-          for (var i = 1; i <= 3; i++) {
+          for (var i = 1; i <= 4; i++) {
             await tester.tap(find.byKey(Key('nav-$i')));
             await settle(tester);
             expect(tester.takeException(), isNull, reason: 'branch $i');

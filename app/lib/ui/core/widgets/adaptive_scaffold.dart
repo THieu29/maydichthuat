@@ -33,18 +33,21 @@ class AdaptiveScaffold extends StatelessWidget {
       context.l.devicesSpeakersTab,
       context.l.search,
       context.l.settings,
+      context.l.audioFileNav,
     ];
     final navLabels = [
       context.l.home,
       context.l.devicesSpeakersNav,
       context.l.search,
       context.l.settings,
+      context.l.audioFileNav,
     ];
     const icons = [
       MorphIcons.home,
       MorphIcons.sensorsOn,
       MorphIcons.search,
       MorphIcons.sliders,
+      MorphIcons.file,
     ];
     final theme = Theme.of(context);
 
@@ -161,6 +164,7 @@ class AdaptiveScaffold extends StatelessWidget {
                                 key: const Key('navigation-rail'),
                                 backgroundColor: Colors.transparent,
                                 selectedIndex: shell.currentIndex,
+                                scrollable: true,
                                 labelType: NavigationRailLabelType.all,
                                 onDestinationSelected: shell.goBranch,
                                 destinations: [

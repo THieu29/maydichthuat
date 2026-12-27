@@ -10,6 +10,7 @@ import 'l10n/app_localizations.dart';
 import 'ui/core/theme/app_theme.dart';
 import 'ui/core/widgets/adaptive_scaffold.dart';
 import 'ui/core/widgets/startup_splash_screen.dart';
+import 'ui/features/audio_file/audio_file_screen.dart';
 import 'ui/features/auth/sign_in_screen.dart';
 import 'ui/features/home/home_workspace_screen.dart';
 import 'ui/features/live_session/workspace_view_model.dart';
@@ -101,6 +102,7 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
             '/settings',
             SettingsScreen(model: widget.settings, auth: widget.auth),
           ),
+          _branch('/audio', AudioFileScreen(model: widget.workspace)),
         ],
       ),
     ],

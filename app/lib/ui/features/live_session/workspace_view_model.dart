@@ -254,7 +254,8 @@ final class WorkspaceViewModel extends ChangeNotifier {
         statusCode: 404,
       );
     }
-    final turn = await repository.uploadTurnAudio(
+    final target = repository;
+    final turn = await target.uploadTurnAudio(
       id,
       wavBytes,
       filename: filename,
@@ -262,6 +263,7 @@ final class WorkspaceViewModel extends ChangeNotifier {
       sourceLang: sourceLang,
       replyToTurnId: replyToTurnId,
     );
+    if (_disposed || target != repository || id != sessionId) return turn;
     final raw = Uint8List.fromList(wavBytes);
     _localTurnAudio[turn.id] = (sessionId: turn.sessionId, bytes: raw);
     _waveformCache.remove(turn.id);

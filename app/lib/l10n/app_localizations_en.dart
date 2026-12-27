@@ -10,6 +10,41 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get audioFileNav => 'Files';
+
+  @override
+  String get audioFileTitle => 'Translate audio files';
+
+  @override
+  String get chooseWavFile => 'Choose WAV file';
+
+  @override
+  String get wavLimits => 'WAV · Up to 60 seconds and 2.5 MiB';
+
+  @override
+  String get translateAudioFile => 'Translate audio';
+
+  @override
+  String get translatingFile => 'Transcribing and translating…';
+
+  @override
+  String get fileNeedsApi =>
+      'Sign in and connect to FastAPI in Settings to translate files.';
+
+  @override
+  String get fileNeedsSession =>
+      'Open or create a conversation in Home to save your translation.';
+
+  @override
+  String get fileDestination => 'Results will be saved to';
+
+  @override
+  String get fileTooLong => 'Choose a clip of 60 seconds or less.';
+
+  @override
+  String get changeFile => 'Change file';
+
+  @override
   String get appTitle => 'Vi - En Translate';
 
   @override

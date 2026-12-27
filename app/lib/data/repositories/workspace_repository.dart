@@ -90,5 +90,6 @@ abstract class WorkspaceRepository
         TurnRepository,
         GlossarySearchRepository {
   bool get isDemo;
+  bool get canTranslateAudioFile => false;
   Future<void> dispose();
 }

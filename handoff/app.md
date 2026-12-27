@@ -1,11 +1,27 @@
 # Trạng thái Mảng App — Flutter Vi - En Translate (`app/`)
 
-- **Updated:** 2026-12-26 23:00 (+07)
-- **Agent:** Antigravity
-- **Commit:** synced 3 streams (`app/`, `python/`, `phan cung/`, `handoff/`)
+- **Updated:** 2026-12-27 23:13 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** `cc63ca3` (base) + tab Dịch tệp trong commit này
 - **State:** READY
 
 ## Completed Since Last Sync
+- Thêm tab Dịch tệp (`/#/audio`) trong `app/lib/app.dart` và `adaptive_scaffold.dart`. Giao diện Việt/Anh, chọn WAV bằng file_selector, kiểm tra 2,5 MiB và 60 giây, xem tên hội thoại trước khi gửi.
+- `audio_file_screen.dart`, `audio_file_picker.dart` dùng luồng FastAPI hiện tại. Hiển thị nguyên bản và bản dịch, cho thử lại khi lỗi. Chặn kết quả từ phiên cũ khi chuyển hội thoại.
+- `flutter analyze --no-pub` sạch. `flutter test --no-pub -r expanded` đạt 117/117, gồm `test/audio_file_test.dart` với phản hồi giả lập. `flutter build web --no-pub --no-wasm-dry-run` thành công.
+
+## Next Steps
+1. Kiểm tra bản Web production có tab Dịch tệp. Đăng nhập, cấu hình FastAPI, mở hội thoại và thử WAV có lời Việt và Anh trên Web, Windows, Android. Đối chiếu lượt đã lưu sau khi tải lại.
+2. Tiếp tục kiểm tra GitHub OAuth, Google OAuth nếu cần, đăng ký giọng và Live trên thiết bị thật theo bàn giao trước.
+
+## Blocker / Takeover Request
+- None. Chưa kiểm thử E2E tab mới với tài khoản thật hoặc xác nhận deploy App.
+
+## Cross-Stream Impact
+- Không đổi API, schema hoặc GPIO. Dùng `POST /v1/sessions/{id}/turns`. Tệp được xử lý như một lượt trong hội thoại hiện tại.
+
+## Lịch sử mốc trước (2026-12-26)
+
 - **Thêm nút Thu mẫu giọng trực tiếp từ micro (`POST /v1/speakers/{id}/enroll`):**
   - `app/lib/app.dart`: truyền `recorder: widget.recorder` vào `DevicesSpeakersScreen`.
   - `app/lib/ui/features/sessions_devices/sessions_devices_screen.dart`: chuyển `DevicesSpeakersPanel` sang `StatefulWidget`, thêm nút **`Thu mẫu giọng`** (`Key('enroll-mic-<speakerId>')`, tối đa `15s`, dừng & gọi `model.enrollSpeakerAudio`).
@@ -25,16 +41,3 @@
   - Kiểm chứng: `flutter analyze --no-pub` → **`No issues found!`** (`3.6s`); `flutter test --no-pub test/unit/live_services_test.dart` → **`12/12 passed`**.
 - Deploy production Vercel `https://vetrans.vercel.app` (alias `https://maydichthuat-app.vercel.app`) trạng thái `READY` (bản `2451e9a`, **chưa gồm** thay đổi local `speaker_name`/`speaker_role`).
 - FastAPI LIVE trên `http://127.0.0.1:8000` đã bật PNA (`Access-Control-Allow-Private-Network: true`) cho `https://vetrans.vercel.app`.
-
-## Next Steps
-1. **Xác minh thực tế OAuth GitHub** tại `https://vetrans.vercel.app/#/signin` (kiểm tra Supabase → Auth → URL Configuration: `Site URL = https://vetrans.vercel.app` và Redirect URLs `https://vetrans.vercel.app`, `https://vetrans.vercel.app/**`, `https://maydichthuat-app.vercel.app/**`).
-2. **Bật Google OAuth** trên Supabase (nếu cần dùng nút Google) bằng Google Cloud OAuth Client ID/Secret.
-3. **Đồng bộ tính năng ghi âm / đăng ký giọng nói (speaker enrollment)** trên App với FastAPI (`POST /v1/speakers/{id}/enroll` hoặc `POST /v1/devices/{id}/enroll`) và test nhận diện giọng mình vs người khác.
-4. **Commit & push bản `app/` local** để Vercel tự build lại `https://vetrans.vercel.app` có chọn cột `speaker_name`/`speaker_role` mới từ Supabase.
-5. **Kiểm thử end-to-end Live** Flutter Web/Android/Windows ↔ FastAPI (`http://127.0.0.1:8000`) ↔ Supabase Realtime ↔ ESP32-S3 (`desk-01`, phiên `d1f3dae6-bbb0-4f82-bd98-602d8b83aed9`).
-
-## Blocker / Takeover Request
-- None. (Bản web `https://vetrans.vercel.app` hiện chạy build `2451e9a` nên chưa đọc 2 cột mới `speaker_name`/`speaker_role` cho tới khi push.)
-
-## Cross-Stream Impact
-- Supabase migration `add_turn_speaker_snapshot` và FastAPI PNA/CORS đã sẵn sàng; chỉ còn push `app/` để đồng bộ production Vercel.
