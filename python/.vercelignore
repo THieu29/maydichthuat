@@ -1,0 +1,17 @@
+.env*
+.venv/
+.cache/
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+*.pyc
+models/
+data/
+eval/
+tests/
+supabase/
+.agents/
+*.log
+*.wav
+tools/*
+!tools/download_models.py

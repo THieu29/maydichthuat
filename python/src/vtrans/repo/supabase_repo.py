@@ -43,9 +43,9 @@ class SupabaseRepo(Repo):
 
     @classmethod
     async def create(cls, url: str, service_key: str, bucket: str = "audio") -> "SupabaseRepo":
-        from supabase import acreate_client
+        from supabase import create_async_client
 
-        return cls(await acreate_client(url, service_key), bucket)
+        return cls(await create_async_client(url, service_key), bucket)
 
     # devices
     async def device_by_token(self, token):

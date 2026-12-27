@@ -1,6 +1,6 @@
 # Ngữ cảnh Dùng Chung 3 Mảng — VTrans (Vi - En Translate)
 
-- **Updated:** 2026-12-26 23:00 (+07)
+- **Updated:** 2026-12-27 23:04 (+07)
 - **GitHub repo:** `https://github.com/THieu29/maydichthuat` (nhánh `main`, đã đồng bộ cả 3 mảng `app/`, `python/`, `phan cung/`)
 - **Cấu trúc monorepo:**
   - `python/` → Backend FastAPI & Supabase (`handoff/server.md`)
@@ -8,7 +8,8 @@
   - `app/` → Flutter Web/App (`handoff/app.md`)
 - **Hạ tầng:**
   - Supabase project: `https://rahgtyduxampufklgbbf.supabase.co`
-  - Vercel production: `https://vetrans.vercel.app` (alias: `https://maydichthuat-app.vercel.app`)
+  - FastAPI cloud: https://vtrans-api.vercel.app (project Vercel vtrans-api, kiểm tra GET /healthz). Local dự phòng: http://127.0.0.1:8000 trên máy backend. Chưa đổi mặc định của client. Firmware cần xác minh chứng chỉ HTTPS trước khi dùng qua Internet.
+  - Flutter Web production: `https://vetrans.vercel.app` (alias: `https://maydichthuat-app.vercel.app`)
 - **Lưu ý `.gitignore`:** `phan cung/cad_vtrans_go3/vtrans_go3_testfit.STEP` (`56.51 MB`) giữ local-only (dưới ngưỡng 50 MB GitHub), tái xuất được từ `vtrans_go3_testfit.SLDASM`.
 
 ## Contract liên mảng (ESP32-S3 ↔ FastAPI ↔ Flutter ↔ Supabase)

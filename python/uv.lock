@@ -2375,7 +2375,7 @@ requires-dist = [
     { name = "scikit-learn", marker = "extra == 'eval'", specifier = ">=1.9.1" },
     { name = "sherpa-onnx", specifier = ">=2.0.1" },
     { name = "soundfile", specifier = ">=0.14.0" },
-    { name = "supabase", specifier = ">=2.34.1" },
+    { name = "supabase", specifier = "==2.34.1" },
     { name = "tenacity", specifier = ">=9.1.4" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.54.0" },
 ]

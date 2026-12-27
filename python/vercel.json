@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "regions": ["sin1"],
+  "buildCommand": "python3 tools/download_models.py",
+  "functions": {
+    "app.py": {
+      "includeFiles": "models/*.onnx",
+      "maxDuration": 120
+    }
+  }
+}

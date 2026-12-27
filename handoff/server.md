@@ -1,11 +1,19 @@
 # Trạng thái Mảng Server — FastAPI & Supabase (`python/`)
 
-- **Updated:** 2026-12-27 22:38 (+07)
+- **Updated:** 2026-12-27 23:04 (+07)
 - **Agent:** ChatGPT/Codex
-- **Commit:** `d1eb3cf` (bản backend đã kiểm chứng)
+- **Commit:** `16ff323` (base) + thay đổi cloud trong commit này
 - **State:** READY
 
 ## Completed Since Last Sync
+- Vercel Production `vtrans-api` tại https://vtrans-api.vercel.app, deployment `dpl_9C93iNvrAfRzd98JaNQmXL8RXxx7` READY. Đã triển khai từ tệp backend qua Vercel API, chưa liên kết tự deploy từ Git. Thư mục gốc cho lần deploy tiếp theo là `python/`. Dùng riêng project backend, giữ nguyên project Flutter.
+- `python/app.py`, `vercel.json`, `.vercelignore`: ASGI, tải hai model khi build, chờ ghi nền trước khi trả lượt. `src/vtrans/repo/supabase_repo.py` chuyển sang `create_async_client`, cố định Supabase Python 2.34.1 sau lỗi import trên cloud.
+- Bản mô phỏng dùng WAV tổng hợp: im lặng → no_speech, tín hiệu → ok, embedding 512 chiều. Production đã loại bỏ `/smoke` (404).
+- Kiểm thử cloud với thiết bị tạm: tạo và gắn phiên 201, WAV im lặng → 200 no_speech, giọng máy EN → VI 200 ok (8,07 giây, Groq Whisper large v3 và Qwen 3.8 27B). Đã đối chiếu Postgres và WAV Storage, dọn dữ liệu thử. Xác thực thiết bị sai → 401. CORS preflight của Flutter production → 200, origin ngoài danh sách → 400.
+- Một lần /healthz timeout 50 giây lúc chuyển deployment. Bốn lần đo lại đều HTTP 200 (0,30–2,25 giây). Local /healthz vẫn 200.
+- `uv lock --check`, `uv run --locked ruff check app.py tests/test_vercel.py` đạt. `uv run --locked pytest -q tests/test_vercel.py tests/test_vtrans.py tests/test_supabase_mapping.py` → 22 passed.
+
+## Previous Sync (Windows, 2026-12-27)
 - Windows local: đã bật Task Scheduler `VTrans-Uvicorn` với quyền người dùng khi đăng nhập, lặp mỗi phút nếu đã dừng, `IgnoreNew`, không giới hạn thời gian chạy, cho phép chạy bằng pin. Cần máy thức và phiên đăng nhập còn hoạt động.
 - Thư mục `D:\hieu\python`, lệnh `.venv\Scripts\pythonw.exe -m uvicorn vtrans.main:app_factory --factory --host 0.0.0.0 --port 8000 --no-use-colors --no-access-log`. Tác vụ chỉ cài trên máy này.
 - Thử `Stop-ScheduledTask VTrans-Uvicorn` lúc 22:37:13 → Windows tự chạy lại lúc 22:37:37 (PID 16904 → 20372). `GET http://127.0.0.1:8000/healthz` → 200, Silero + 3D-Speaker, CORS đúng origin Vercel.
@@ -28,14 +36,14 @@
 - Đã bổ sung `POST /v1/device/sessions` khớp `phan cung/vtrans_esp32s3/vtrans_client.h`.
 
 ## Next Steps
-1. **Test luồng audio thật end-to-end:** gửi 1 lượt audio WAV qua `POST /v1/sessions/d1f3dae6-bbb0-4f82-bd98-602d8b83aed9/turns` (từ App) hoặc `POST /v1/turns` (từ ESP32-S3) để xác nhận model Groq/Gemini thực tế trong `.env` và Realtime về App.
+1. Thử trên Flutter bằng URL cloud, kiểm tra JWT, micro và Realtime. Đo thêm độ trễ sau thời gian không có yêu cầu. Trước khi thử ESP32 qua Internet, bật kiểm tra chứng chỉ máy chủ thay cho setInsecure trong vtrans_client.h.
 2. **Dọn 8 cảnh báo `ruff` E501 có sẵn** (ngoài phạm vi patch hiện tại) ở `minutes.py`, `supabase_repo.py`, `test_supabase_mapping.py`, `test_vtrans.py` nếu cần CI lint sạch 100%.
 3. Sau lần đăng nhập Windows tiếp theo, kiểm tra `Get-ScheduledTask VTrans-Uvicorn` và `Invoke-RestMethod http://127.0.0.1:8000/healthz`. Khi bảo trì, dùng `Disable-ScheduledTask VTrans-Uvicorn` rồi `Stop-ScheduledTask VTrans-Uvicorn`. Bật lại bằng `Enable-ScheduledTask VTrans-Uvicorn` rồi `Start-ScheduledTask VTrans-Uvicorn`.
 
 ## Blocker / Takeover Request
-- Không có blocker cho Uvicorn.
+- Không có blocker cho backend cloud hoặc Uvicorn local.
 - Phía phần cứng vẫn chờ chọn cổng Serial (`COM10` hay nạp lại `COM9` với `CDCOnBoot=default`) và chuyển Wi-Fi sang 2.4 GHz (PC đang ở `CaPheOngBau` kênh 48 = 5 GHz).
 
 ## Cross-Stream Impact
-- Giữ nguyên API, schema, GPIO và cổng 8000. Không mở thêm firewall.
+- Flutter có thể chọn https://vtrans-api.vercel.app trong Cài đặt → Kết nối. Chưa đổi cấu hình mặc định Flutter hoặc ESP32. Giữ nguyên API, schema, GPIO và cổng 8000 local.
 - Contract `POST /v1/device/sessions`, snapshot `speaker_name`/`speaker_role`, và PNA cho `https://vetrans.vercel.app` → `http://127.0.0.1:8000` đã **khớp 100%** ở backend & database.
