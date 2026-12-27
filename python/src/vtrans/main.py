@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import asyncio
-import io
 import logging
+import tempfile
+import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
@@ -27,9 +28,10 @@ from .audio import import_file, voice, wav
 from .audio.wav import AudioError
 from .auth import current_user
 from .config import get_settings
-from .minutes import generate_meeting_minutes
-from .models import Turn
-from .pipeline import TurnRejected
+from .minutes import fallback_minutes, generate_meeting_minutes
+from .models import Session, Turn
+from .pipeline import Pipeline, TurnRejected
+from .repo.base import MemoryRepo
 from .services import Services, build_services
 
 log = logging.getLogger("vtrans")
@@ -254,37 +256,149 @@ def create_app(services: Services | None = None) -> FastAPI:
                 or not request.client or request.client.host not in ("127.0.0.1", "::1")):
             raise HTTPException(403, "local backend required")
 
+    async def _read_spooled_upload(f: UploadFile) -> tempfile.SpooledTemporaryFile:
+        spool = tempfile.SpooledTemporaryFile(max_size=16 * 1024 * 1024)
+        total = 0
+        try:
+            while True:
+                chunk = await f.read(1024 * 1024)
+                if not chunk:
+                    break
+                spool.write(chunk)
+                total += len(chunk)
+            if total == 0:
+                spool.close()
+                raise HTTPException(status.HTTP_400_BAD_REQUEST, "empty audio")
+            spool.seek(0)
+            return spool
+        except Exception:
+            spool.close()
+            raise
+
+    async def _optional_user(
+        request: Request,
+        authorization: str = Header(default=""),
+    ) -> str | None:
+        if not authorization.lower().startswith("bearer "):
+            return None
+        verifier = request.app.state.services.verify_user
+        return await verifier(authorization[7:].strip())
+
     # Bound concurrent decoding and avoid unbounded queued inference.
     import_slot = asyncio.Lock()
 
-    @app.post("/v1/sessions/{session_id}/audio-files", dependencies=[Depends(require_local)])
-    async def import_audio(session_id: str, request: Request, file: UploadFile = File(...),
-                           uid: str = Depends(current_user)):
-        s = svc(request)
-        session = await own_session(s, session_id, uid)
-        if not file.size or file.size > import_file.MAX_BYTES:
-            raise HTTPException(413, "expected a file up to 64 MiB")
+    async def _run_audio_import(
+        s: Services,
+        session: Session,
+        file: UploadFile,
+        request: Request,
+        locale: Literal["vi", "en"],
+        *,
+        ephemeral: bool,
+    ) -> dict:
         kind = (file.filename or "").rsplit(".", 1)[-1].lower()
         if import_slot.locked():
             raise HTTPException(429, "another import is running")
         async with import_slot:
-            source = io.BytesIO(await file.read(import_file.MAX_BYTES + 1))
-            audio = await asyncio.to_thread(import_file.decode_file, source, kind)
-            source.close()
+            source = await _read_spooled_upload(file)
+            try:
+                audio = await asyncio.to_thread(import_file.decode_file, source, kind)
+            finally:
+                source.close()
             pieces = await asyncio.to_thread(import_file.diarize, audio, s.pipeline)
             results = []
+            processed_turns: list[Turn] = []
+            if ephemeral and hasattr(s.pipeline, "translator") and hasattr(s.pipeline, "stt"):
+                glossary = await s.repo.glossary() if hasattr(s.repo, "glossary") else []
+                temp_repo = MemoryRepo(glossary=glossary)
+                temp_repo.add_session(session, [])
+                proc_pipe = Pipeline(
+                    s.pipeline.s,
+                    temp_repo,
+                    s.pipeline.vad,
+                    s.pipeline.stt,
+                    s.pipeline.translator,
+                    s.pipeline.embedder,
+                    stt_second_pass=getattr(s.pipeline, "stt_second_pass", True),
+                )
+                use_store = False
+            else:
+                proc_pipe = s.pipeline
+                use_store = not ephemeral
             for piece in pieces:
                 if await request.is_disconnected():
                     break
                 data = wav.encode(audio[piece.start:piece.end])
-                turn = await s.pipeline.process(session, data)
+                if use_store:
+                    turn = await proc_pipe.process(session, data)
+                else:
+                    try:
+                        turn = await proc_pipe.process(session, data, store_audio=False)
+                    except TypeError:
+                        turn = await proc_pipe.process(session, data)
                 if not turn.speaker_id and piece.speaker is not None:
                     turn.speaker_name = f"Speaker {piece.speaker + 1}"
-                    await s.repo.update_turn(turn, "speaker_name")
+                    if use_store and hasattr(s.repo, "update_turn"):
+                        await s.repo.update_turn(turn, "speaker_name")
+                processed_turns.append(turn)
                 results.append({**turn_view(turn), "id": turn.id,
                                 "start_ms": piece.start * 1000 // wav.SR,
                                 "end_ms": piece.end * 1000 // wav.SR})
-            return {"segments": results}
+            speakers = (
+                await s.repo.session_speakers(session.id)
+                if (not ephemeral and hasattr(s.repo, "session_speakers"))
+                else []
+            )
+            translator = getattr(s.pipeline, "translator", None)
+            llm = getattr(translator, "llm", None) if translator is not None else None
+            if llm is not None:
+                minutes = await generate_meeting_minutes(
+                    llm, session, processed_turns, speakers, locale=locale
+                )
+            else:
+                minutes = fallback_minutes(session, processed_turns, speakers, locale=locale)
+            if use_store and hasattr(s.repo, "update_session"):
+                await s.repo.update_session(
+                    session.id,
+                    summary=minutes.summary,
+                    minutes_md=minutes.minutes_md,
+                    summarized_at=minutes.summarized_at,
+                )
+            return {
+                "segments": results,
+                "summary": minutes.summary,
+                "minutes_md": minutes.minutes_md,
+                "summarized_at": minutes.summarized_at,
+                "model": minutes.model,
+            }
+
+    @app.post("/v1/sessions/{session_id}/audio-files")
+    async def import_audio(
+        session_id: str,
+        request: Request,
+        file: UploadFile = File(...),
+        locale: Literal["vi", "en"] = Form("vi"),
+        uid: str = Depends(current_user),
+    ):
+        s = svc(request)
+        session = await own_session(s, session_id, uid)
+        return await _run_audio_import(s, session, file, request, locale, ephemeral=False)
+
+    @app.post("/v1/audio-files/translate")
+    async def translate_audio_file_ephemeral(
+        request: Request,
+        file: UploadFile = File(...),
+        locale: Literal["vi", "en"] = Form("vi"),
+        uid: str | None = Depends(_optional_user),
+    ):
+        s = svc(request)
+        title = (file.filename or "Audio").rsplit(".", 1)[0].strip()[:200] or "Audio"
+        session = Session(
+            id=f"audio-{uuid.uuid4().hex[:8]}",
+            owner=uid or "anonymous",
+            title=title,
+        )
+        return await _run_audio_import(s, session, file, request, locale, ephemeral=True)
 
     @app.post("/v1/sessions/{session_id}/voice", dependencies=[Depends(require_local)])
     async def translated_voice(session_id: str, request: Request, turn_id: str = Form(...),

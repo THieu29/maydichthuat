@@ -93,11 +93,35 @@ def test_endpoints(monkeypatch):
         c.headers["Authorization"] = "Bearer test"
         result = c.post(path + "audio-files", files=files)
         assert result.status_code == 200
-        assert result.json()["segments"][0]["speaker_name"] == "Speaker 1"
+        payload = result.json()
+        assert payload["segments"][0]["speaker_name"] == "Speaker 1"
+        assert "Test" in payload["summary"]
+        assert "BIÊN BẢN CUỘC HỌP" in payload["minutes_md"]
+
+        # Ephemeral endpoint works without Authorization and without size/duration cap
+        ephemeral = c.post(
+            "/v1/audio-files/translate",
+            files=files,
+            headers={"Authorization": ""},
+        )
+        assert ephemeral.status_code == 200
+        ep_payload = ephemeral.json()
+        assert ep_payload["segments"][0]["speaker_name"] == "Speaker 1"
+        assert "summary" in ep_payload and "minutes_md" in ep_payload
+
+        # Empty upload returns 400
+        empty = c.post(
+            "/v1/audio-files/translate",
+            files={"file": ("empty.wav", b"")},
+            headers={"Authorization": ""},
+        )
+        assert empty.status_code == 400
+
         body = {"turn_id": "abc"}
         assert c.post(path + "voice", data=body, files=files).status_code == 422
         monkeypatch.setattr(voice, "synthesize", lambda data, text: text.encode())
         body["consent"] = "true"
         assert c.post(path + "voice", data=body, files=files).content == b"Hello"
         c.headers["Host"] = "remote.example"
+        assert c.post(path + "audio-files", files=files).status_code == 200
         assert c.post(path + "voice", data=body, files=files).status_code == 403

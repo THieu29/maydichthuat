@@ -30,24 +30,24 @@ class AdaptiveScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final railLabels = [
       context.l.home,
+      context.l.audioFileNav,
       context.l.devicesSpeakersTab,
       context.l.search,
       context.l.settings,
-      context.l.audioFileNav,
     ];
     final navLabels = [
       context.l.home,
+      context.l.audioFileNav,
       context.l.devicesSpeakersNav,
       context.l.search,
       context.l.settings,
-      context.l.audioFileNav,
     ];
     const icons = [
       MorphIcons.home,
+      MorphIcons.file,
       MorphIcons.sensorsOn,
       MorphIcons.search,
       MorphIcons.sliders,
-      MorphIcons.file,
     ];
     final theme = Theme.of(context);
 

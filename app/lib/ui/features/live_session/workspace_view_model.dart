@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../../data/repositories/workspace_repository.dart';
 import '../../../data/services/vtrans_api_client.dart';
 import '../../../domain/meeting_minutes.dart';
-import '../../../domain/models/audio_segment.dart';
+import '../../../domain/models/audio_translation_result.dart';
 import '../../../domain/models/models.dart';
 import '../../../domain/turn_feed_merger.dart';
 import '../../../domain/wav_codec.dart';
@@ -253,17 +253,42 @@ final class WorkspaceViewModel extends ChangeNotifier {
     return status;
   }
 
-  Future<List<AudioSegment>> importAudio(String name, Uint8List bytes) async {
+  Future<AudioTranslationResult> importAudio(
+    String name,
+    Uint8List bytes, {
+    String locale = 'vi',
+  }) async {
     final target = repository;
     final id = sessionId!;
-    final segments = await target.localAudioApi!.importAudio(id, name, bytes);
+    final result = await target.audioApi!.importAudio(
+      id,
+      name,
+      bytes,
+      locale: locale,
+    );
     if (!_disposed && target == repository && id == sessionId) {
-      for (final segment in segments) {
+      for (final segment in result.segments) {
         turns = TurnFeedMerger.upsert(turns, segment.turn);
+      }
+      if (result.summary.isNotEmpty || result.minutesMd.isNotEmpty) {
+        sessions = [
+          for (final s in sessions)
+            s.id == id
+                ? Session.fromJson({
+                    ...s.toJson(),
+                    if (result.summary.isNotEmpty) 'summary': result.summary,
+                    if (result.minutesMd.isNotEmpty)
+                      'minutes_md': result.minutesMd,
+                    'summarized_at': result.generatedAt
+                        .toUtc()
+                        .toIso8601String(),
+                  })
+                : s,
+        ];
       }
       notifyListeners();
     }
-    return segments;
+    return result;
   }
 
   Future<Turn> uploadTurnAudio(

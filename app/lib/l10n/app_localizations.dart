@@ -1909,6 +1909,72 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã lưu mẫu giọng cho {name} ({seconds}s).'**
   String voiceSampleSaved(String name, String seconds);
+
+  /// No description provided for @translateButton.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dịch'**
+  String get translateButton;
+
+  /// No description provided for @exportResultsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất kết quả'**
+  String get exportResultsTitle;
+
+  /// No description provided for @exportTranslationPdf.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản dịch (PDF)'**
+  String get exportTranslationPdf;
+
+  /// No description provided for @exportTranslationWord.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản dịch (Word)'**
+  String get exportTranslationWord;
+
+  /// No description provided for @exportMinutesFile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Biên bản tóm tắt'**
+  String get exportMinutesFile;
+
+  /// No description provided for @selectMyVoiceLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn giọng của tôi'**
+  String get selectMyVoiceLabel;
+
+  /// No description provided for @otherParticipantsLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Những người còn lại'**
+  String get otherParticipantsLabel;
+
+  /// No description provided for @exportedFileNotice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xuất {filename}'**
+  String exportedFileNotice(String filename);
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể xuất tệp. Hãy thử lại.'**
+  String get exportFailed;
+
+  /// No description provided for @serverUnavailableAudio.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không kết nối được máy chủ dịch. Kiểm tra FastAPI đang chạy hoặc URL máy chủ trong Cài đặt.'**
+  String get serverUnavailableAudio;
+
+  /// No description provided for @audioFileSummaryTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tóm tắt cuộc họp'**
+  String get audioFileSummaryTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -507,5 +507,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "translateButton": "Translate",
+  "exportResultsTitle": "Export files",
+  "exportTranslationPdf": "Translation (PDF)",
+  "exportTranslationWord": "Translation (Word)",
+  "exportMinutesFile": "Meeting minutes",
+  "selectMyVoiceLabel": "Select my voice",
+  "otherParticipantsLabel": "Other participants",
+  "exportedFileNotice": "Exported {filename}",
+  "@exportedFileNotice": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "Could not export file. Please try again.",
+  "serverUnavailableAudio": "Could not reach the translation server. Check your FastAPI server or Settings.",
+  "audioFileSummaryTitle": "Meeting summary"
 }

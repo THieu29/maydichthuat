@@ -1,11 +1,19 @@
 # Trạng thái Mảng App — Flutter Vi - En Translate (`app/`)
 
-- **Updated:** 2026-12-28 01:07 (+07)
-- **Agent:** ChatGPT/Codex
-- **Commit:** `a588419` (base) + lưu lựa chọn người nói trên thiết bị theo tài khoản trong commit này
+- **Updated:** 2026-12-28 01:19 (+07)
+- **Agent:** Antigravity
+- **Commit:** `a588419` (base) + cập nhật tab Dịch tệp (`/#/audio`) trong commit này
 - **State:** READY
 
 ## Completed Since Last Sync
+- Dời tab **Dịch tệp** (`/#/audio`) lên giữa **Trang chủ** và **Thiết bị & Người nói**: `[Trang chủ=0, Dịch tệp=1, Thiết bị & Người nói=2, Tra cứu=3, Cài đặt=4]` (`app.dart`, `adaptive_scaffold.dart`, cập nhật các key `nav-*` trong `widget_test.dart`).
+- Bỏ hoàn toàn dòng giới hạn `"Tối đa 60 giây và 2,5 MiB"` / `mediaLimits` / `localOnly` và bỏ khung gate `"Đăng nhập và kết nối FastAPI trong Cài đặt để dịch tệp."` + nút **Cài đặt** khỏi `AudioFileScreen`.
+- Bỏ giới hạn kích thước & thời lượng tệp âm thanh ở client (`audio_file_picker.dart`, `vtrans_api_client.dart`). Hỗ trợ chọn nhiều định dạng (`wav`, `mp3`, `m4a`, `mp4`, `ogg`, `opus`, `flac`, `webm`, `aac`).
+- Sau khi chọn tệp, hiển thị nút **Dịch** kết nối tới FastAPI (`/v1/sessions/{id}/audio-files` khi đã đăng nhập + có phiên, hoặc `/v1/audio-files/translate` không cần đăng nhập; tự fallback từ `127.0.0.1:8000` sang `https://vtrans-api.vercel.app` nếu chưa cấu hình URL).
+- Sau khi dịch, hiển thị thẻ **Tóm tắt cuộc họp**, phân tách rõ **Tôi** (căn phải) và **Những người còn lại** (căn trái, kèm chip chọn giọng của tôi), và 3 nút xuất tệp: **Bản dịch (PDF)** (`pdf` package + font `Inter.ttf`), **Bản dịch (Word `.docx`)**, và **Biên bản tóm tắt (`.docx`)** (`audio_document_exporter.dart`, `file_exporter*.dart`).
+- Kiểm chứng: `RAW_HEX_COUNT=0`, `ICONS_COUNT=0`, `flutter analyze --no-pub` → `No issues found!`, `flutter test --no-pub` → `126/126 passed`, `flutter build web --release --no-web-resources-cdn` → thành công (kể cả Wasm dry run).
+
+### Mốc trước
 - `speaker_preferences.dart` và `live_workspace_repository.dart` lưu Đây là tôi trên thiết bị, tách theo dự án và ID đăng nhập. Bỏ đọc và ghi lựa chọn vào hồ sơ Supabase. Dữ liệu cũ trên cloud không bị sửa. Cần chọn lại lần đầu ở từng trình duyệt hoặc thiết bị.
 - Đã thêm hướng dẫn VI/EN và test nhiều tài khoản, OAuth giả lập, đăng nhập lại, xóa lựa chọn và bỏ qua hồ sơ đã mất. Flutter analyze sạch, flutter test 123/123, build Web thành công.
 

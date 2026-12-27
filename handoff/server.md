@@ -1,11 +1,16 @@
 # Trạng thái Mảng Server — FastAPI & Supabase (`python/`)
 
-- **Updated:** 2026-12-28 00:42 (+07)
-- **Agent:** ChatGPT/Codex
-- **Commit:** `ccf7fdc` (base) + đánh số MEET trong commit này
+- **Updated:** 2026-12-28 01:19 (+07)
+- **Agent:** Antigravity
+- **Commit:** `a588419` (base) + bỏ giới hạn upload audio & endpoint dịch tệp tự do trong commit này
 - **State:** READY
 
 ## Completed Since Last Sync
+- `python/src/vtrans/audio/import_file.py`: bỏ giới hạn `MAX_BYTES` (64 MiB) và `MAX_SECONDS` (30 phút); mở rộng hỗ trợ `wav`, `mp3`, `m4a`, `mp4`, `mov`, `ogg`, `opus`, `flac`, `webm`, `aac` (kèm tự nhận dạng định dạng PyAV, fallback `wav.decode` khi thiếu `av`); sửa lỗi PyAV trả 0 luồng cho `SpooledTemporaryFile` bằng backing IO `getattr(source, "_file", source)` và không nuốt `AudioError`.
+- `python/src/vtrans/main.py`: stream upload không giới hạn qua `SpooledTemporaryFile`; bỏ `require_local` trên `POST /v1/sessions/{session_id}/audio-files` (giữ `require_local` cho `/voice`); thêm `POST /v1/audio-files/translate` (optional auth, `MemoryRepo` tạm thời, không lưu storage) trả về `{segments, summary, minutes_md, summarized_at, model}`.
+- Kiểm chứng: `ruff check` sạch ở các file sửa, `pytest -q` → `28 passed in 11.56s`. Đã khởi động lại `VTrans-Uvicorn` (`healthz ok: true`, OpenAPI đã có `/v1/audio-files/translate`).
+
+### Mốc trước
 - MEET gửi tên mặc định từ vtrans_client.h. FastAPI local đặt Cuộc họp 1, 2, 3… theo chủ thiết bị. Giữ tên tùy chỉnh và các phiên cũ. Không cần nạp firmware.
 - pytest 28/28, Flutter analyze sạch và test 119/119. VTrans-Uvicorn đã nạp bản mới, healthz 200. Ruff còn 6 cảnh báo E501 có từ trước.
 

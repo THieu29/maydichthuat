@@ -1011,4 +1011,40 @@ class AppLocalizationsVi extends AppLocalizations {
   String voiceSampleSaved(String name, String seconds) {
     return 'Đã lưu mẫu giọng cho $name (${seconds}s).';
   }
+
+  @override
+  String get translateButton => 'Dịch';
+
+  @override
+  String get exportResultsTitle => 'Xuất kết quả';
+
+  @override
+  String get exportTranslationPdf => 'Bản dịch (PDF)';
+
+  @override
+  String get exportTranslationWord => 'Bản dịch (Word)';
+
+  @override
+  String get exportMinutesFile => 'Biên bản tóm tắt';
+
+  @override
+  String get selectMyVoiceLabel => 'Chọn giọng của tôi';
+
+  @override
+  String get otherParticipantsLabel => 'Những người còn lại';
+
+  @override
+  String exportedFileNotice(String filename) {
+    return 'Đã xuất $filename';
+  }
+
+  @override
+  String get exportFailed => 'Không thể xuất tệp. Hãy thử lại.';
+
+  @override
+  String get serverUnavailableAudio =>
+      'Không kết nối được máy chủ dịch. Kiểm tra FastAPI đang chạy hoặc URL máy chủ trong Cài đặt.';
+
+  @override
+  String get audioFileSummaryTitle => 'Tóm tắt cuộc họp';
 }

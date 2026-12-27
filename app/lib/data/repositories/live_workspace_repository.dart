@@ -57,6 +57,8 @@ final class LiveWorkspaceRepository extends WorkspaceRepository {
   @override
   bool get canTranslateAudioFile => api != null;
   @override
+  VtransApiClient? get audioApi => api;
+  @override
   VtransApiClient? get localAudioApi => api?.localMedia == true ? api : null;
 
   VtransApiClient _requireApi() {

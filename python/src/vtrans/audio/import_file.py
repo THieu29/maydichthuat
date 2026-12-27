@@ -1,4 +1,4 @@
-"""Bounded media decoding and file-local speaker clustering."""
+"""Unbounded media decoding and file-local speaker clustering."""
 
 from __future__ import annotations
 
@@ -7,43 +7,62 @@ from dataclasses import dataclass
 import numpy as np
 from fastapi import HTTPException
 
+from . import wav
 from .vad import FRAME
 from .wav import SR, AudioError
 
-MAX_BYTES = 64 * 1024**2
-MAX_SECONDS = 1800
+_FORMAT_MAP = {
+    "wav": "wav",
+    "mp3": "mp3",
+    "m4a": "mov",
+    "mp4": "mov",
+    "mov": "mov",
+    "ogg": "ogg",
+    "opus": "ogg",
+    "flac": "flac",
+    "webm": "matroska",
+    "aac": "aac",
+}
 
 
 def decode_file(source, kind: str) -> np.ndarray:
+    kind = (kind or "").strip().lower()
     try:
         import av
     except ImportError as exc:
+        if kind == "wav":
+            raw = source.read()
+            audio = wav.decode(raw, SR)
+            if audio.size == 0:
+                raise AudioError("empty audio")
+            if not np.isfinite(audio).all():
+                raise AudioError("invalid samples")
+            return audio
         raise HTTPException(503, "install media extra") from exc
 
-    fmt = {"wav": "wav", "mp3": "mp3", "m4a": "mov"}.get(kind)
-    if not fmt:
-        raise AudioError("expected WAV, MP3 or M4A")
+    fmt = _FORMAT_MAP.get(kind)
+    # PyAV can report zero streams for SpooledTemporaryFile wrappers; use the backing IO object.
+    stream_src = getattr(source, "_file", source)
     chunks = []
-    total = 0
     try:
-        with av.open(source, format=fmt, options={"protocol_whitelist": "pipe"}) as media:
+        open_kwargs = {"options": {"protocol_whitelist": "pipe"}}
+        if fmt is not None:
+            open_kwargs["format"] = fmt
+        with av.open(stream_src, **open_kwargs) as media:
             if not media.streams.audio:
                 raise AudioError("missing audio")
             resampler = av.AudioResampler(format="flt", layout="mono", rate=SR)
             for frame in media.decode(audio=0):
                 for out in resampler.resample(frame):
-                    total += out.samples
-                    if total > MAX_SECONDS * SR:
-                        raise HTTPException(413, "maximum 30 minutes")
                     chunks.append(out.to_ndarray().reshape(-1))
             chunks.extend(out.to_ndarray().reshape(-1) for out in resampler.resample(None))
+    except AudioError:
+        raise
     except (ValueError, OSError, av.FFmpegError) as exc:
         raise AudioError("invalid audio file") from exc
     if not chunks:
         raise AudioError("empty audio")
     audio = np.concatenate(chunks)
-    if len(audio) > MAX_SECONDS * SR:
-        raise HTTPException(413, "maximum 30 minutes")
     if not np.isfinite(audio).all():
         raise AudioError("invalid samples")
     return audio

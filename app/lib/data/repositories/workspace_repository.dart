@@ -93,6 +93,7 @@ abstract class WorkspaceRepository
   SpeakerIdentity get identity;
   Future<void> setMySpeaker(String? id);
   bool get canTranslateAudioFile => false;
+  VtransApiClient? get audioApi => null;
   VtransApiClient? get localAudioApi => null;
   Future<void> dispose();
 }

@@ -507,5 +507,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "translateButton": "Dịch",
+  "exportResultsTitle": "Xuất kết quả",
+  "exportTranslationPdf": "Bản dịch (PDF)",
+  "exportTranslationWord": "Bản dịch (Word)",
+  "exportMinutesFile": "Biên bản tóm tắt",
+  "selectMyVoiceLabel": "Chọn giọng của tôi",
+  "otherParticipantsLabel": "Những người còn lại",
+  "exportedFileNotice": "Đã xuất {filename}",
+  "@exportedFileNotice": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "Không thể xuất tệp. Hãy thử lại.",
+  "serverUnavailableAudio": "Không kết nối được máy chủ dịch. Kiểm tra FastAPI đang chạy hoặc URL máy chủ trong Cài đặt.",
+  "audioFileSummaryTitle": "Tóm tắt cuộc họp"
 }

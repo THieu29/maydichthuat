@@ -121,9 +121,28 @@ void main() {
       }
     }
   }
+  testWidgets('audio file tab sits between Home and Devices without gate box', (
+    tester,
+  ) async {
+    await mount(tester, size: const Size(1280, 800));
+    final homeY = tester.getCenter(find.byKey(const Key('nav-0'))).dy;
+    final audioY = tester.getCenter(find.byKey(const Key('nav-1'))).dy;
+    final devicesY = tester.getCenter(find.byKey(const Key('nav-2'))).dy;
+    final searchY = tester.getCenter(find.byKey(const Key('nav-3'))).dy;
+    final settingsY = tester.getCenter(find.byKey(const Key('nav-4'))).dy;
+    expect(homeY, lessThan(audioY));
+    expect(audioY, lessThan(devicesY));
+    expect(devicesY, lessThan(searchY));
+    expect(searchY, lessThan(settingsY));
+    await tester.tap(find.byKey(const Key('nav-1')));
+    await settle(tester);
+    expect(find.text('Dịch tệp âm thanh'), findsOneWidget);
+    expect(find.textContaining('Tối đa'), findsNothing);
+    expect(find.textContaining('Đăng nhập và kết nối FastAPI'), findsNothing);
+  });
   testWidgets('localization and theme can switch and persist', (tester) async {
     final (_, settings) = await mount(tester);
-    await tester.tap(find.byKey(const Key('nav-3')));
+    await tester.tap(find.byKey(const Key('nav-4')));
     await settle(tester);
     await tester.tap(find.byKey(const ValueKey('locale-vi')));
     await settle(tester);
@@ -166,7 +185,7 @@ void main() {
     await settle(tester);
     expect(vm.session?.title, 'Phiên kiểm thử');
     expect(find.text('Hội thoại chưa có lượt nói'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('nav-1')));
+    await tester.tap(find.byKey(const Key('nav-2')));
     await settle(tester);
     await tester.ensureVisible(
       find.text('Gắn vào hội thoại đang chọn', skipOffstage: false),
@@ -175,7 +194,7 @@ void main() {
     await tester.tap(find.text('Gắn vào hội thoại đang chọn'));
     await settle(tester);
     expect(vm.devices.first.activeSessionId, vm.sessionId);
-    await tester.tap(find.byKey(const Key('nav-2')));
+    await tester.tap(find.byKey(const Key('nav-3')));
     await settle(tester);
     await tester.enterText(
       find.byKey(const Key('search-input')),
@@ -260,13 +279,13 @@ void main() {
     await tester.tap(find.byKey(Key('open-session-${vm.sessionId}')));
     await settle(tester);
     expect(tester.takeException(), isNull);
-    await tester.tap(find.byKey(const Key('nav-1')));
-    await settle(tester);
-    expect(tester.takeException(), isNull);
     await tester.tap(find.byKey(const Key('nav-2')));
     await settle(tester);
     expect(tester.takeException(), isNull);
     await tester.tap(find.byKey(const Key('nav-3')));
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const Key('nav-4')));
     await settle(tester);
     expect(tester.takeException(), isNull);
   });
@@ -483,7 +502,7 @@ void main() {
       expect(turnsFetchCount, greaterThan(beforeResume));
 
       // Dedicated Devices & Speakers tab: arm enrollment, add speaker, attach via picker, and delete speaker
-      await tester.tap(find.byKey(const Key('nav-1')));
+      await tester.tap(find.byKey(const Key('nav-2')));
       await settle(tester);
       await tester.tap(find.byKey(Key('arm-enroll-${device['id']}')));
       await settle(tester);
@@ -695,7 +714,7 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(textContrastGuideline));
 
-      await tester.tap(find.byKey(const Key('nav-1')));
+      await tester.tap(find.byKey(const Key('nav-2')));
       await settle(tester);
       expect(tester.takeException(), isNull);
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -806,7 +825,7 @@ void main() {
     'search screen displays 3-column glossary table, validates and adds terms',
     (tester) async {
       final (vm, _) = await mount(tester);
-      await tester.tap(find.byKey(const Key('nav-2')));
+      await tester.tap(find.byKey(const Key('nav-3')));
       await settle(tester);
 
       expect(find.byKey(const Key('glossary-table')), findsOneWidget);
@@ -913,7 +932,7 @@ void main() {
     (tester) async {
       final handle = tester.ensureSemantics();
       await mount(tester, size: const Size(390, 844));
-      await tester.tap(find.byKey(const Key('nav-2')));
+      await tester.tap(find.byKey(const Key('nav-3')));
       await settle(tester);
       expect(tester.takeException(), isNull);
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -921,7 +940,7 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(textContrastGuideline));
 
-      await tester.tap(find.byKey(const Key('nav-3')));
+      await tester.tap(find.byKey(const Key('nav-4')));
       await settle(tester);
       expect(find.text('Kết nối'), findsOneWidget);
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -936,7 +955,7 @@ void main() {
     'glossary table, add-term dialog, and settings fit mobile at 2.0x text scale',
     (tester) async {
       await mount(tester, size: const Size(390, 844), scale: 2.0, theme: 'dark');
-      await tester.tap(find.byKey(const Key('nav-2')));
+      await tester.tap(find.byKey(const Key('nav-3')));
       await settle(tester);
       expect(tester.takeException(), isNull);
       await tester.ensureVisible(find.byKey(const Key('add-glossary-term')));
@@ -947,7 +966,7 @@ void main() {
       await tester.tap(find.text('Hủy'));
       await settle(tester);
       expect(tester.takeException(), isNull);
-      await tester.tap(find.byKey(const Key('nav-3')));
+      await tester.tap(find.byKey(const Key('nav-4')));
       await settle(tester);
       expect(tester.takeException(), isNull);
     },
@@ -1483,7 +1502,7 @@ void main() {
       );
 
       // Dedicated Thiết bị & Người nói tab: add speaker with free-text role, attach to chosen session + notification, delete speaker + notification
-      await tester.tap(find.byKey(const Key('nav-1')));
+      await tester.tap(find.byKey(const Key('nav-2')));
       await settle(tester);
       await tester.ensureVisible(
         find.byKey(const Key('add-speaker'), skipOffstage: false),
@@ -1924,7 +1943,7 @@ void main() {
     expect(account.matches(student), isFalse);
     expect(SpeakerIdentity(accountId: student.owner, speakerId: null).matches(student), isFalse);
     expect(SpeakerIdentity(accountId: 'other', speakerId: teacher.id).matches(teacher), isFalse);
-    await tester.tap(find.byKey(const Key('nav-1')));
+    await tester.tap(find.byKey(const Key('nav-2')));
     await settle(tester);
     final select = find.byKey(Key('my-speaker-${teacher.id}'));
     await tester.ensureVisible(select);
@@ -1945,7 +1964,7 @@ void main() {
     final recorder = _FakeAppAudioRecorder();
     final (vm, _) = await mount(tester, size: const Size(360, 740), recorder: recorder);
     final speaker = vm.speakers.firstWhere((s) => s.lang == 'vi');
-    await tester.tap(find.byKey(const Key('nav-1')));
+    await tester.tap(find.byKey(const Key('nav-2')));
     await settle(tester);
     final button = find.byKey(Key('enroll-mic-${speaker.id}'));
     await tester.ensureVisible(button);
@@ -1971,7 +1990,7 @@ void main() {
         size: const Size(390, 844),
         recorder: fakeRecorder,
       );
-      await tester.tap(find.byKey(const Key('nav-1')));
+      await tester.tap(find.byKey(const Key('nav-2')));
       await settle(tester);
 
       final speaker = vm.speakers.first;

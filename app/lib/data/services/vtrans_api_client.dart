@@ -1,12 +1,14 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import '../../domain/models/audio_segment.dart';
-
 import 'package:http/http.dart' as http;
 
+import '../../domain/meeting_minutes.dart';
 import '../../domain/models/app_config.dart';
+import '../../domain/models/audio_segment.dart';
+import '../../domain/models/audio_translation_result.dart';
 import '../../domain/models/json_fields.dart';
+import '../../domain/models/session.dart';
 import '../../domain/models/turn.dart';
 
 enum VtransErrorCode {
@@ -127,6 +129,8 @@ final class VtransApiClient {
        _client = client ?? http.Client();
 
   static const maxUploadBytes = 2621440;
+  static const defaultLocalApiUrl = 'http://127.0.0.1:8000';
+  static const defaultCloudApiUrl = 'https://vtrans-api.vercel.app';
 
   final Uri _baseUri;
   final String? Function() accessToken;
@@ -339,24 +343,101 @@ final class VtransApiClient {
   bool get localMedia =>
       const {'127.0.0.1', 'localhost', '::1'}.contains(_baseUri.host);
 
-  Future<List<AudioSegment>> importAudio(
+  Map<String, String> _optionalAuthHeaders() {
+    final token = accessToken()?.trim();
+    return {
+      'Accept': 'application/json',
+      if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+    };
+  }
+
+  static String _safeAudioFilename(String name) {
+    final parts = name.split('.');
+    final ext = parts.length > 1 ? parts.last.toLowerCase().trim() : 'wav';
+    final cleanExt = RegExp(r'^[a-z0-9]{2,5}$').hasMatch(ext) ? ext : 'wav';
+    return 'audio.$cleanExt';
+  }
+
+  AudioTranslationResult _parseAudioTranslationResult(
+    String sourceFileName,
+    Map<String, dynamic> map,
+    String locale,
+  ) {
+    final rows = map['segments'] as List<dynamic>? ?? const [];
+    final segments = rows
+        .map((row) => AudioSegment.fromJson(row as Map<String, dynamic>))
+        .toList();
+    final serverSummary = (map['summary'] as String?)?.trim() ?? '';
+    final serverMinutes = (map['minutes_md'] as String?)?.trim() ?? '';
+    final rawTs = map['summarized_at'] as String?;
+    final parsedTs = rawTs != null ? DateTime.tryParse(rawTs) : null;
+    if (serverSummary.isNotEmpty && serverMinutes.isNotEmpty) {
+      return AudioTranslationResult(
+        sourceFileName: sourceFileName,
+        segments: segments,
+        summary: serverSummary,
+        minutesMd: serverMinutes,
+        generatedAt: (parsedTs ?? DateTime.now()).toUtc(),
+      );
+    }
+    final generated = MeetingMinutesGenerator.generate(
+      session: Session(
+        id: 'audio-file',
+        owner: 'local',
+        title: sourceFileName,
+        translateMode: 'glossary_history',
+        historyTurns: 6,
+        langLock: null,
+        createdAt: DateTime.now().toUtc(),
+        endedAt: null,
+      ),
+      turns: [for (final seg in segments) seg.turn],
+      speakers: const [],
+      locale: locale,
+    );
+    return AudioTranslationResult(
+      sourceFileName: sourceFileName,
+      segments: segments,
+      summary: serverSummary.isNotEmpty ? serverSummary : generated.summary,
+      minutesMd: serverMinutes.isNotEmpty
+          ? serverMinutes
+          : generated.minutesMd,
+      generatedAt: (parsedTs ?? generated.generatedAt).toUtc(),
+    );
+  }
+
+  Future<AudioTranslationResult> importAudio(
     String session,
     String name,
-    Uint8List bytes,
-  ) async {
-    if (!localMedia) {
-      throw const VtransApiException(VtransErrorCode.requestFailed);
-    }
+    Uint8List bytes, {
+    String locale = 'vi',
+  }) async {
     final response = await _sendMultipart(
       '/v1/sessions/${Uri.encodeComponent(session)}/audio-files',
       wavBytes: bytes,
-      filename: 'audio.${name.split('.').last.toLowerCase()}',
+      filename: _safeAudioFilename(name),
       follow: false,
+      fields: {'locale': locale == 'en' ? 'en' : 'vi'},
     );
-    final rows = _decodeObject(response)['segments'] as List<dynamic>;
-    return rows
-        .map((row) => AudioSegment.fromJson(row as Map<String, dynamic>))
-        .toList();
+    final map = _decodeObject(response);
+    return _parseAudioTranslationResult(name, map, locale);
+  }
+
+  Future<AudioTranslationResult> translateAudioFile(
+    String name,
+    Uint8List bytes, {
+    String locale = 'vi',
+  }) async {
+    final response = await _sendMultipart(
+      '/v1/audio-files/translate',
+      wavBytes: bytes,
+      filename: _safeAudioFilename(name),
+      follow: false,
+      requireAuth: false,
+      fields: {'locale': locale == 'en' ? 'en' : 'vi'},
+    );
+    final map = _decodeObject(response);
+    return _parseAudioTranslationResult(name, map, locale);
   }
 
   Future<Uint8List> renderVoice(
@@ -388,9 +469,10 @@ final class VtransApiClient {
     required List<int> wavBytes,
     required String filename,
     bool follow = true,
+    bool requireAuth = true,
     Map<String, String> fields = const {},
   }) async {
-    final headers = _authHeaders();
+    final headers = requireAuth ? _authHeaders() : _optionalAuthHeaders();
     return _send(() async {
       final request = http.MultipartRequest('POST', _endpoint(path))
         ..followRedirects = follow

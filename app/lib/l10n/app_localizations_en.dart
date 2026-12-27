@@ -1015,4 +1015,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String voiceSampleSaved(String name, String seconds) {
     return 'Saved voice sample for $name (${seconds}s).';
   }
+
+  @override
+  String get translateButton => 'Translate';
+
+  @override
+  String get exportResultsTitle => 'Export files';
+
+  @override
+  String get exportTranslationPdf => 'Translation (PDF)';
+
+  @override
+  String get exportTranslationWord => 'Translation (Word)';
+
+  @override
+  String get exportMinutesFile => 'Meeting minutes';
+
+  @override
+  String get selectMyVoiceLabel => 'Select my voice';
+
+  @override
+  String get otherParticipantsLabel => 'Other participants';
+
+  @override
+  String exportedFileNotice(String filename) {
+    return 'Exported $filename';
+  }
+
+  @override
+  String get exportFailed => 'Could not export file. Please try again.';
+
+  @override
+  String get serverUnavailableAudio =>
+      'Could not reach the translation server. Check your FastAPI server or Settings.';
+
+  @override
+  String get audioFileSummaryTitle => 'Meeting summary';
 }

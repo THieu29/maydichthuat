@@ -13,16 +13,36 @@ class AudioClip {
   final Uint8List bytes;
   final double seconds;
 
-  static Future<AudioClip?> pick() => _pick(false);
+  static const _audioExtensions = [
+    'wav',
+    'mp3',
+    'm4a',
+    'mp4',
+    'ogg',
+    'opus',
+    'flac',
+    'webm',
+    'aac',
+  ];
+
+  /// Picks any supported audio file without file size or duration limits.
+  static Future<AudioClip?> pickAudio() => _pick(true);
+
+  /// Alias kept for existing callers expecting broad audio selection.
   static Future<AudioClip?> pickMedia() => _pick(true);
-  static Future<AudioClip?> _pick(bool media) async {
+
+  /// Picks a WAV file (used for local voice reference samples).
+  static Future<AudioClip?> pick() => _pick(false);
+
+  static Future<AudioClip?> _pick(bool anyAudio) async {
     final file = await openFile(
       acceptedTypeGroups: [
-        if (media)
+        if (anyAudio)
           const XTypeGroup(
             label: 'Audio',
-            extensions: ['wav', 'mp3', 'm4a'],
+            extensions: _audioExtensions,
             uniformTypeIdentifiers: [
+              'public.audio',
               'com.microsoft.waveform-audio',
               'public.mp3',
               'public.mpeg-4-audio',
@@ -37,31 +57,41 @@ class AudioClip {
       ],
     );
     if (file == null) return null;
-    if (media) {
-      final size = await file.length();
-      if (size > 64 * 1024 * 1024) throw AudioFileTooLong();
-      if (size == 0 ||
-          !RegExp(
-            r'\.(wav|mp3|m4a)$',
-            caseSensitive: false,
-          ).hasMatch(file.name)) {
-        throw const VtransApiException(VtransErrorCode.invalidAudio);
-      }
-      return AudioClip._(file.name, await file.readAsBytes(), 0);
+    final bytes = await file.readAsBytes();
+    if (anyAudio) {
+      return fromBytes(file.name, bytes);
     }
-    if (await file.length() > VtransApiClient.maxUploadBytes) {
-      throw const VtransApiException(VtransErrorCode.audioTooLarge);
-    }
-    return parse(file.name, await file.readAsBytes());
+    return parse(file.name, bytes);
   }
 
-  static AudioClip parse(String name, Uint8List bytes) {
-    VtransApiClient.validateWavBytes(bytes);
-    final duration = WavCodec.estimateDurationSeconds(bytes);
-    if (duration == null || duration <= 0) {
+  /// Creates an [AudioClip] from raw audio bytes without size or duration caps.
+  static AudioClip fromBytes(String name, Uint8List bytes) {
+    if (bytes.isEmpty) {
       throw const VtransApiException(VtransErrorCode.invalidAudio);
     }
-    if (duration > 60) throw AudioFileTooLong();
+    final duration = WavCodec.estimateDurationSeconds(bytes);
+    return AudioClip._(
+      name,
+      bytes,
+      (duration != null && duration > 0) ? duration : 0,
+    );
+  }
+
+  /// Validates RIFF/WAVE header without rejecting large or long audio files.
+  static AudioClip parse(String name, Uint8List bytes) {
+    if (bytes.length < 44) {
+      throw const VtransApiException(
+        VtransErrorCode.invalidAudio,
+        statusCode: 400,
+      );
+    }
+    final duration = WavCodec.estimateDurationSeconds(bytes);
+    if (duration == null || duration <= 0) {
+      throw const VtransApiException(
+        VtransErrorCode.invalidAudio,
+        statusCode: 400,
+      );
+    }
     return AudioClip._(name, bytes, duration);
   }
 }

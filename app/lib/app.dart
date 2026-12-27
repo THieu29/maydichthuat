@@ -90,6 +90,13 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
             ),
           ),
           _branch(
+            '/audio',
+            AudioFileScreen(
+              model: widget.workspace,
+              settings: widget.settings,
+            ),
+          ),
+          _branch(
             '/devices',
             DevicesSpeakersScreen(
               model: widget.workspace,
@@ -102,7 +109,6 @@ class _VtransAppState extends State<VtransApp> with WidgetsBindingObserver {
             '/settings',
             SettingsScreen(model: widget.settings, auth: widget.auth),
           ),
-          _branch('/audio', AudioFileScreen(model: widget.workspace)),
         ],
       ),
     ],
