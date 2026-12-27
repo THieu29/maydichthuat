@@ -454,3 +454,15 @@ def test_device_create_session_endpoint():
         rt = c.post("/v1/turns", content=w01, headers={"X-Device-Token": "tok-owned"})
         assert rt.status_code == 200
         assert rt.json()["session_id"] == data["session_id"]
+
+        repo.add_session(Session(id="other", owner="u2", title="Cuộc họp 99"))
+        headers = {"X-Device-Token": "tok-owned"}
+        for i in range(1, 4):
+            response = c.post("/v1/device/sessions", json={"title": "Cuoc hop VTrans"}, headers=headers)
+            assert response.status_code == 201
+            assert response.json()["title"] == f"Cuộc họp {i}"
+            assert repo.devices["desk-01"].active_session_id == response.json()["id"]
+        repo.add_session(Session(id="gap", owner="u1", title="Cuộc họp 12"))
+        repo.add_session(Session(id="named", owner="u1", title="Cuộc họp 70 nhóm A"))
+        assert c.post("/v1/device/sessions", headers=headers).json()["title"] == "Cuộc họp 13"
+        assert repo.sessions[data["id"]].title == "Họp hội đồng"

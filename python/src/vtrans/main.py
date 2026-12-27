@@ -57,7 +57,7 @@ class SessionBody(BaseModel):
 
 
 class DeviceSessionCreateBody(BaseModel):
-    title: str = "Cuoc hop VTrans"
+    title: str = ""
 
 
 class EnrollBody(BaseModel):
@@ -139,6 +139,8 @@ def create_app(services: Services | None = None) -> FastAPI:
                 "eval_mode": s.settings.eval_mode}
 
     # ------------------------------------------------------------ device API
+    meeting_lock = asyncio.Lock()
+
     @app.post("/v1/device/sessions", status_code=status.HTTP_201_CREATED)
     async def device_create_session(
         request: Request,
@@ -154,9 +156,13 @@ def create_app(services: Services | None = None) -> FastAPI:
         if not dev.owner:
             raise HTTPException(status.HTTP_409_CONFLICT, "device has no owner")
         raw_title = (body.title if body is not None else "").strip()
-        title = (raw_title or "Cuoc hop VTrans")[:200]
-        session = await s.repo.create_session(dev.owner, title)
-        await s.repo.update_device(dev.id, active_session_id=session.id)
+        # The existing ESP32 firmware sends this placeholder on every MEET press.
+        async with meeting_lock:
+            if raw_title in ("", "Cuoc hop VTrans"):
+                number = await s.repo.next_meeting_number(dev.owner)
+                raw_title = f"Cuộc họp {number}"
+            session = await s.repo.create_session(dev.owner, raw_title[:200])
+            await s.repo.update_device(dev.id, active_session_id=session.id)
         if hasattr(s.repo, "touch_device"):
             await s.repo.touch_device(dev.id)
         return {

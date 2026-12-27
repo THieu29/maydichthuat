@@ -1,6 +1,6 @@
 # Ngữ cảnh Dùng Chung 3 Mảng — VTrans (Vi - En Translate)
 
-- **Updated:** 2026-12-27 23:45 (+07)
+- **Updated:** 2026-12-28 00:42 (+07)
 - **GitHub repo:** `https://github.com/THieu29/maydichthuat` (nhánh `main`, đã đồng bộ cả 3 mảng `app/`, `python/`, `phan cung/`)
 - **Cấu trúc monorepo:**
   - `python/` → Backend FastAPI & Supabase (`handoff/server.md`)
@@ -20,7 +20,7 @@
 | Giọng AI (chỉ loopback) | `POST /v1/sessions/{id}/voice` multipart file WAV PCM16 3–8 giây, turn_id, consent=true | Flutter | VieNeu local | Trả audio/wav, không lưu mẫu lâu dài |
 | Health check | `GET /healthz` | ESP32-S3, App | FastAPI (`python/src/vtrans/main.py`) | Khớp |
 | Upload audio từ thiết bị | `POST /v1/turns` (`X-Device-Token`, `audio/wav`, ≤ 2.5 MB) | ESP32-S3 | FastAPI | Khớp |
-| Tạo phiên từ nút `MEET` | `POST /v1/device/sessions` (`X-Device-Token`, `{"title": "..."}`) | ESP32-S3 (`vtrans_client.h`) | FastAPI (`python/src/vtrans/main.py`) | **Khớp** (`201`, tự gắn `active_session_id`, `pytest 19/19 PASS`) |
+| Tạo phiên từ nút `MEET` | `POST /v1/device/sessions` | ESP32-S3 | FastAPI local | `Cuoc hop VTrans` hoặc tên trống → `Cuộc họp N`, lấy số lớn nhất còn tồn tại của chủ thiết bị + 1, bắt đầu 1. Giữ tên tùy chỉnh và gắn phiên như cũ. Cloud cần deploy riêng. |
 | Gắn session / enroll từ App | `POST /v1/devices/{id}/session`, `POST /v1/devices/{id}/enroll`, `POST /v1/speakers/{id}/enroll` | Flutter App (nút **Thu mẫu giọng** `enroll-mic-*` & tải WAV) | FastAPI | **Khớp** (`115/115` Flutter tests PASS, `20/20 pytest` PASS) |
 | Upload turn & biên bản | `POST /v1/sessions/{id}/turns`, `POST /v1/sessions/{id}/minutes` | Flutter App | FastAPI | Khớp |
 | Snapshot tên người nói khi xóa speaker | Bảng `turns` (`speaker_name`, `speaker_role` + 2 trigger PostgreSQL) | Flutter App (Live mode) | Supabase Postgres + FastAPI + Flutter | **Khớp** (migration `add_turn_speaker_snapshot` đã apply trên remote; local `python/` & `app/` đã đồng bộ) |

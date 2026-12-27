@@ -12,10 +12,21 @@ from vtrans.repo.supabase_repo import SupabaseRepo
 def repo_with_rows(rows):
     client = MagicMock()
     query = client.table.return_value
-    for method in ("select", "update", "eq", "lt", "order", "limit", "range"):
+    for method in ("select", "update", "eq", "lt", "like", "order", "limit", "range"):
         getattr(query, method).return_value = query
     query.execute = AsyncMock(return_value=SimpleNamespace(data=rows))
     return SupabaseRepo(client), query
+
+
+async def test_next_meeting_number_is_scoped_and_paginated():
+    repo, query = repo_with_rows([])
+    query.execute.side_effect = [
+        SimpleNamespace(data=[{"title": "Cuộc họp 9"}] * 500),
+        SimpleNamespace(data=[{"title": "Cuộc họp 10"}, {"title": "Cuộc họp 82 nhóm B"}]),
+    ]
+    assert await repo.next_meeting_number("owner-a") == 11
+    query.eq.assert_called_with("owner", "owner-a")
+    query.range.assert_called_with(500, 999)
 
 
 @pytest.mark.parametrize("method", ["device_by_token", "get_device"])

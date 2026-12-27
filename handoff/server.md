@@ -1,11 +1,15 @@
 # Trạng thái Mảng Server — FastAPI & Supabase (`python/`)
 
-- **Updated:** 2026-12-27 23:45 (+07)
+- **Updated:** 2026-12-28 00:42 (+07)
 - **Agent:** ChatGPT/Codex
-- **Commit:** `f7fbaef` (base) + import audio và giọng đọc local trong commit này
+- **Commit:** `ccf7fdc` (base) + đánh số MEET trong commit này
 - **State:** READY
 
 ## Completed Since Last Sync
+- MEET gửi tên mặc định từ vtrans_client.h. FastAPI local đặt Cuộc họp 1, 2, 3… theo chủ thiết bị. Giữ tên tùy chỉnh và các phiên cũ. Không cần nạp firmware.
+- pytest 28/28, Flutter analyze sạch và test 119/119. VTrans-Uvicorn đã nạp bản mới, healthz 200. Ruff còn 6 cảnh báo E501 có từ trước.
+
+### Mốc trước
 - FastAPI cục bộ giải mã với PyAV, dùng VAD và embedding nhóm người nói, xử lý từng lượt tối đa 45 giây. VieNeu v3 Turbo tạo WAV từ bản dịch thuộc phiên đã xác thực, không đăng ký mẫu lâu dài.
 - Đã cài uv sync --locked --extra media --extra voice. Giữ cả hai extra khi sync local. VTrans-Uvicorn đã nạp lại, healthz 200, OpenAPI có cả hai route.
 - pytest đạt 27/27 (MP3, M4A, WAV, hai giọng demo A–B–A, quyền truy cập), ruff sạch ở các file sửa. Đã tạo thử WAV tiếng Anh bằng mẫu tổng hợp cục bộ.
@@ -41,6 +45,7 @@
 - Đã bổ sung `POST /v1/device/sessions` khớp `phan cung/vtrans_esp32s3/vtrans_client.h`.
 
 ## Next Steps
+- Trên ESP32 kết nối FastAPI local, nhấn MEET hai lần cách nhau sau mỗi lần báo thành công, đối chiếu tên và phiên đang hoạt động. Nếu thiết bị dùng vtrans-api.vercel.app, cần triển khai riêng backend cloud.
 - Kiểm thử trình duyệt thật đăng nhập, FastAPI http://127.0.0.1:8000, nhập tệp nhiều người và nghe bản dịch với mẫu được phép. Không dùng giọng người khác nếu chưa được phép.
 1. Thử trên Flutter bằng URL cloud, kiểm tra JWT, micro và Realtime. Đo thêm độ trễ sau thời gian không có yêu cầu. Trước khi thử ESP32 qua Internet, bật kiểm tra chứng chỉ máy chủ thay cho setInsecure trong vtrans_client.h.
 2. **Dọn 8 cảnh báo `ruff` E501 có sẵn** (ngoài phạm vi patch hiện tại) ở `minutes.py`, `supabase_repo.py`, `test_supabase_mapping.py`, `test_vtrans.py` nếu cần CI lint sạch 100%.
@@ -51,6 +56,7 @@
 - Phía phần cứng vẫn chờ chọn cổng Serial (`COM10` hay nạp lại `COM9` với `CDCOnBoot=default`) và chuyển Wi-Fi sang 2.4 GHz (PC đang ở `CaPheOngBau` kênh 48 = 5 GHz).
 
 ## Cross-Stream Impact
+- Thay đổi tên mặc định trả về cho nút MEET, không đổi payload, GPIO hoặc schema. Số cao nhất có thể dùng lại sau xóa. Khóa tạo phiên trong một tiến trình FastAPI.
 - Đã cập nhật SHARED.md cho audio-files và voice trên cùng máy. Không đổi schema hoặc GPIO.
 - Flutter có thể chọn https://vtrans-api.vercel.app trong Cài đặt → Kết nối. Chưa đổi cấu hình mặc định Flutter hoặc ESP32. Giữ nguyên API, schema, GPIO và cổng 8000 local.
 - Contract `POST /v1/device/sessions`, snapshot `speaker_name`/`speaker_role`, và PNA cho `https://vetrans.vercel.app` → `http://127.0.0.1:8000` đã **khớp 100%** ở backend & database.

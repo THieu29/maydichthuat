@@ -7,7 +7,7 @@ import logging
 from datetime import datetime, timezone
 
 from ..models import Device, GlossaryTerm, Session, Speaker, Turn
-from .base import Repo, hash_token
+from .base import Repo, hash_token, meeting_number
 
 log = logging.getLogger(__name__)
 
@@ -64,6 +64,19 @@ class SupabaseRepo(Repo):
         await self.update_device(device_id, last_seen=datetime.now(timezone.utc).isoformat())
 
     # sessions / speakers
+    async def next_meeting_number(self, owner: str) -> int:
+        highest = offset = 0
+        page_size = 500
+        while True:
+            page = await (self.c.table("sessions").select("title").eq("owner", owner)
+                          .like("title", "Cuộc họp %").order("id")
+                          .range(offset, offset + page_size - 1).execute())
+            for row in page.data:
+                highest = max(highest, meeting_number(row["title"]))
+            if len(page.data) < page_size:
+                return highest + 1
+            offset += len(page.data)
+
     async def create_session(self, owner: str, title: str) -> Session:
         r = await (self.c.table("sessions")
                    .insert({"owner": owner, "title": title})

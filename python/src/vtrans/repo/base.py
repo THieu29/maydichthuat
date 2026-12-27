@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import re
 import uuid
 from abc import ABC, abstractmethod
 from dataclasses import replace
@@ -13,6 +14,11 @@ from ..models import Device, GlossaryTerm, Session, Speaker, Turn
 
 def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+def meeting_number(title: str) -> int:
+    match = re.fullmatch(r"Cuộc họp ([0-9]+)", title)
+    return int(match[1]) if match else 0
 
 
 class Repo(ABC):
@@ -25,6 +31,9 @@ class Repo(ABC):
     async def update_device(self, device_id: str, **fields) -> None: ...
 
     # sessions / speakers
+    @abstractmethod
+    async def next_meeting_number(self, owner: str) -> int: ...
+
     @abstractmethod
     async def create_session(self, owner: str, title: str) -> Session: ...
     @abstractmethod
@@ -89,6 +98,10 @@ class MemoryRepo(Repo):
     async def update_device(self, device_id, **fields):
         d = self.devices[device_id]
         self.devices[device_id] = replace(d, **{k: v for k, v in fields.items() if hasattr(d, k)})
+
+    async def next_meeting_number(self, owner: str) -> int:
+        numbers = (meeting_number(s.title) for s in self.sessions.values() if s.owner == owner)
+        return max(numbers, default=0) + 1
 
     async def create_session(self, owner: str, title: str) -> Session:
         s = Session(id=str(uuid.uuid4()), owner=owner, title=title)
