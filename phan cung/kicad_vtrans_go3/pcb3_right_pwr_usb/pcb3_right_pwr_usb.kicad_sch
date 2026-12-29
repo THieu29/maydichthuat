@@ -655,7 +655,7 @@
 				)
 			)
 		)
-		(property "Value" "JST_XH_4P_RIGHT"
+		(property "Value" "WIRE_TO_J_RIGHT_4P"
 			(at 144.78 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -665,7 +665,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal"
+		(property "Footprint" "VTrans_Modules:Wire_2x02_P3mm_VTrans"
 			(at 144.78 85.09 0)
 			(hide yes)
 			(show_name no)

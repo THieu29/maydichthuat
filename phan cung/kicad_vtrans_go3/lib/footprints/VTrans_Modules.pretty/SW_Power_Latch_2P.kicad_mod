@@ -32,7 +32,7 @@
   )
 
   (fp_rect
-    (start -3.5 -3.5)
+    (start -3.5 -2.5)
     (end 3.5 3.5)
     (stroke (width 0.12) (type default))
     (fill none)
@@ -65,7 +65,7 @@
     (uuid "00b06863-b14b-4009-bf71-35cf16b056b2")
   )
 
-	(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/sw_latch_2p.step"
+	(model "${KIPRJMOD}/../lib/3dmodels/sw_latch_2p.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

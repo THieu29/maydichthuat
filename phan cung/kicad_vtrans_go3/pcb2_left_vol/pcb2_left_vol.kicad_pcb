@@ -94,7 +94,7 @@
 	(footprint "Button_Switch_THT:SW_PUSH_6mm_H4.3mm"
 		(layer "F.Cu")
 		(uuid "cc0866a9-29e9-4b89-8a24-571650073ff1")
-		(at 70.75 51.75)
+		(at 71.15 51.75)
 		(descr "tactile push button, 6x6mm e.g. PHAP33xx series, height=4.3mm")
 		(tags "tact sw push 6mm")
 		(property "Reference" "SW_VOL_DN"
@@ -433,7 +433,7 @@
 	(footprint "Button_Switch_THT:SW_PUSH_6mm_H4.3mm"
 		(layer "F.Cu")
 		(uuid "ec99a93f-1cbd-49fe-a693-ac55d3232b4a")
-		(at 52.75 51.75)
+		(at 52.35 51.75)
 		(descr "tactile push button, 6x6mm e.g. PHAP33xx series, height=4.3mm")
 		(tags "tact sw push 6mm")
 		(property "Reference" "SW_VOL_UP"
@@ -769,10 +769,10 @@
 			)
 		)
 	)
-	(footprint "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal"
+	(footprint "VTrans_Modules:JST_XH_3P_Left_Edge"
 		(layer "B.Cu")
 		(uuid "d11417b3-ee67-429c-8c94-2d0ec472dd67")
-		(at 55 49)
+		(at 62.5 49)
 		(descr "JST XH series connector, S3B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH horizontal")
 		(property "Reference" "J_L1"
@@ -841,7 +841,7 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -2.56 -9.31)
+			(start -2.56 -1.1)
 			(end -2.56 2.41)
 			(stroke
 				(width 0.12)
@@ -860,19 +860,10 @@
 			(layer "B.SilkS")
 			(uuid "3baf3ea5-f976-483b-b81c-e3cab0459161")
 		)
-		(fp_line
-			(start -1.14 -2.09)
-			(end 2.5 -2.09)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "b9d6f191-6f8d-4e18-8f5a-3d60ab40ede9")
-		)
+
 		(fp_line
 			(start -1.14 2.41)
-			(end -1.14 -2.09)
+			(end -1.14 -1.1)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -910,39 +901,12 @@
 			(layer "B.SilkS")
 			(uuid "e41990d7-3a40-4726-a220-49ca473d4a23")
 		)
-		(fp_line
-			(start 2.5 -9.31)
-			(end -2.56 -9.31)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "c71fe3c4-ab35-41fb-b5a5-52c4b8d403d9")
-		)
-		(fp_line
-			(start 2.5 -9.31)
-			(end 7.56 -9.31)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "58b07373-b693-41aa-a110-df015d210962")
-		)
-		(fp_line
-			(start 6.14 -2.09)
-			(end 2.5 -2.09)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "a3321d09-bc6a-4a1d-8a82-af5140aae1ea")
-		)
+
+
+
 		(fp_line
 			(start 6.14 2.41)
-			(end 6.14 -2.09)
+			(end 6.14 -1.1)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -951,7 +915,7 @@
 			(uuid "e5bb57cb-5e7a-458f-b478-898043b8f3ca")
 		)
 		(fp_line
-			(start 7.56 -9.31)
+			(start 7.56 -1.1)
 			(end 7.56 2.41)
 			(stroke
 				(width 0.12)
@@ -1228,76 +1192,76 @@
 		(uuid "d7836f70-2039-47e3-af51-d50a2c39daeb")
 	)
 	(segment
-		(start 57.5 53.5)
-		(end 69 53.5)
+		(start 65 49)
+		(end 65 51.75)
 		(width 0.3)
 		(layer "B.Cu")
 		(net "/BTN_VOL_DN")
-		(uuid "7bb72038-d951-4904-8b0c-be59d71b01e0")
+		(uuid "a19d2241-cb41-43a3-9602-d9fd507aadef")
 	)
 	(segment
-		(start 57.5 49)
-		(end 57.5 53.5)
+		(start 65 51.75)
+		(end 71.15 51.75)
 		(width 0.3)
 		(layer "B.Cu")
 		(net "/BTN_VOL_DN")
-		(uuid "8d845c88-3d9c-4373-b0a1-2131dbde4cf8")
+		(uuid "522e3801-3598-438a-9776-46b5447e0564")
 	)
 	(segment
-		(start 69 53.5)
-		(end 70.75 51.75)
+		(start 71.15 51.75)
+		(end 77.65 51.75)
 		(width 0.3)
 		(layer "B.Cu")
 		(net "/BTN_VOL_DN")
-		(uuid "f2c0aee6-2439-40f2-8965-d9f5e1045db0")
+		(uuid "f4088ac0-c93d-4a2e-a14e-710f9c51cc0f")
 	)
 	(segment
-		(start 70.75 51.75)
-		(end 77.25 51.75)
-		(width 0.3)
-		(layer "B.Cu")
-		(net "/BTN_VOL_DN")
-		(uuid "f349f783-6130-46ae-a78b-0f961adb9f25")
-	)
-	(segment
-		(start 60 49)
-		(end 62.5 49)
+		(start 67.5 49)
+		(end 67.5 56.25)
 		(width 0.4)
 		(layer "F.Cu")
 		(net "/GND")
-		(uuid "18efcc4c-3191-4329-b34e-72718e00d244")
+		(uuid "f1112c1b-37cb-43c5-bba0-54e8fbcb1791")
 	)
 	(segment
-		(start 52.75 56.25)
-		(end 77.25 56.25)
+		(start 52.35 56.25)
+		(end 67.5 56.25)
 		(width 0.4)
 		(layer "F.Cu")
 		(net "/GND")
-		(uuid "2c315416-638f-41c1-8f74-0edd3cd7a0c9")
+		(uuid "9c83f378-ff37-47cb-b078-664e64111026")
+	)
+	(segment
+		(start 67.5 56.25)
+		(end 77.65 56.25)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "/GND")
+		(uuid "ccecf4e9-513a-444b-8c33-b580e612b732")
 	)
 	(segment
 		(start 62.5 49)
-		(end 62.5 56.25)
-		(width 0.4)
-		(layer "F.Cu")
-		(net "/GND")
-		(uuid "a7d9b43d-9430-47c7-96eb-0f126f6dc2a2")
-	)
-	(segment
-		(start 55 49)
-		(end 55 51.75)
+		(end 59.75 51.75)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "/BTN_VOL_UP")
-		(uuid "24a81551-334e-4e1f-b41c-aafe1bfb92fb")
+		(uuid "60a3cd04-388b-4085-81bb-2ba5de61d23f")
 	)
 	(segment
-		(start 52.75 51.75)
-		(end 59.25 51.75)
+		(start 59.75 51.75)
+		(end 58.85 51.75)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "/BTN_VOL_UP")
-		(uuid "fabfa63b-0b33-4404-80db-94b987e55f48")
+		(uuid "d011329f-bc10-470c-9b35-e2220aa5b843")
+	)
+	(segment
+		(start 58.85 51.75)
+		(end 52.35 51.75)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "/BTN_VOL_UP")
+		(uuid "e5e69df5-45e3-466f-9c79-9f02fe8431aa")
 	)
 	(zone
 		(net "/GND")

@@ -91,17 +91,17 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "MountingHole:MountingHole_3.2mm"
+	(footprint "VTrans_Modules:MountingHole_3.2mm"
 		(layer "F.Cu")
 		(uuid "0a7f95a5-11a7-4fd5-85ce-d566232ccff0")
 		(at 60 96)
 		(property "Reference" "MH1"
-			(at 0 0 0)
+			(at -2.8 0 90)
 			(layer "F.SilkS")
 			(uuid "b8ed5641-083b-451b-8998-996a7e170e5a")
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.8 0.8)
 				)
 			)
 		)
@@ -137,7 +137,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole circle
 			(at 0 0)
@@ -148,17 +148,17 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MountingHole:MountingHole_3.2mm"
+	(footprint "VTrans_Modules:MountingHole_3.2mm"
 		(layer "F.Cu")
 		(uuid "23b56f5c-396e-4875-9e9f-ff457d4dd521")
 		(at 60 74)
 		(property "Reference" "MH2"
-			(at 0 0 0)
+			(at 0 3.5 0)
 			(layer "F.SilkS")
 			(uuid "a3a99738-b3cc-47a5-af09-b191fba036c7")
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.8 0.8)
 				)
 			)
 		)
@@ -194,7 +194,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole circle
 			(at 0 0)
@@ -260,7 +260,7 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -9 -7)
+			(start -9 0)
 			(end -9 6.97)
 			(stroke
 				(width 0.05)
@@ -377,7 +377,7 @@
 				(width 0.05)
 				(type solid)
 			)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "6eb5aac7-8284-4673-9422-3ee8abcd25ee")
 		)
 		(fp_arc
@@ -627,7 +627,7 @@
 			(uuid "64f9b970-3512-472c-9763-5d2e7e7ba697")
 		)
 		(embedded_fonts no)
-		(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/adafruit-MAX98357.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/adafruit-MAX98357.step"
 			(offset
 				(xyz 0 0.3 3.6)
 			)
@@ -639,14 +639,14 @@
 			)
 		)
 	)
-	(footprint "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal"
+	(footprint "VTrans_Modules:JST_XH_2P_Speaker_Edge"
 		(layer "F.Cu")
 		(uuid "40c4f0f5-4dcb-4184-b4dd-ceb35d3a2ef7")
 		(at 91.5 62.5 180)
 		(descr "JST XH series connector, S2B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH horizontal")
 		(property "Reference" "J_SPK"
-			(at 1.25 -3.55 180)
+			(at -6 1 180)
 			(layer "F.SilkS")
 			(uuid "658c679b-c1e6-4bd5-974a-45054ae2845b")
 			(effects
@@ -706,7 +706,7 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 5.06 9.31)
+			(start 5.06 4.8)
 			(end 5.06 -2.41)
 			(stroke
 				(width 0.12)
@@ -745,26 +745,8 @@
 			(layer "F.SilkS")
 			(uuid "ff4c897b-b7f1-474f-a7f6-cad12925c52e")
 		)
-		(fp_line
-			(start 1.25 9.31)
-			(end 5.06 9.31)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ff5ab67c-ab86-4723-89ff-d34016bd9cfc")
-		)
-		(fp_line
-			(start 1.25 9.31)
-			(end -2.56 9.31)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8d6b9beb-5618-4373-9171-042e116ed9cc")
-		)
+
+
 		(fp_line
 			(start 0.3 -2.1)
 			(end 0 -1.5)
@@ -816,7 +798,7 @@
 			(uuid "e3078a20-dcd0-4e66-a468-1047597390d0")
 		)
 		(fp_line
-			(start -2.56 9.31)
+			(start -2.56 4.8)
 			(end -2.56 -2.41)
 			(stroke
 				(width 0.12)
@@ -837,7 +819,7 @@
 		)
 		(fp_rect
 			(start 2.25 3.2)
-			(end 2.75 8.7)
+			(end 2.75 4.5)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -848,7 +830,7 @@
 		)
 		(fp_rect
 			(start -0.25 3.2)
-			(end 0.25 8.7)
+			(end 0.25 4.5)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -1031,7 +1013,7 @@
 			)
 		)
 	)
-	(footprint "VTrans_Modules:USB_C_Breakout_4P"
+	(footprint "VTrans_Modules:USB_C_Breakout_4P_MH3"
 		(layer "F.Cu")
 		(uuid "5bbbcad4-a364-4380-a920-cde46b1d5058")
 		(at 126.8 99)
@@ -1086,7 +1068,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -1.5 -5.5)
-			(end 11.5 5.5)
+			(end 6.2 5.5)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -1153,8 +1135,11 @@
 			(net "/GND")
 			(uuid "52ee0b0e-8968-40a7-aef5-2011c83c0cee")
 		)
+		(fp_circle (center 3.2 -3) (end 5.3 -3) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+    (fp_text user "MH3" (at 3.2 -0.15) (layer "F.Fab") (effects (font (size 0.7 0.7) (thickness 0.1))))
+    (pad "" np_thru_hole circle (at 3.2 -3) (size 4.2 4.2) (drill 3.2) (layers "*.Mask"))
 		(embedded_fonts no)
-		(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/usbc_breakout_4p.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/usbc_breakout_4p.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1166,74 +1151,17 @@
 			)
 		)
 	)
-	(footprint "MountingHole:MountingHole_3.2mm"
-		(layer "F.Cu")
-		(uuid "614b3513-b43e-4600-afc5-7a8a5630f0db")
-		(at 130 96)
-		(property "Reference" "MH3"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(uuid "5be08d33-8310-470a-996b-7c3a9a244724")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_3.2mm"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "8103493c-bcae-4abb-adef-7f38b6f4e7a4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4760db10-df1e-4bc8-a909-1cdd57506962")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9dabed65-ccd0-49eb-a404-f84cf4080c71")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 4.2 4.2)
-			(drill 3.2)
-			(layers "*.Mask")
-			(uuid "7528d6b9-a84c-4d31-bd6c-a7524c87caed")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "MountingHole:MountingHole_3.2mm"
+	(footprint "VTrans_Modules:MountingHole_3.2mm"
 		(layer "F.Cu")
 		(uuid "76e59877-4f2b-4c9b-8f20-28496b384c54")
 		(at 130 74)
 		(property "Reference" "MH4"
-			(at 0 0 0)
+			(at 0 4 0)
 			(layer "F.SilkS")
 			(uuid "bb798f7c-d193-48bd-983a-3182ccdb5914")
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.8 0.8)
 				)
 			)
 		)
@@ -1269,7 +1197,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole circle
 			(at 0 0)
@@ -1287,7 +1215,7 @@
 		(descr "SMD capacitor, aluminum electrolytic, Panasonic C55, 6.3x5.4mm")
 		(tags "capacitor electrolytic")
 		(property "Reference" "C1"
-			(at 0 -4.35 0)
+			(at 6 0 90)
 			(layer "F.SilkS")
 			(uuid "674a9e7c-f8c9-4e63-8b05-d167a95cb7c9")
 			(effects
@@ -2335,7 +2263,7 @@
 				(type default)
 			)
 			(fill no)
-			(layer "F.SilkS")
+			(layer "F.Fab")
 			(uuid "f136edfd-ff0d-4304-9781-2f9e5384a962")
 		)
 		(fp_text user "GND"
@@ -3377,7 +3305,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/YD-ESP32-S3.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/YD-ESP32-S3.step"
 			(offset
 				(xyz 14 -28.6 5)
 			)
@@ -3396,7 +3324,7 @@
 		(descr "JST XH series connector, B4B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH vertical")
 		(property "Reference" "J_RIGHT"
-			(at 3.75 -3.55 0)
+			(at 3.75 4.45 0)
 			(layer "F.SilkS")
 			(uuid "d698757b-b556-4892-865a-2299ba4265d5")
 			(effects

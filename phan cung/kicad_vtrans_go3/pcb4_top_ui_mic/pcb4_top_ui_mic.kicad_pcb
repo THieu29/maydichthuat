@@ -205,7 +205,7 @@
 			(uuid "75fe7389-3f56-4e36-b8fc-b19ad2e16a6d")
 		)
 		(embedded_fonts no)
-		(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/ws2812b_mini_module.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/ws2812b_mini_module.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -358,7 +358,7 @@
 			(uuid "1dbe17fa-39cc-4539-9305-9a8af50d7ac5")
 		)
 		(embedded_fonts no)
-		(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/inmp441_rect_module.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/inmp441_rect_module.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -712,11 +712,11 @@
 	(footprint "Connector_JST:JST_XH_S8B-XH-A_1x08_P2.50mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "0e8bbf9b-766d-4f54-8f62-0ee7283a3666")
-		(at 69.75 63 180)
+		(at 69.75 62.285 180)
 		(descr "JST XH series connector, S8B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH horizontal")
 		(property "Reference" "J_T1"
-			(at 8.75 3.55 0)
+			(at 8.75 -12 0)
 			(layer "B.SilkS")
 			(uuid "2d7083a8-597e-4bd9-8e74-3d8cfdb2fe4c")
 			(effects
@@ -1268,15 +1268,15 @@
 		(uuid "20b5120b-c0af-4c10-914f-8453a4bad836")
 	)
 	(segment
-		(start 58.46 60.5)
-		(end 69.75 60.5)
+		(start 58.46 55.5)
+		(end 69.75 55.5)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "/+5V_SYS")
 		(uuid "6d8a8feb-3a4d-496c-9b53-169c1c6c78e5")
 	)
 	(via
-		(at 69.75 60.5)
+		(at 69.75 55.5)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -1285,7 +1285,7 @@
 		(uuid "13437e67-a2a2-4bd4-9eae-d70e6412d9ad")
 	)
 	(via
-		(at 58.46 60.5)
+		(at 58.46 55.5)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -1294,8 +1294,8 @@
 		(uuid "d83d495d-d02f-490e-b3c7-57fb57f55a8a")
 	)
 	(segment
-		(start 69.75 60.5)
-		(end 69.75 63)
+		(start 69.75 55.5)
+		(end 69.75 62.285)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "/+5V_SYS")
@@ -1303,22 +1303,22 @@
 	)
 	(segment
 		(start 58.46 59)
-		(end 58.46 60.5)
+		(end 58.46 55.5)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "/+5V_SYS")
 		(uuid "57fb561e-27e9-417c-b876-0a005ba398d9")
 	)
 	(segment
-		(start 61 61.4)
-		(end 67.25 61.4)
+		(start 61 60.7)
+		(end 67.25 60.7)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "/RGB_DIN")
 		(uuid "94ba8a61-0af9-4a75-8234-7a7291d5686c")
 	)
 	(via
-		(at 61 61.4)
+		(at 61 60.7)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -1327,7 +1327,7 @@
 		(uuid "1e964d51-962f-4f07-924e-c56cc95ca742")
 	)
 	(via
-		(at 67.25 61.4)
+		(at 67.25 60.7)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -1337,15 +1337,15 @@
 	)
 	(segment
 		(start 61 59)
-		(end 61 61.4)
+		(end 61 60.7)
 		(width 0.3)
 		(layer "B.Cu")
 		(net "/RGB_DIN")
 		(uuid "574a3bed-4358-4410-90e1-1edafa2243b9")
 	)
 	(segment
-		(start 67.25 61.4)
-		(end 67.25 63)
+		(start 67.25 60.7)
+		(end 67.25 62.285)
 		(width 0.3)
 		(layer "B.Cu")
 		(net "/RGB_DIN")
@@ -1462,7 +1462,7 @@
 		(uuid "e0df8cfc-5934-4eba-8677-b957df343079")
 	)
 	(segment
-		(start 62.25 63)
+		(start 62.25 62.285)
 		(end 62.25 77.54)
 		(width 0.5)
 		(layer "B.Cu")
@@ -1496,7 +1496,7 @@
 		(uuid "9be6b7b4-466b-4de7-88c7-ed62a92def0f")
 	)
 	(segment
-		(start 57.25 63)
+		(start 57.25 62.285)
 		(end 57.25 68)
 		(width 0.25)
 		(layer "B.Cu")
@@ -1563,7 +1563,7 @@
 		(uuid "190632a5-3909-42c8-8a61-7adc2fbb781a")
 	)
 	(segment
-		(start 54.75 63)
+		(start 54.75 62.285)
 		(end 54.75 69)
 		(width 0.25)
 		(layer "B.Cu")
@@ -1614,7 +1614,7 @@
 		(uuid "e6071cf1-d9ae-446c-ab3d-e51676fed5b4")
 	)
 	(segment
-		(start 59.75 63)
+		(start 59.75 62.285)
 		(end 59.75 70)
 		(width 0.5)
 		(layer "B.Cu")
@@ -1656,7 +1656,7 @@
 		(uuid "3eebabac-4449-4104-b6e3-1f0826b07ba5")
 	)
 	(segment
-		(start 52.25 63)
+		(start 52.25 62.285)
 		(end 52.25 67.2)
 		(width 0.25)
 		(layer "B.Cu")
@@ -1731,7 +1731,7 @@
 		(uuid "1f6d16bd-a685-43b1-b416-8314736a64b8")
 	)
 	(segment
-		(start 64.75 63)
+		(start 64.75 62.285)
 		(end 64.75 65.4)
 		(width 0.3)
 		(layer "B.Cu")

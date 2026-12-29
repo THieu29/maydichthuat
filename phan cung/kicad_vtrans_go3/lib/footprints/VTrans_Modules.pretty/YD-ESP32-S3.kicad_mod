@@ -102,7 +102,7 @@
 			(type default)
 		)
 		(fill no)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "c6732e92-b541-4a29-b741-1ac47404669f")
 	)
 	(fp_text user "3V3"
@@ -1100,6 +1100,6 @@
 		)
 	)
 	(embedded_fonts no)
-	(model "D:/hieu/phan cung/kicad_vtrans_go3/lib/3dmodels/YD-ESP32-S3.step" (offset (xyz 14 -28.6 5.0)) (scale (xyz 1 1 1)) (rotate (xyz -90 0 90)))
+	(model "${KIPRJMOD}/../lib/3dmodels/YD-ESP32-S3.step" (offset (xyz 14 -28.6 5.0)) (scale (xyz 1 1 1)) (rotate (xyz -90 0 90)))
 )
 

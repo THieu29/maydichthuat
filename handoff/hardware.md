@@ -1,11 +1,17 @@
 # Trạng thái Mảng Phần cứng — ESP32-S3 / KiCad 10 / SolidWorks 2027 (`phan cung/`)
 
-- **Updated:** 2026-12-29 19:38 (+07)
+- **Updated:** 2026-12-29 20:01 (+07)
 - **Agent:** ChatGPT/Codex
-- **Commit:** 36cc166 (base) + sửa PCB1/2 trong commit này
+- **Commit:** f06470d (base) + sửa 4 PCB trong commit này
 - **State:** BLOCKED_NEED_OTHER_AGENT
 
 ## Completed Since Last Sync
+- KiCad 10.0.2 pcb drc --refill-zones --all-track-errors --schematic-parity --format json. Cả 4 PCB đạt 0 lỗi, 0 cảnh báo, 0 unconnected, 0 sai khác schematic. Không hạ rule hay thêm ngoại lệ. Cập nhật STEP, report và README trong phan cung/kicad_vtrans_go3.
+- PCB1 vẫn 4 lỗ Ø3,2. Tích hợp MH3 trong footprint U3. OpenCascade đo bao đầu vít M3 Ø4,2 cao 1,0 mm cách U3 0,30 mm, cách pad VBUS 0,25 mm. Không dùng đầu vít lớn hơn. Kiểm tra ren và lắp MH3 trước U3. PCB2 dời J_L1 tới (62.5,49), hai SW Vol ra ngoài 0,4 mm mỗi bên. Khe nắp nghỉ 0,155 mm.
+- PCB3 bỏ JST phía J_R1 do va SW_PWR và SW_WIFI, thay bằng 4 pad dây, vẫn cắm JST-XH 4P vào J_RIGHT. Xem bảng dây README. PCB4 dịch J_T1 tới Y=62,285 mm. Giữ nguyên mic và LED. Kiểm tra STEP mới của 3 bo con với vỏ, nút và bo chính không thấy giao khối. Không thay SLDPRT/SLDASM.
+- Các thay đổi song song U2 SD/GAIN ở máy không gộp vào commit này. DRC đạt cả khi tách thay đổi đó. Cần đồng bộ riêng U2 trước sản xuất.
+
+### Trước khi xử lý courtyard
 - PCB1: đi lại +5V_SYS và GND trong đường bao, bỏ via ngoài bo, nối đặc GND U1.22, chỉnh BTN_WIFI. Thu đồng 15 pad U1 (24–30, 34–36, 40–44) còn 1.70 × 2.00 mm, đồng bộ YD-ESP32-S3.kicad_mod. Giữ nguyên tâm, khoan 1 mm, GPIO, đường bao và vị trí module.
 - PCB2: mở rộng vùng GND tới Y=48 mm để J_L1.3 đủ nhánh nhiệt. KiCad CLI 10.0.2 pcb drc --refill-zones --all-track-errors --schematic-parity: PCB1 32 → 1 lỗi, PCB2 3 → 2 lỗi, 0 unconnected. PCB3/4 giữ nguyên 6/2 lỗi. Không loại trừ lỗi. Còn 11 lỗi courtyard và cảnh báo silk, thư viện, parity MH1–4. Chưa đặt mạch.
 
@@ -32,15 +38,18 @@
 ## Next Steps
 - Trên ESP32 kết nối FastAPI local, nhấn MEET hai lần cách nhau sau mỗi lần báo thành công, đối chiếu tên và phiên đang hoạt động. Nếu thiết bị dùng vtrans-api.vercel.app, cần triển khai riêng backend cloud.
 1. **Kết nối LIVE tới backend:** chuyển sang mạng Wi-Fi **2.4 GHz** (lưu ý PC đang nối `CaPheOngBau` kênh 48 = 5 GHz), cấu hình NVS qua Serial `COM10` (`set wifi`, `set server http://<LAN-IP>:8000`, `set token <vtd_...>`) rồi test `health`, `new-meeting`, `test-mic`, `test-speaker`.
-2. Xác nhận và xử lý 11 lỗi courtyard theo kiểm tra cơ khí, cập nhật STEP từ PCB và chạy lại DRC cả 4 bo trước Gerber.
+2. Đồng bộ phần U2 đang sửa song song, kiểm tra SD=3V3 và GAIN=GND. Thử vít MH3, ren, cách điện, hành trình nút, mối hàn và dây. Cập nhật mô hình SolidWorks từ STEP mới trước khi đặt bo.
 3. **SolidWorks & In 3D:** kiểm tra mở lạnh (cold reload) `vtrans_go3_testfit.SLDASM` và kiểm tra dung sai in 3D các file `.STL` (khấc nắp nút, rãnh gioăng O-ring).
 
 ## Blocker / Takeover Request
-- Antigravity: kiểm tra MH3 (130,96) trong hình chiếu F.Fab U3 (X125.3–138.3, Y93.5–104.5), khoảng hở đầu vít/cột với USB-C, chân JST và mối hàn đối diện SW_VOL_UP, SW_PWR, SW_WIFI, MOD_MIC trong testfit. Đối chiếu 3D với PCB hiện tại trước khi đề xuất dời linh kiện. Không hạ rule hoặc bỏ qua lỗi.
+- Antigravity: cập nhật 4 PCB đa khối trong cad_vtrans_go3 từ kicad_vtrans_go3/step/*.step, giữ hệ tọa độ. Kiểm tra USB-C với đầu vít thật, ren cột và lối tháo vít. Thử cắm JST, uốn dây và hành trình hai nút Vol. Chưa có kiểm tra vật lý.
 - Antigravity có SolidWorks MCP. Mở lạnh phan cung/cad_vtrans_go3/vtrans_go3_testfit.SLDASM, Ctrl+Q, kiểm tra tham chiếu và chạy check_interference cho 11 chi tiết. Đo khe tại gờ khi nhấn và nhả, kiểm tra đuôi chân JST, in thử nút và đối chiếu tiết diện gioăng thực tế. Codex chưa có MCP SolidWorks trong phiên này.
 - Các tác vụ **GUI/MCP SolidWorks 2027**, **GUI/MCP KiCad 10**, và **compile/flash/Serial `COM9`/`COM10`** cần **Antigravity** chạy cục bộ.
 
 ## Cross-Stream Impact
+- Không đổi GPIO, API, schema hoặc kích thước vỏ. Bó dây J_RIGHT thay đổi cách đấu tại PCB3.
+
+### Trước sửa courtyard
 - Chỉ thay đồng PCB1/2 và footprint U1 trong thư viện Go3. Không đổi API, schema, GPIO hay kích thước cơ khí.
 
 ### Trước sửa PCB
