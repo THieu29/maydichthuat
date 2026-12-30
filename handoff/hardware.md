@@ -1,5 +1,28 @@
 # Trạng thái Mảng Phần cứng — ESP32-S3 / KiCad 10 / SolidWorks 2027 (`phan cung/`)
 
+- **Updated:** 2026-12-30 20:20 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** 04caa01 (base) + VTrans One R1 trong commit này
+- **State:** BLOCKED_NEED_OTHER_AGENT
+
+## Completed Since Last Sync
+- Thêm `phan cung/kicad_vtrans_one_smd/VTrans_One.kicad_pro`, schematic, PCB bốn lớp, BOM, thư viện, ảnh và reports. WROOM-1-N16R8 dán, USB4105 cái cấp nguồn và USB gốc, INMP441 tròn cắm hai rào cái, MAX98357A. KiCad 10.0.2 `sch erc` và `pcb drc --refill-zones --all-track-errors --schematic-parity` đều sạch, không hở mạch, đã mở PCB Editor.
+- Thêm `phan cung/cad_vtrans_one_smd/` gồm STEP lắp, STEP bo và 9 STL. Bản dùng nắp hông mới, trục MEET, ống sáng và ống mic. Giữ thân 90 × 70 × 53,5, bốn vít, mic (45,35). Không phát hiện giao thể tích tĩnh trong Open Cascade kể cả dưỡng đầu vít Ø6 × 3 và đầu cáp 13,6 × 7,6. Đã đọc lại STEP, kiểm lưới kín 9/9. Không sửa mẫu YD cũ.
+
+## Next Steps
+1. Đo INMP441 thật (thứ tự chân, khoảng cách hàng tạm 7,62 mm, chiều cao cắm, lỗ âm), đầu ra ampli, đầu cáp và nút. Kiểm stackup, D±, nguồn, nhiệt và dòng khởi động trước khi duyệt PCB.
+2. Nhập STEP trong SolidWorks, thử hành trình nút, in nháp cụm tiếp giáp, kiểm cấp nguồn và nạp USB hai chiều, thu phát và thử tám góc quanh bàn trên mẫu.
+
+## Blocker / Takeover Request
+- Antigravity mở `phan cung/cad_vtrans_one_smd/VTrans-One-fit.STEP` trong SolidWorks 2027, lưu thành bộ SLDASM/SLDPRT riêng, mở lạnh và chạy Evaluate → Interference Detection. Đối chiếu mẫu thật và ghi kết quả trước khi đặt bo. Chưa có xác nhận phần cứng hay kiểm thử âm học.
+
+## Cross-Stream Impact
+- Giữ nguyên GPIO, API, schema và firmware. SW1 nhấn nhả qua MAX16054 + AO3401A, VBUS vẫn nuôi mạch chốt. Xác minh lại COM khi nạp.
+
+---
+
+## Nhật ký bàn giao trước VTrans One R1
+
 - **Updated:** 2026-12-29 20:01 (+07)
 - **Agent:** ChatGPT/Codex
 - **Commit:** f06470d (base) + sửa 4 PCB trong commit này

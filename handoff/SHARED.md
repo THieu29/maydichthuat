@@ -1,6 +1,6 @@
 # Ngữ cảnh Dùng Chung 3 Mảng — VTrans (Vi - En Translate)
 
-- **Updated:** 2026-12-28 00:42 (+07)
+- **Updated:** 2026-12-30 20:20 (+07)
 - **GitHub repo:** `https://github.com/THieu29/maydichthuat` (nhánh `main`, đã đồng bộ cả 3 mảng `app/`, `python/`, `phan cung/`)
 - **Cấu trúc monorepo:**
   - `python/` → Backend FastAPI & Supabase (`handoff/server.md`)
@@ -26,6 +26,10 @@
 | Snapshot tên người nói khi xóa speaker | Bảng `turns` (`speaker_name`, `speaker_role` + 2 trigger PostgreSQL) | Flutter App (Live mode) | Supabase Postgres + FastAPI + Flutter | **Khớp** (migration `add_turn_speaker_snapshot` đã apply trên remote; local `python/` & `app/` đã đồng bộ) |
 | Chrome Private Network Access (Vercel → Local) | `Access-Control-Allow-Private-Network: true` (`allow_private_network=True` + strip khi origin bị chặn) | `https://vetrans.vercel.app` | FastAPI (`0.0.0.0:8000`) | **Khớp** (LIVE verified: `vetrans.vercel.app` → `200`/`PNA=true`, `evil.example` → `400`/rỗng) |
 | Cấu hình Wi-Fi thiết bị (2-trong-1) | SoftAP `VTrans-Go3-Setup` (`192.168.4.1`), Captive Portal HTML + `GET /api/info`, `GET /api/scan`, `POST /api/connect` | Flutter App (`DeviceWifiSetupDialog`), Trình duyệt | ESP32-S3 (`wifi_portal.h`) | **Khớp** (`COM9` phát AP OK, `flutter analyze` sạch) |
+
+### Biến thể một bo SMD VTrans One R1 (2026-12-30 20:20 +07)
+
+`phan cung/kicad_vtrans_one_smd/` dùng ESP32-S3-WROOM-1-N16R8 hàn dán thay YD, giữ bảng GPIO bên dưới. USB4105 cái có CC1/CC2 riêng, D−/D+ tới GPIO19/20. SW1 nhấn nhả qua MAX16054 và AO3401A ngắt 5V_SYS, VBUS vẫn nuôi mạch chốt. INMP441 tròn cắm hai hàng rào cái ở tâm nắp. Cặp vỏ tương ứng nằm trong `phan cung/cad_vtrans_one_smd/`. Đây là bản thử lắp chờ đo mẫu, không dùng lẫn vỏ hay PCB cũ.
 
 ## Sơ đồ chân chốt cuối (YD-ESP32-S3 N16R8)
 - **Tránh:** `GPIO 35/36/37` (OPI PSRAM 8 MB); không giữ `GPIO 0` lúc boot.

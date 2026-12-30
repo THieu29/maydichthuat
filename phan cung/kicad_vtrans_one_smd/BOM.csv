@@ -1,0 +1,45 @@
+﻿Ref,Value,Footprint,Qty,Case X mm,Case Y mm,KiCad deg,Note
+U1,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,1,59.6,19.5,180,
+U2,MAX98357A,VTrans:adafruit-MAX98357,1,27,49,180,Verify output pins against module
+C1,100n,Capacitor_SMD:C_0603_1608Metric,1,73.1,21.2,0,
+C2,10u,Capacitor_SMD:C_0805_2012Metric,1,73.1,23.1,0,
+R1,10k,Resistor_SMD:R_0603_1608Metric,1,71.4,19,0,
+C3,1u,Capacitor_SMD:C_0603_1608Metric,1,71.4,25.1,0,
+R2,10k,Resistor_SMD:R_0603_1608Metric,1,44.7,25.8,0,
+C4,10u,Capacitor_SMD:C_0805_2012Metric,1,18.6,60,0,
+C5,100n,Capacitor_SMD:C_0603_1608Metric,1,23,60,0,
+J2,INMP441 TOP,Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical_SMD_Pin1Left,1,45,38.81,90,Female SMD
+J3,INMP441 LOWER,Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical_SMD_Pin1Left,1,45,31.19,90,Female SMD
+R3,100k,Resistor_SMD:R_0603_1608Metric,1,51.5,39,90,
+C6,100n,Capacitor_SMD:C_0603_1608Metric,1,38.6,38.7,90,
+D1,WS2812B,LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm,1,45,54.5,0,
+C7,100n,Capacitor_SMD:C_0603_1608Metric,1,40,54.5,90,
+U3,74AHCT1G125,Package_TO_SOT_SMD:SOT-23-5,1,54,54.5,180,
+R4,330R,Resistor_SMD:R_0603_1608Metric,1,50.6,56,90,
+C8,100n,Capacitor_SMD:C_0603_1608Metric,1,54,57.4,0,
+U4,TLV75733PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,64,47,0,
+C9,10u,Capacitor_SMD:C_0805_2012Metric,1,60.6,47,90,
+C10,10u,Capacitor_SMD:C_0805_2012Metric,1,67.5,47,90,
+SW1,SKRTLAE010,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,1,83.45,52.1,90,
+SW2,SKRTLAE010,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,1,83.45,17.9,90,
+SW3,SKRTLAE010,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,1,8.05,39.3,-90,
+SW4,SKRTLAE010,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,1,8.05,30.7,-90,
+SW5,MEET,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,1,45,15.5,0,KMR2
+SW6,BOOT,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,1,38,22.2,0,KMR2
+SW7,EN,Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2,1,38,15.5,0,KMR2
+U5,MAX16054AZT+,Package_TO_SOT_SMD:SOT-23-6,1,67.5,53,0,
+Q1,AO3401A,Package_TO_SOT_SMD:SOT-23,1,62.5,53,0,
+C11,100n,Capacitor_SMD:C_0603_1608Metric,1,67.5,56.5,0,
+R5,100k,Resistor_SMD:R_0603_1608Metric,1,62.5,56.5,0,
+R6,22R,Resistor_SMD:R_0603_1608Metric,1,71.2,29.4,0,
+R7,22R,Resistor_SMD:R_0603_1608Metric,1,71.2,31,0,
+J4,SPK 4R,VTrans:SPK_2x2x3_SMD,1,24.9,35,0,Pads only
+J1,USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,1,81.825,35,90,
+U6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,1,74.6,35,0,
+R8,5k1,Resistor_SMD:R_0603_1608Metric,1,75.1,31.35,0,1%
+R9,5k1,Resistor_SMD:R_0603_1608Metric,1,75.1,38.65,0,1%
+C12,1u,Capacitor_SMD:C_0603_1608Metric,1,73,42,0,
+C13,10u,Capacitor_SMD:C_0805_2012Metric,1,59,53,90,
+MIC,INMP441 round,Socketed,1,45,35,,Verify pitch
+HDR,Male 1x03,2.54 mm,2,,,,Solder to MIC
+SPK,4 ohm 3–5 W,Wired,1,,,,J4
