@@ -1,5 +1,28 @@
 # Trạng thái Mảng Phần cứng — ESP32-S3 / KiCad 10 / SolidWorks 2027 (`phan cung/`)
 
+- **Updated:** 2026-12-31 04:41 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** `755618e` (base) + bản lắp SolidWorks R4 trong commit này
+- **State:** READY
+
+## Completed Since Last Sync
+- Trong `phan cung/cad_vtrans_one_smd_r4/`, đã xử lý điểm kẹt khi hạ nắp qua USB-C bằng rãnh thông xuống dưới và thành bù liền đáy. Khe mép bo 0,55 mm, phía dưới 0,45 mm và trên USB 0,4888 mm. Khe vai và gờ MEET 0,20 mm. Thay STEP và STL Base, Lid, Meet.
+- `SolidWorks/VTrans_R4_Fit.SLDASM` với 10 SLDPRT và hai display state PCB - Open / Case - Closed. Đóng hết tài liệu và mở lại trong SolidWorks 2027, đủ 272 khối bo, Interference Detection giữa chi tiết = 0. OpenDoc6 cảnh báo 32 NeedsRegen, sau rebuild NeedsRebuild2 = 0 và Save3 err/warn = 0. Riêng tấm nền ampli trong SLDPRT dùng mặt đáy đùn 1,55 mm, lược lớp nổi tối đa 0,03 mm. STEP giữ nguyên hình học bo.
+- Open Cascade kiểm 16 vị trí nâng nắp, 4 dưỡng vít, cáp và 5 nút, không thấy giao khối. 9 STL kín cạnh. Xem README.md và Fit-check.txt cùng thư mục.
+
+## Next Steps
+1. Thử lắp thật với mic tròn, hàng rào 7,62 mm, loa và dây, đo chân cọc loa, hành trình nút và cáp trước khi duyệt in/gia công.
+
+## Blocker / Takeover Request
+- Không còn chặn kiểm tra SolidWorks. Mẫu vật lý và độ kín chưa được xác nhận.
+
+## Cross-Stream Impact
+- Giữ nguyên PCB, Gerber, firmware, GPIO, API và schema. Giữ thân 90 × 70 × 53,5 mm, bốn tâm vít, tâm mic và USB-C nhô 0,50 mm. Dùng đồng bộ đáy, nắp và MEET mới.
+
+---
+
+## Lịch sử kiểm tra PCB R4
+
 - **Updated:** 2026-12-31 04:26 (+07)
 - **Agent:** ChatGPT/Codex
 - **Commit:** `1c4ca21` (base) + R4 trong commit này

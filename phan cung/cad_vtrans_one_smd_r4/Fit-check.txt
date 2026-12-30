@@ -1,0 +1,67 @@
+SW 35.0.0, docs 11
+closed docs 0
+open err 0 warn 32
+VolMinus solids=1 fixed=True transformDelta=0 suppressed=False
+Base solids=1 fixed=True transformDelta=0 suppressed=False
+Missing board solids: 0
+Board solids=272 fixed=True transformDelta=0 suppressed=False
+Lid solids=1 fixed=True transformDelta=0 suppressed=False
+VolPlus solids=1 fixed=True transformDelta=0 suppressed=False
+WiFi solids=1 fixed=True transformDelta=0 suppressed=False
+Meet solids=1 fixed=True transformDelta=0 suppressed=False
+Light solids=1 fixed=True transformDelta=0 suppressed=False
+Mic solids=1 fixed=True transformDelta=0 suppressed=False
+Power solids=1 fixed=True transformDelta=0 suppressed=False
+valid 10
+interferences=0 count=0
+Save3 True err=0 warn=0 dirty=False
+states Case - Closed, PCB - Open
+display PCB - Open hidden VT4_Lid-1,VT4_Meet-1,VT4_Light-1,VT4_Mic-1
+display Case - Closed hidden 
+NeedsRebuild 0
+save True err 0 warn 0
+SW 35.0.0, docs 11
+PCB - Open, hidden 4 NeedsRebuild 0
+save True err 0 warn 0 dirty False
+
+board to lid (0.55, (89.5, 29.25, 29.0), (89.5, 28.7, 29.0))
+USB to lid (0.4888, (87.5, 35.0, 33.9112), (87.5, 35.0, 34.4))
+tongue to lid (0.35, (87.5, 29.05, 3.5), (87.5, 28.7, 3.5))
+tongue to PCB (0.45, (87.5, 30.38, 28.55), (87.5, 30.38, 29.0))
+MEET to lid (0.2, (58.5, 17.5, 50.95), (58.5, 17.5, 51.15))
+MEET to switch (0.1938, (44.07, 15.3122, 32.695), (44.07, 15.3122, 32.5012))
+solids 281
+M3 10 24 shaft clearance 0.1
+landing annulus area 21.206
+M3 10 46 shaft clearance 0.1
+landing annulus area 21.206
+M3 80 24 shaft clearance 0.1
+landing annulus area 21.206
+M3 80 46 shaft clearance 0.1
+landing annulus area 21.206
+Screw check done
+USB check done
+actuator VolPlus (0.2, (5.81, 40.3, 31.0012), (6.01, 40.3, 31.0012)) lid (0.21, (2.71, 41.95, 28.695), (2.5, 41.95, 28.695))
+actuator VolMinus (0.2, (5.81, 31.7, 31.0012), (6.01, 31.7, 31.0012)) lid (0.21, (2.71, 33.35, 28.695), (2.5, 33.35, 28.695))
+actuator Power (0.2, (85.69, 51.1, 31.0012), (85.49, 51.1, 31.0012)) lid (0.21, (87.29, 54.75, 28.695), (87.5, 54.75, 28.695))
+actuator WiFi (0.2, (85.69, 16.9, 31.0012), (85.49, 16.9, 31.0012)) lid (0.21, (87.29, 20.55, 28.695), (87.5, 20.55, 28.695))
+actuator Meet (0.1938, (44.07, 15.3122, 32.695), (44.07, 15.3122, 32.5012)) lid (0.2, (37.2, 22.8, 50.95), (37.2, 22.8, 51.15))
+Button check done
+Static assembly check done
+Z 36 done
+Z 30 done
+Z 26 done
+Z 22 done
+Z 19 done
+Z 16 done
+Z 12 done
+Z 9 done
+Z 7 done
+Z 5 done
+Z 3 done
+Z 2 done
+Z 1 done
+Z 0.5 done
+Z 0.2 done
+Z 0.05 done
+common operations 4359 hits 0
