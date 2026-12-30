@@ -1,0 +1,18 @@
+SW 35.0.0, docs 11
+closed docs 0
+open err 0 warn 0
+Power solids=1 fixed=True transformDelta=0 suppressed=False
+Mic solids=1 fixed=True transformDelta=0 suppressed=False
+WiFi solids=1 fixed=True transformDelta=0 suppressed=False
+Board solids=271 fixed=True transformDelta=0 suppressed=False
+Lid solids=1 fixed=True transformDelta=0 suppressed=False
+VolPlus solids=1 fixed=True transformDelta=0 suppressed=False
+Base solids=1 fixed=True transformDelta=0 suppressed=False
+VolMinus solids=1 fixed=True transformDelta=0 suppressed=False
+Meet solids=1 fixed=True transformDelta=0 suppressed=False
+Light solids=1 fixed=True transformDelta=0 suppressed=False
+valid 10
+interferences=0 count=0
+Save3 True err=0 warn=0 dirty=False
+assembly NeedsRebuild2 0
+final save True err=0 warn=0

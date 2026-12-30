@@ -1,5 +1,29 @@
 # Trạng thái Mảng Phần cứng — ESP32-S3 / KiCad 10 / SolidWorks 2027 (`phan cung/`)
 
+- **Updated:** 2026-12-30 21:12 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** ff73c43 (base) + bộ lắp SolidWorks R2 trong commit này
+- **State:** READY
+
+## Completed Since Last Sync
+- Đã ướm bo R2 và chỉnh vỏ riêng trong `phan cung/cad_vtrans_r2_box/`. PCB tựa bốn trụ Z 29. Mở khoảng tránh hai trụ góc phải, tăng khe mép bo và nắp từ 0,20 lên 0,6012 mm. Căn USB-C, ty nút và vòng định tâm mic/LED. Giữ tâm vít, mic và kích thước ngoài.
+- SolidWorks 2027 `SolidWorks/VTrans_R2_Box.SLDASM` mở lạnh 10/10 chi tiết đúng tệp, 0 va chạm giữa các chi tiết, mở và Save3 đều err=0 warn=0. Đã gộp bo 271 khối, đơn giản hóa bề mặt nền module ampli trên Part như README. STEP giữ hình học gốc của bo.
+- Open Cascade kiểm 14 vị trí hạ nắp, 5 mức nhấn mỗi nút, dưỡng M3 và thân cáp. STEP đọc lại 280 khối. 9 STL kín cạnh. Mốc kiểm mô hình đã xong, chưa duyệt sản xuất.
+
+## Next Steps
+1. Đo mic thật, hai hàng rào, hành trình các nút và thân cáp. In thử nhóm nắp, nút và ống cùng phiên bản. Kiểm dây loa, độ nén ống và dung sai lắp.
+2. Xác nhận điện, nhiệt và âm học trên mẫu trước khi sản xuất.
+
+## Blocker / Takeover Request
+- Không còn chặn ở bước SolidWorks. Chưa có phép đo mẫu vật lý.
+
+## Cross-Stream Impact
+- Không đổi GPIO, PCB, firmware, API hoặc schema. Dùng bộ vỏ này với `kicad_vtrans_one_smd_r2`.
+
+---
+
+## Nhật ký trước khi thử lắp R2
+
 - **Updated:** 2026-12-30 20:37 (+07)
 - **Agent:** ChatGPT/Codex
 - **Commit:** 8a968f0 (base) + VTrans One R2 trong commit này
