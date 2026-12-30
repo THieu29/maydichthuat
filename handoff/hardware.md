@@ -1,5 +1,27 @@
 # Trạng thái Mảng Phần cứng — ESP32-S3 / KiCad 10 / SolidWorks 2027 (`phan cung/`)
 
+- **Updated:** 2026-12-31 04:51 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** `3e87a3d` (base) + vỏ R4-USB trong commit này
+- **State:** READY
+
+## Completed Since Last Sync
+- `phan cung/cad_vtrans_one_smd_r4_usb/SolidWorks/VTrans_R4_USB.SLDASM` dùng bo R4. Đo USB4105 8,94 × 3,16 mm R1,28 trên STEP. Tạo viền rời lắp phẳng có lỗ 9,54 × 3,76 mm R1,58, hở 0,30 mm. Giữ USB nhô 0,50 mm. Cập nhật đáy, nắp, xuất STEP, STL, DXF và ảnh cận cảnh trong thư mục mới.
+- SolidWorks mở lại đủ 11 chi tiết, 272 khối bo. Interference Detection = 0. Cảnh báo 32 NeedsRegen khi mở, sau rebuild NeedsRebuild2 = 0 và Save3 thành công. Open Cascade kiểm tra 16 vị trí nắp và 14 vị trí đưa viền từ ngoài. Hai va chạm trong phép thử lắp sai thứ tự xác nhận phải tháo viền trước khi nhấc nắp.
+
+## Next Steps
+1. In thử USB-face-down.stl, đo lỗ và thử đầu cáp hai chiều trên bo thật. Kiểm tra phần mỏng 0,30 mm và lớp dán 0,10 mm. Dùng cùng bộ Base, Lid, USB mới. Đóng nắp trước, gắn viền sau.
+
+## Blocker / Takeover Request
+- Không cần tiếp quản CAD. Chưa thử mẫu thật hoặc kiểm tra độ kín.
+
+## Cross-Stream Impact
+- Giữ nguyên PCB, vỏ ngoài 90 × 70 × 53,5 mm, vít, tâm mic, GPIO, API và schema. Giữ bộ R4 trước đây riêng.
+
+---
+
+## Lịch sử kiểm tra PCB R4
+
 - **Updated:** 2026-12-31 04:41 (+07)
 - **Agent:** ChatGPT/Codex
 - **Commit:** `755618e` (base) + bản lắp SolidWorks R4 trong commit này
