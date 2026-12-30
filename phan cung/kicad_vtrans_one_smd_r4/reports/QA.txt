@@ -1,0 +1,36 @@
+KiCad 10.0.2  /  R4    ERC 0   DRC 0   unconnected 0   parity 0
+Schematic and pads vs local R2: only U2.8 and U2.9 removed. No GPIO changes.
+Zone refill / max Y (mm)
+F.Cu /GND 106.8995
+B.Cu /GND 106.8995
+In1.Cu /GND 106.8995
+In2.Cu /3V3 106.8995
+SPK_LRC 66.754 mm (all segments incl. branches), 1 vias
+SPK_BCLK 63.772 mm (all segments incl. branches), 1 vias
+SPK_DIN 64.601 mm (all segments incl. branches), 1 vias
+MIC_WS 26.846 mm (all segments incl. branches), 2 vias
+MIC_SCK 25.17 mm (all segments incl. branches), 2 vias
+MIC_SD 26.41 mm (all segments incl. branches), 2 vias
+5V_SYS 83.823 mm (all segments incl. branches), 0 vias
+D+ 15.905 mm (all segments incl. branches), 0 vias
+D- 15.745 mm (all segments incl. branches), 0 vias
+USB_DM 2.058 mm (all segments incl. branches), 0 vias
+USB_DP 2.129 mm (all segments incl. branches), 0 vias
+All routing segments horizontal, vertical or 45 degrees.
+Vias 134 GND vias 95
+Former U2 speaker hole 125.38 65.353 nearest drilled edge 6.428 mm
+Former U2 speaker hole 128.88 65.353 nearest drilled edge 4.655 mm
+Excellon: U2 exactly 7 x 1.00 mm, 4 x 3.2 mm mounting holes. F/B gerber U2 pads 1..7 only.
+CPL and SMT BOM match all 40 SMD parts. Full manual BOM in BOM.csv.
+J1 [86.825, 35.0] 90.0
+R8 [79.5, 38.65] 0.0
+R9 [79.5, 31.35] 0.0
+U6 [78.8, 35.0] 0.0
+U2 [27.3, 21.4] 0.0
+
+Open Cascade: R4 assembly reimported with 281 solids.
+PCB assembly vs 9 case parts: 0 static volume intersections above 0.00001 mm3.
+U2 vs PCB substrate: 0 intersections, modelled terminal clearance approx. 0.48 mm above board top.
+USB model Xmax 90.50 mm, enclosure side X 90.00 mm. Four mounting holes unchanged.
+9 STL meshes: each undirected edge is shared by two triangles.
+Physical clearances and microphone dimensions still require hardware checks.

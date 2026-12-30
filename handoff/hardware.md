@@ -1,5 +1,28 @@
 # Trạng thái Mảng Phần cứng — ESP32-S3 / KiCad 10 / SolidWorks 2027 (`phan cung/`)
 
+- **Updated:** 2026-12-31 04:26 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** `1c4ca21` (base) + R4 trong commit này
+- **State:** BLOCKED_NEED_OTHER_AGENT
+
+## Completed Since Last Sync
+- `phan cung/kicad_vtrans_one_smd_r4/VTrans_One_R4.kicad_pro` kế thừa R2 local của Antigravity và phần USB nhô 0,5 mm của R3. Bỏ U2.8/U2.9 khỏi sơ đồ, thư viện và bo. Đấu loa vào cọc OUT± của MAX98357A. Hàng U2 giữ 7 lỗ Ø1 mm. Đi lại nguồn, I²S, USB và phím. 5V_SYS và USB D± không đổi lớp. Đã đổ lại đồng 4 lớp.
+- KiCad 10.0.2 ERC, DRC, unconnected và schematic parity đều 0. Kiểm tra Gerber và Drill xác nhận U2 chỉ còn 7 chân. Xuất lại BOM, CPL 40 linh kiện SMT, STEP và ảnh. Xem `reports/QA.txt`.
+- `phan cung/cad_vtrans_one_smd_r4/VTrans-R4-fit.STEP` mở lại 281 khối, 0 giao khối tĩnh giữa cụm PCB và vỏ theo Open Cascade. Căn lại mô hình U2, sửa đáy ống âm 0,0062 mm theo stackup. 9 STL kín cạnh.
+
+## Next Steps
+1. Đo khoảng hở chân cọc loa thực (STEP khoảng 0,48 mm), rào mic 7,62 mm và hành trình nút. Xác nhận trở kháng USB, thử nạp hai chiều và tải loa + Wi-Fi trước khi duyệt sản xuất.
+
+## Blocker / Takeover Request
+- Antigravity mở `phan cung/cad_vtrans_one_smd_r4/VTrans-R4-fit.STEP` bằng SolidWorks 2027, lưu riêng bộ R4, mở lạnh và chạy Evaluate → Interference Detection. Kiểm tra thêm dây loa và dung sai thực. Không dùng bộ Gerber R2 cho R4.
+
+## Cross-Stream Impact
+- Giữ GPIO, firmware, API, schema, tâm mic, bốn vị trí vít và kích thước thân. Dùng bo và vỏ R4 cùng nhau.
+
+---
+
+## Lịch sử trước R4
+
 - **Updated:** 2026-12-30 21:12 (+07)
 - **Agent:** ChatGPT/Codex
 - **Commit:** ff73c43 (base) + bộ lắp SolidWorks R2 trong commit này
