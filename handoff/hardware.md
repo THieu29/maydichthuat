@@ -1,5 +1,29 @@
 # Trạng thái Mảng Phần cứng — ESP32-S3 / KiCad 10 / SolidWorks 2027 (`phan cung/`)
 
+- **Updated:** 2026-12-30 20:37 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** 8a968f0 (base) + VTrans One R2 trong commit này
+- **State:** BLOCKED_NEED_OTHER_AGENT
+
+## Completed Since Last Sync
+- Dùng `phan cung/kicad_vtrans_one_smd_r2/VTrans_One_R2.kicad_pro`. Giữ dự án R1 riêng. Thu PCB còn 79,5 × 46,6 mm, diện tích đường bao 3.356,34 mm², giảm 17,55%. Chỉ dời C4/C5. Giữ bốn vít, USB-C, nút, tâm mic, GPIO và kích thước vỏ.
+- F.Cu / B.Cu / In1.Cu đổ GND, In2.Cu đổ 3V3, thêm 33 via nối đất. Đã lưu vùng đổ, kiểm tra vùng cấm đồng anten. KiCad 10.0.2 `sch erc` và `pcb drc --refill-zones --all-track-errors --schematic-parity` đạt 0 vi phạm, 0 hở, 0 sai khác.
+- `phan cung/cad_vtrans_one_smd_r2/VTrans-One-R2-fit.STEP` đã đọc lại. Đã vát góc cạnh ampli để loại giao khối với nắp. Open Cascade không phát hiện va chạm tĩnh. Khe tấm PCB với nắp nhỏ nhất 0,20 mm. Anten nhô khỏi mép PCB khoảng 5,85 mm.
+
+## Next Steps
+1. Xác minh dung sai thật tại góc vát, chân nút và USB-C. Đo hai hàng mic (7,62 mm tạm), chiều cao lắp và đầu ra ampli.
+2. Kiểm tra stackup, USB D±, nhiệt, dòng tải và thử nạp hai chiều trước khi duyệt sản xuất.
+
+## Blocker / Takeover Request
+- Antigravity mở `phan cung/cad_vtrans_one_smd_r2/VTrans-One-R2-fit.STEP` trong SolidWorks 2027, lưu bộ chi tiết riêng, mở lạnh và chạy Evaluate → Interference Detection. Kiểm tra hành trình, dung sai và thử phần cứng thật.
+
+## Cross-Stream Impact
+- Không đổi GPIO, firmware, API, schema hoặc vỏ ngoài. Dùng PCB R2 với STEP R2.
+
+---
+
+## Nhật ký VTrans One R1
+
 - **Updated:** 2026-12-30 20:20 (+07)
 - **Agent:** ChatGPT/Codex
 - **Commit:** 04caa01 (base) + VTrans One R1 trong commit này

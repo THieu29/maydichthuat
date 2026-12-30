@@ -1,0 +1,7 @@
+82 114 new Counter({'GND': 34}) removed {(120.4, 60.0), (123.8, 59.2)}
+33 GND stitching vias verified
+F.Cu GND polygons 5 area mm2 2595.17 max_Y 106.8995
+B.Cu GND polygons 2 area mm2 2942.03 max_Y 106.8995
+In1.Cu GND polygons 1 area mm2 3111.52 max_Y 106.8995
+In2.Cu 3V3 polygons 1 area mm2 3035.57 max_Y 106.8995
+moved ['C4', 'C5']
