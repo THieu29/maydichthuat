@@ -1,7 +1,8 @@
 # Ngữ cảnh Dùng Chung 3 Mảng — VTrans (Vi - En Translate)
 
-- **Updated:** 2027-01-02 22:46 (+07)
+- **Updated:** 2027-01-02 22:55 (+07)
 - Khi usage còn 5% hoặc ít hơn, cả hai agent tổng kết ngày theo Rule 6 của handoff/PROTOCOL.md.
+- Thông điệp commit GitHub cho mọi mảng là **change somethings**.
 - **GitHub repo:** `https://github.com/THieu29/maydichthuat` (nhánh `main`, đã đồng bộ cả 3 mảng `app/`, `python/`, `phan cung/`)
 - **Cấu trúc monorepo:**
   - `python/` → Backend FastAPI & Supabase (`handoff/server.md`)

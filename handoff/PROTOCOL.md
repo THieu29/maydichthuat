@@ -42,6 +42,8 @@ Sau khi hoàn tất một mốc có thể kiểm chứng hoặc gặp blocker, c
 | Kiến trúc code, Python/FastAPI, Flutter/Dart, SQL migration, Arduino `.ino/.h`, KiCad script, review, docs, commit/PR qua GitHub | **Cả 2 agent** (Antigravity ↔ ChatGPT/Codex) | Bên nào còn quota/môi trường thì tiếp quản thẳng từ `Next Steps` |
 
 ## Rule 4 — 2 chế độ đồng bộ
+
+Codex và Antigravity dùng đúng thông điệp commit GitHub **change somethings** cho mọi mảng. Ghi chi tiết thay đổi trong handoff.
 1. **Chế độ có Git (Antigravity / Codex):** sửa trực tiếp `handoff/<stream>.md` (và `handoff/SHARED.md` nếu cần) trong **cùng commit** với code rồi push lên `origin/main`.
 2. **Chế độ ChatGPT Web (không có Git push):** cuối mỗi mốc hoàn thành hoặc khi bị chặn, xuất khối fenced code block tiêu đề `SYNC-PATCH: handoff/<stream>.md` chứa nội dung mới để người dùng dán 1 lần sang Antigravity áp dụng, commit và push.
 
