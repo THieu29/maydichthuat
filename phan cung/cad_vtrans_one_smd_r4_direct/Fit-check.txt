@@ -1,0 +1,82 @@
+SolidWorks rebuild and closed position
+SW 35.0.0, docs 11
+closed docs 0
+open err 0 warn 32
+Base solids=1 fixed=True transformDelta=0 suppressed=False
+Mic solids=1 fixed=True transformDelta=0 suppressed=False
+Missing board solids: 0
+Board solids=272 fixed=True transformDelta=0 suppressed=False
+Lid solids=1 fixed=True transformDelta=0 suppressed=False
+VolPlus solids=1 fixed=True transformDelta=0 suppressed=False
+VolMinus solids=1 fixed=True transformDelta=0 suppressed=False
+Power solids=1 fixed=True transformDelta=0 suppressed=False
+WiFi solids=1 fixed=True transformDelta=0 suppressed=False
+Meet solids=1 fixed=True transformDelta=0 suppressed=False
+Light solids=1 fixed=True transformDelta=0 suppressed=False
+valid 10
+interferences=0 count=0
+Save3 True err=0 warn=0 dirty=False
+states Case - Closed, PCB - Open
+display PCB - Open hidden VD4_Mic-1,VD4_Lid-1,VD4_Meet-1,VD4_Light-1
+display Case - Closed hidden 
+NeedsRebuild 0
+save True err 0 warn 0
+
+Open Cascade: closed cover and lift (positive values in mm^3 mean interference)
+old base (0.0, 0.0, -7.0, 90.0, 70.0, 29.0) (44.9999999999991, 34.97870062418572, 6.438084296838704, 33451.68451000411)
+boss cylinder (7.0, 24.0, 3.5, 13.0, 27.0, 29.0) 3.0
+boss cylinder (8.5, 22.5, 21.0, 11.5, 24.0, 29.0) 1.5
+boss cylinder (8.5, 24.0, 21.0, 11.5, 25.5, 29.0) 1.5
+boss cylinder (7.0, 21.0, 3.5, 13.0, 24.0, 29.0) 3.0
+board vs cover (0.2, (89.5, 29.25, 29.0), (89.7, 29.25, 29.0))
+USB vs cover (0.3, (90.0, 38.19, 30.7512), (90.0, 38.19, 30.4512))
+base vs cover (0.0, (90.0, 58.0, 3.5), (90.0, 58.0, 3.5))
+cover lift usb 0 0
+cover lift usb 1 0.90792
+cover lift usb 5 22.96833
+cover lift board 0 0
+cover lift board 1 15.23008
+cover lift board 5 32.98835
+reopened 10 281
+
+Gauge tests and lateral offsets. HIT during offset means assembly motion is blocked.
+M2 10 24 clearance to PCB bore 0.6 under washer 0.5 mm, thread depth 3.9 mm
+annular seat area 21.206
+M2 10 46 clearance to PCB bore 0.6 under washer 0.5 mm, thread depth 3.9 mm
+annular seat area 21.206
+M2 80 24 clearance to PCB bore 0.6 under washer 0.5 mm, thread depth 3.9 mm
+annular seat area 21.206
+M2 80 46 clearance to PCB bore 0.6 under washer 0.5 mm, thread depth 3.9 mm
+annular seat area 21.206
+Gauges hits 0
+MEET height 23.555 gap 0.1938 (31.5, 8.2, 32.695, 58.5, 22.8, 56.25)
+LED height 20.955 gap 0.3438 (41.3, 50.8, 32.545, 48.7, 58.2, 53.5)
+MIC height 8.8588 gap 0.0 (40.45, 30.45, 42.1412, 49.55, 39.55, 51.0)
+STATIC 0
+HIT offset 3.2 base 565.91237 (3.2, 2.7, 3.5, 85.8, 67.3, 7.0)
+HIT offset 3.2 PCB 10.00455 (14.3, 55.4014, 29.0, 17.8, 59.2, 30.5162)
+HIT offset 3.2 vol key 9.99825 (6.01, 37.05, 30.6512, 9.01, 41.55, 32.6012)
+HIT offset 3.2 vol key 9.99825 (6.01, 28.45, 30.6512, 9.01, 32.95, 32.6012)
+HIT offset 2.5 base 583.47859 (2.7, 2.7, 3.5, 85.1, 67.3, 7.0)
+HIT offset 2.5 PCB 6.00762 (14.3, 55.49, 29.0, 17.1, 59.1947, 30.5162)
+HIT offset 2.5 vol key 7.1664 (6.01, 38.2, 30.795, 8.31, 40.4, 32.395)
+HIT offset 2.5 vol key 7.1664 (6.01, 29.6, 30.795, 8.31, 31.8, 32.395)
+HIT offset 1.0 base 219.62275 (2.7, 2.803, 3.5, 83.6, 67.197, 7.0)
+HIT offset 1.0 PCB 0.18862 (14.3, 56.2305, 29.0, 15.141, 57.241, 30.5162)
+HIT offset 1.0 vol key 1.92 (6.01, 38.3, 31.0012, 6.81, 40.3, 32.2012)
+HIT offset 1.0 vol key 1.92 (6.01, 29.7, 31.0012, 6.81, 31.7, 32.2012)
+HIT offset 0.25 base 13.03123 (2.7, 6.3605, 3.5, 82.85, 63.6395, 7.0)
+HIT offset 0.25 vol key 0.12 (6.01, 38.3, 31.0012, 6.06, 40.3, 32.2012)
+HIT offset 0.25 vol key 0.12 (6.01, 29.7, 31.0012, 6.06, 31.7, 32.2012)
+motion hits 15
+
+Mesh check
+Base.stl 6488 bad 0 degenerate 0
+Lid.stl 37000 bad 0 degenerate 0
+Light.stl 1076 bad 0 degenerate 0
+Meet.stl 3312 bad 0 degenerate 0
+Mic.stl 3304 bad 0 degenerate 0
+Power.stl 620 bad 0 degenerate 0
+VolMinus.stl 380 bad 0 degenerate 0
+VolPlus.stl 412 bad 0 degenerate 0
+WiFi.stl 798 bad 0 degenerate 0

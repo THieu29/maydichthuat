@@ -1,5 +1,28 @@
 # Trạng thái Mảng Phần cứng — ESP32-S3 / KiCad 10 / SolidWorks 2027 (`phan cung/`)
 
+- **Updated:** 2027-01-02 22:52 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** `904a82b` (base) + R4 Direct trong commit này
+- **State:** IN_PROGRESS
+
+## Completed Since Last Sync
+- `phan cung/cad_vtrans_one_smd_r4_direct/SolidWorks/VTrans_R4_Direct.SLDASM` khôi phục đế trước thành bù, STL trùng từng byte với 755618e. Bỏ viền và rãnh dọc. Khoét thành nắp 9,54 × 3,76 mm R1,58, khe 0,30 mm quanh USB, mép PCB cách hốc trong 0,20 mm. Hai ngàm USB được tránh bằng hốc cục bộ phía trong. Giữ độ nhô 0,50 mm.
+- SolidWorks 2027 mở lại đủ 10 chi tiết, 272 khối bo, 0 giao khối tĩnh. Sau rebuild hết yêu cầu dựng lại, Save3 sạch. 9 STL kín. Xem Fit-check.txt để phân biệt trạng thái đóng và chuyển động lắp.
+- Đã kiểm tra quy tắc cập nhật bàn giao và tổng kết ngày khi usage còn ≤5% trong 8 tệp hướng dẫn và Rule 6 của handoff/PROTOCOL.md. Commit 9e50d0b và 904a82b đã có trên main.
+
+## Next Steps
+1. Chọn cách lắp cơ khí trước khi in cả bộ. Thử trụ bằng insert M2 dài 5 mm OD 3,2, vít M2 × 6 và vòng định tâm cách điện nếu đế in FDM nhiệt dẻo. Đo mic, thử mic và MEET trên nắp bằng dây ngắn, giữ LED cùng ống dẫn sáng. Chưa sửa PCB.
+
+## Blocker / Takeover Request
+- Không thể hạ nắp thẳng qua USB khi bo đã cố định. Trượt ngang cũng vướng gờ đế, Vol và góc bo. Chưa xác minh đường lắp khả thi cho nắp liền. Không duyệt in nguyên bộ, không tự thay đế hoặc dịch PCB.
+
+## Cross-Stream Impact
+- Giữ nguyên PCB R4, GPIO, firmware, API, schema. Phương án ốc và mic, RGB, MEET mới là đề xuất.
+
+---
+
+## Lịch sử kiểm tra PCB R4
+
 - **Updated:** 2026-12-31 04:51 (+07)
 - **Agent:** ChatGPT/Codex
 - **Commit:** `3e87a3d` (base) + vỏ R4-USB trong commit này
