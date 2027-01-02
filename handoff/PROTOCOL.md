@@ -47,3 +47,10 @@ Sau khi hoàn tất một mốc có thể kiểm chứng hoặc gặp blocker, c
 
 ## Rule 5 — Bảo mật
 **TUYỆT ĐỐI KHÔNG** ghi `.env`, `secrets.h`, JWT, OAuth client secret, password hoặc API key vào `handoff/`.
+
+## Rule 6 — Tổng kết ngày khi usage còn 5%
+
+- Áp dụng cho Codex và Antigravity ở mọi mảng. Ngay khi thấy hạn mức còn **5% hoặc ít hơn**, kể cả khi đã vượt qua ngưỡng giữa hai lần kiểm tra, ưu tiên tổng kết trước khi bắt đầu việc mới.
+- Đối chiếu công việc từ 00:00 đến hiện tại theo giờ Việt Nam (UTC+7) với lịch sử Git, kết quả kiểm thử và bàn giao. Cập nhật các trường theo Rule 2 trong từng `handoff/<stream>.md` đã làm, thêm mục `## Tổng kết ngày YYYY-MM-DD` và gửi bản tóm tắt cho người dùng bằng tiếng Việt.
+- Nêu rõ việc hoàn thành, tệp hoặc commit liên quan, kết quả kiểm thử và triển khai đã xác minh. Tách riêng việc đang làm, phần chưa kiểm chứng, trở ngại và bước tiếp theo. Nếu cùng ngày đã có tổng kết, cập nhật mục đó khi có tiến độ mới, giữ nguyên nội dung của agent khác.
+- Đồng bộ theo Rule 4 và bảo mật theo Rule 5. Khi không xem được usage, không tự đoán tỷ lệ. Thực hiện tổng kết khi nhận cảnh báo sắp hết hạn mức hoặc khi người dùng báo đã tới ngưỡng.

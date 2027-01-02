@@ -1,11 +1,12 @@
 # Trạng thái Mảng App — Flutter Vi - En Translate (`app/`)
 
-- **Updated:** 2027-01-02 22:44 (+07)
+- **Updated:** 2027-01-02 22:46 (+07)
 - **Agent:** ChatGPT/Codex
-- **Commit:** 13b05a7 (base) + UI skills
+- **Commit:** 7122254 (base) + Rule 6
 - **State:** READY
 
 ## Completed Since Last Sync
+- Đã thêm Rule 6 về tổng kết ngày khi usage còn 5% vào hướng dẫn Codex và Antigravity. Chỉ đổi tài liệu.
 - Cài 4 repo trong third_party/ui-sources, khóa phiên bản tại tools/ui-lab/sources.json. Skill affectui và vtrans-ui đã cài local, quy tắc AGENTS.md, GEMINI.md và master-skills-policy.md đã cập nhật.
 - tools/ui-lab/index.html thử Motion 15.1.0 và Anime.js 5.1.0. Flutter dùng tween 180ms trên thanh thu mẫu, hỗ trợ giảm chuyển động. Flutter analyze sạch, flutter test 126/126 đạt.
 

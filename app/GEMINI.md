@@ -22,3 +22,7 @@ Trước khi bắt đầu, đọc `../handoff/PROTOCOL.md`, `../handoff/SHARED.m
 
 ## VTrans UI
 Khi sửa giao diện, đọc skills/vtrans-ui/SKILL.md trong app. Dùng affectUI và Lucian UX/UI Prompt để tham khảo tương tác. Thử Motion và Anime.js tại tools/ui-lab. Trong Flutter dùng widget Dart tương đương, tôn trọng giảm chuyển động và kiểm tra truy cập bàn phím.
+
+## Tổng kết ngày khi usage còn 5%
+
+Khi hạn mức sử dụng còn **5% hoặc ít hơn**, lập tức cập nhật bàn giao và gửi người dùng bản tóm tắt công việc đã hoàn thành trong ngày theo giờ Việt Nam. Áp dụng Rule 6 trong `handoff/PROTOCOL.md`.
