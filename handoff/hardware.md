@@ -1,5 +1,29 @@
 # Trạng thái Mảng Phần cứng — ESP32-S3 / KiCad 10 / SolidWorks 2027 (`phan cung/`)
 
+## Tổng kết ngày 2027-01-02
+
+- **Updated:** 2027-01-02 23:07 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** cf53459 (base)
+- **State:** IN_PROGRESS
+
+## Completed Since Last Sync
+- edcd64b khôi phục đế cũ, khoét USB-C trực tiếp, SolidWorks R4 Direct 0 giao khối tĩnh. 9e50d0b, 904a82b và cf53459 cập nhật quy tắc usage và thông điệp commit.
+- R5 đang ở workspace work/r5. Đã đi lại nguồn, USB, I2S, phím và RGB, đổ lại đồng. KiCad 10.0.2 ERC/DRC, chân hở và sai khác sơ đồ đều 0. STEP khớp 272 khối theo tâm, thể tích và hộp bao.
+
+## Next Steps
+1. Nới khe via GND U5.3, chạy lại KiCad, xuất lại tệp gia công và kiểm tra SolidWorks R5.
+
+## Blocker / Takeover Request
+- Nắp R4 Direct vướng USB khi hạ thẳng. Chưa xác minh đường lắp hoặc mẫu vật lý. Chưa duyệt in và gia công.
+
+## Cross-Stream Impact
+- Giữ GPIO, cơ khí, API và schema.
+
+---
+
+## Lịch sử kiểm tra PCB R4
+
 - **Updated:** 2027-01-02 22:52 (+07)
 - **Agent:** ChatGPT/Codex
 - **Commit:** `904a82b` (base) + R4 Direct trong commit này
