@@ -1,5 +1,24 @@
 # Trạng thái Mảng Server — FastAPI & Supabase (`python/`)
 
+- **Updated:** 2027-01-02 22:47 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** `9e50d0b` (base) + bổ sung hướng dẫn theo mảng trong commit này
+- **State:** READY
+
+## Completed Since Last Sync
+- Đã dẫn chiếu Rule 6 trong `AGENTS.md` và `GEMINI.md` của `python/` và `phan cung/`. Kiểm tra đủ 8 tệp hướng dẫn của dự án và ba mảng, mỗi tệp có một mục tổng kết khi còn 5%.
+
+## Next Steps
+- Khi nhận tín hiệu còn 5% hoặc ít hơn, cập nhật tổng kết theo ngày UTC+7 và gửi cho người dùng trước khi làm việc mới.
+
+## Blocker / Takeover Request
+- Không có. Nếu không xem được hạn mức, áp dụng Rule 6 khi có cảnh báo hoặc thông báo từ người dùng.
+
+## Cross-Stream Impact
+- Codex và Antigravity cùng áp dụng cho cả ba mảng. Chỉ thay đổi tài liệu.
+
+## Lịch sử bàn giao trước (2026-12-28)
+
 - **Updated:** 2026-12-28 01:19 (+07)
 - **Agent:** Antigravity
 - **Commit:** `a588419` (base) + bỏ giới hạn upload audio & endpoint dịch tệp tự do trong commit này

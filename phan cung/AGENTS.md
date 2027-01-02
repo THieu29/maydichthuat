@@ -19,3 +19,7 @@ Giữ `omni-resilience`, `omni-combos-routing`, `omni-compression` cho tích h�
 ## Đồng bộ 2 Agent (Antigravity ↔ ChatGPT/Codex)
 
 Trước khi bắt đầu, đọc `../handoff/PROTOCOL.md`, `../handoff/SHARED.md` và `../handoff/hardware.md`. Sau mỗi mốc hoàn thành hoặc khi gặp giới hạn công cụ/quota, cập nhật `../handoff/hardware.md` (và `../handoff/SHARED.md` nếu đổi GPIO/API thiết bị) trong cùng commit & push lên `origin/main`; nếu không có quyền push Git, xuất khối `SYNC-PATCH: handoff/hardware.md` để bên còn lại áp dụng. Không bao giờ ghi `.env`, `secrets.h`, token hay API key vào `handoff/`.
+
+## Tổng kết ngày khi usage còn 5%
+
+Khi thấy hạn mức còn **5% hoặc ít hơn**, cập nhật bàn giao và gửi người dùng bản tóm tắt công việc trong ngày theo giờ Việt Nam trước khi bắt đầu việc mới. Áp dụng [Rule 6](../handoff/PROTOCOL.md) kể cả khi không thấy trực tiếp mức usage và nhận được cảnh báo sắp hết hạn mức.
