@@ -1,11 +1,15 @@
 # Trạng thái Mảng App — Flutter Vi - En Translate (`app/`)
 
-- **Updated:** 2026-12-28 01:19 (+07)
-- **Agent:** Antigravity
-- **Commit:** `a588419` (base) + cập nhật tab Dịch tệp (`/#/audio`) trong commit này
+- **Updated:** 2027-01-02 22:44 (+07)
+- **Agent:** ChatGPT/Codex
+- **Commit:** 13b05a7 (base) + UI skills
 - **State:** READY
 
 ## Completed Since Last Sync
+- Cài 4 repo trong third_party/ui-sources, khóa phiên bản tại tools/ui-lab/sources.json. Skill affectui và vtrans-ui đã cài local, quy tắc AGENTS.md, GEMINI.md và master-skills-policy.md đã cập nhật.
+- tools/ui-lab/index.html thử Motion 15.1.0 và Anime.js 5.1.0. Flutter dùng tween 180ms trên thanh thu mẫu, hỗ trợ giảm chuyển động. Flutter analyze sạch, flutter test 126/126 đạt.
+
+### Mốc trước
 - Dời tab **Dịch tệp** (`/#/audio`) lên giữa **Trang chủ** và **Thiết bị & Người nói**: `[Trang chủ=0, Dịch tệp=1, Thiết bị & Người nói=2, Tra cứu=3, Cài đặt=4]` (`app.dart`, `adaptive_scaffold.dart`, cập nhật các key `nav-*` trong `widget_test.dart`).
 - Bỏ hoàn toàn dòng giới hạn `"Tối đa 60 giây và 2,5 MiB"` / `mediaLimits` / `localOnly` và bỏ khung gate `"Đăng nhập và kết nối FastAPI trong Cài đặt để dịch tệp."` + nút **Cài đặt** khỏi `AudioFileScreen`.
 - Bỏ giới hạn kích thước & thời lượng tệp âm thanh ở client (`audio_file_picker.dart`, `vtrans_api_client.dart`). Hỗ trợ chọn nhiều định dạng (`wav`, `mp3`, `m4a`, `mp4`, `ogg`, `opus`, `flac`, `webm`, `aac`).
@@ -33,6 +37,7 @@
 - `flutter analyze --no-pub` sạch. `flutter test --no-pub -r expanded` đạt 117/117, gồm `test/audio_file_test.dart` với phản hồi giả lập. `flutter build web --no-pub --no-wasm-dry-run` thành công.
 
 ## Next Steps
+- Trên máy mới chạy tools/ui-lab/setup.ps1 từ app và đọc skills/vtrans-ui/SKILL.md. Kiểm tra trực quan bản thử và màn thu giọng.
 - Kiểm tra trên thiết bị thật với hai tài khoản đăng nhập lần lượt. Đăng nhập lại trên cùng trình duyệt giữ lựa chọn, trình duyệt khác chọn độc lập. Kiểm tra thêm micro và lượt ESP32 trong Live.
 - Kiểm thử trình duyệt thật đăng nhập, FastAPI http://127.0.0.1:8000, nhập tệp nhiều người và nghe bản dịch với mẫu được phép. Không dùng giọng người khác nếu chưa được phép.
 1. Kiểm tra bản Web production có tab Dịch tệp. Đăng nhập, cấu hình FastAPI, mở hội thoại và thử WAV có lời Việt và Anh trên Web, Windows, Android. Đối chiếu lượt đã lưu sau khi tải lại.
@@ -42,6 +47,7 @@
 - None. Chưa kiểm thử E2E tab mới với tài khoản thật hoặc xác nhận deploy App.
 
 ## Cross-Stream Impact
+- Không đổi API, schema hoặc GPIO. Các thư viện JS chỉ chạy trong bản thử.
 - Lựa chọn Tôi chỉ dùng bộ nhớ cục bộ, giữ đăng nhập Supabase Auth và dữ liệu dự án hiện tại. Không đổi schema, API FastAPI hay GPIO.
 - Đã cập nhật SHARED.md cho audio-files và voice trên cùng máy. Không đổi schema hoặc GPIO.
 - Không đổi API, schema hoặc GPIO. Dùng `POST /v1/sessions/{id}/turns`. Tệp được xử lý như một lượt trong hội thoại hiện tại.

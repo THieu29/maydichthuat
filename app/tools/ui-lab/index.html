@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VTrans · Thử thu mẫu</title>
+<style>
+body{font:17px/1.55 system-ui;background:#eef1f6;color:#14181f;display:grid;min-height:95vh;place-items:center}
+main{width:min(82vw,410px);padding:24px;background:white;border-radius:20px}small{color:#005ce6;font-weight:700}h1{font-size:24px;margin:8px 0}button{border:0;background:#005ce6;color:white;border-radius:14px;min-height:48px;padding:0 24px;font:inherit;cursor:pointer}button:focus-visible{outline:3px solid currentColor;outline-offset:4px;outline-color:#005ce6}time{float:right;font-variant-numeric:tabular-nums}div{margin:12px 0 22px;background:#dce2ec;border-radius:8px;overflow:hidden}i{display:block;height:7px;background:#005ce6;transform-origin:left;transform:scaleX(0)}
+@media(prefers-color-scheme:dark){body{background:#18191a;color:white}main{background:#242526}small{color:#7cb8ff}}
+</style>
+<main><small>VTRANS / THỬ GIAO DIỆN</small><h1>Thu mẫu giọng</h1>
+<p>Sáng nay, tôi đi bộ qua công viên và nghe tiếng chim hót. Trời mát, nắng nhẹ, nên tôi dừng lại một lúc để ngắm những hàng cây.</p>
+<time>00:00 / 00:15</time><span role="status">Sẵn sàng</span><div><i></i></div>
+<button>Bắt đầu thử</button><p>Mô phỏng 15 giây, không dùng micro.</p></main>
+<script src="node_modules/motion/dist/motion.js"></script>
+<script src="node_modules/animejs/dist/bundles/anime.umd.js"></script>
+<script>
+const el=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion: reduce)'), btn=el('button');
+if(!reduced.matches) Motion.animate(el('main'),{opacity:[0,1],y:[8,0]},{duration:.2});
+let timer, animation;
+function finish(label){clearInterval(timer);timer=null;animation?.pause();btn.textContent='Thử lại';el('span').textContent=label}
+btn.onclick=()=>{
+ if(timer){finish('Đã dừng');return}
+ const start=performance.now();btn.textContent='Dừng';el('span').textContent='Đang mô phỏng';
+ const tick=()=>{const sec=Math.min(15,Math.floor((performance.now()-start)/1000));
+ el('time').textContent='00:'+String(sec).padStart(2,'0')+' / 00:15';
+ if(reduced.matches||sec===15)el('i').style.transform='scaleX('+sec/15+')';
+ if(sec===15)finish('Hoàn tất')};
+ if(!reduced.matches)animation=anime.animate(el('i'),{scaleX:[0,1],duration:15000,ease:'linear'});
+ timer=setInterval(tick,200);tick()
+}
+</script></html>

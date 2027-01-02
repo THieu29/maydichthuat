@@ -24,3 +24,6 @@ Giữ `omni-resilience`, `omni-combos-routing`, `omni-compression` cho tích h�
 ## Đồng bộ 2 Agent (Antigravity ↔ ChatGPT/Codex)
 
 Trước khi bắt đầu, đọc `../handoff/PROTOCOL.md`, `../handoff/SHARED.md` và `../handoff/app.md`. Sau mỗi mốc hoàn thành hoặc khi gặp giới hạn công cụ/quota, cập nhật `../handoff/app.md` (và `../handoff/SHARED.md` nếu đổi API/schema client phụ thuộc) trong cùng commit & push lên `origin/main`; nếu không có quyền push Git, xuất khối `SYNC-PATCH: handoff/app.md` để bên còn lại áp dụng. Không bao giờ ghi `.env`, `secrets.h`, token hay API key vào `handoff/`.
+
+## VTrans UI
+Khi sửa giao diện, đọc skills/vtrans-ui/SKILL.md trong app. Dùng affectUI và Lucian UX/UI Prompt để tham khảo tương tác. Thử Motion và Anime.js tại tools/ui-lab. Trong Flutter dùng widget Dart tương đương, tôn trọng giảm chuyển động và kiểm tra truy cập bàn phím.

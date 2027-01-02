@@ -117,7 +117,19 @@ class _VoiceSampleDialogState extends State<VoiceSampleDialog> {
               textAlign: TextAlign.end,
             ),
             const SizedBox(height: 6),
-            LinearProgressIndicator(value: seconds / limit),
+            TweenAnimationBuilder<double>(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 180),
+              curve: Curves.easeOutCubic,
+              tween: Tween<double>(end: seconds / limit),
+              builder: (context, progress, _) => LinearProgressIndicator(
+                value: progress,
+                semanticsLabel: l.recordVoiceSample,
+                minHeight: 6,
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
           ],
           if (error != null)
             Semantics(

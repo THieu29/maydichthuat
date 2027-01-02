@@ -1,0 +1,18 @@
+[
+  {
+    "repo": "motiondivision/motion",
+    "commit": "50300ac431f071ce3cc063a16f4712bcbac0e99f"
+  },
+  {
+    "repo": "juliangarnier/anime",
+    "commit": "271ec6787976305647d63cb4d406a8b3ca4fe447"
+  },
+  {
+    "repo": "flohoeller/affectui",
+    "commit": "35a2183a04776dbfc35b94c15ebf098a3dbdad8d"
+  },
+  {
+    "repo": "Seokwoooo/lucian-uxui-prompt",
+    "commit": "8749838ddc0987a0f7356ba9e2968fe419e7e06a"
+  }
+]
